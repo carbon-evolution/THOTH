@@ -1,0 +1,76 @@
+# Russia. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country RU"` before `verified = true`.
+
+[[source]]
+id = "ru-nkcki"
+name = "Russia cyber (in the news)"
+country = "RU"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Russia OR Russian OR НКЦКИ OR ФСТЭК) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and NKTsKI / FSTEC mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "ru-xakep"
+name = "Xakep"
+country = "RU"
+language = "ru"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://xakep.ru/feed/"
+focus = "Russian-language hacking and security news"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "ru-antimalware"
+name = "Anti-Malware.ru"
+country = "RU"
+language = "ru"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://www.anti-malware.ru/rss.xml"
+focus = "Russian-language security news and analysis"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "ru-gn-tech"
+name = "Russia tech media (cyber)"
+country = "RU"
+language = "ru"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:cnews.ru OR site:securitylab.ru) (кибератака OR хакеры OR \"утечка данных\" OR вымогатель OR ransomware)"
+hl = "ru"
+gl = "RU"
+focus = "Technology outlets: cnews.ru, securitylab.ru"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "ru-gn-mainstream"
+name = "Russia national media (cyber)"
+country = "RU"
+language = "ru"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:rbc.ru OR site:kommersant.ru OR site:meduza.io) (кибератака OR хакеры OR \"утечка данных\" OR вымогатель OR ransomware)"
+hl = "ru"
+gl = "RU"
+focus = "National news outlets: rbc.ru, kommersant.ru, meduza.io (Meduza is independent, in exile)"
+every_hours = 6
+verified = true
+

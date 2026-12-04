@@ -1,0 +1,17 @@
+# French. Extended 2026-12-03 from the keyword dictionary.
+cyberattack   = ["cyberattaque", "cyber-attaque", "attaque informatique", "pirates", "piratage", "APT", "intrusion", "DDoS", "espionnage", "attaque DDoS", "cyberguerre", "cyberespionnage", "cybercriminalité", "cybercriminel", "cybercriminels"]
+ransomware    = ["rançongiciel", "ransomware", "rançon", "extorsion"]
+breach        = ["fuite de données", "violation de données", "données dérobées", "dark web"]
+vulnerability = ["vulnérabilité", "faille", "CVE", "zero-day", "jour zéro", "correctif", "mise à jour de sécurité", "faille de sécurité", "vulnérabilité zero-day"]
+malware       = ["logiciel malveillant", "maliciel", "malware", "cheval de Troie", "porte dérobée", "botnet", "logiciel espion"]
+cloud         = ["sécurité du cloud", "AWS", "Azure", "SecNumCloud"]
+identity      = ["authentification", "comptes à privilèges", "PAM", "IAM", "MFA", "identifiants", "usurpation d'identité", "vol d'identité"]
+ot            = ["systèmes industriels", "sécurité OT", "ICS", "SCADA", "OIV", "infrastructures critiques"]
+ai            = ["sécurité de l'IA", "injection de prompt", "hypertrucage", "deepfake", "LLM"]
+network       = ["pare-feu", "zero trust", "sécurité réseau", "VPN", "cybersécurité", "sécurité informatique", "sécurité des systèmes d'information", "cyberdéfense"]
+regulation    = ["NIS2", "NIS 2", "RGPD", "ISO 27001", "Cyber Resilience Act", "DORA", "réglementation", "directive", "ANSSI", "CNIL"]
+fraud         = ["hameçonnage", "phishing", "ingénierie sociale", "arnaque", "escroquerie", "fraude"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["vulnérabilité", "faille", "rançon", "fraude", "arnaque", "escroquerie", "directive", "réglementation", "intrusion"]

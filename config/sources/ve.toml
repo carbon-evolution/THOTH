@@ -1,0 +1,35 @@
+# Venezuela. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country VE"` before `verified = true`.
+
+[[source]]
+id = "ve-gov"
+name = "Venezuela cyber (in the news)"
+country = "VE"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Venezuela OR VenCERT) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "VE"
+focus = "National incidents and VenCERT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "ve-national-media"
+name = "Venezuela national media (cyber)"
+country = "VE"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:elpitazo.net OR site:efectococuyo.com OR site:talcualdigital.com OR site:elnacional.com OR site:runrun.es) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "VE"
+focus = "El Pitazo, Efecto Cocuyo, TalCual, El Nacional, Runrun.es (independent)"
+every_hours = 6
+verified = true
+

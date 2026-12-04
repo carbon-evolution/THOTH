@@ -1,0 +1,32 @@
+# Afghanistan. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country AF"` before `verified = true`.
+
+[[source]]
+id = "af-ariananews"
+name = "Ariana News"
+country = "AF"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://ariananews.af/feed/"
+filter = true
+focus = "Afghanistan news; restricted media environment"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "af-media-gnews"
+name = "Afghanistan media (cyber)"
+country = "AF"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:tolonews.com OR site:pajhwok.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "TOLOnews, Pajhwok; restricted media environment"
+every_hours = 6
+verified = true
+

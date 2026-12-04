@@ -1,0 +1,46 @@
+# Copy this file to <country>.toml and add one [[source]] block per site.
+# Files whose name starts with "_" are ignored by the loader.
+#
+# Fields
+#   id        unique, kebab-case, prefixed with the country code (tw-ithome)
+#   name      display name (local script is fine)
+#   country   ISO-3166 alpha-2 (any country in cybernews/countries.py), EU, INT (global), or a regional body:
+#             XP Asia-Pacific (APCERT), XA Africa (AfricaCERT), XL Americas (CSIRTAmericas), XM Middle East (OIC-CERT)
+#   language  content language; a gnews source without `query` builds its search from config/keywords/<language>.toml
+#             (English sources outside the US: set hl/gl, e.g. hl = "en-AU", gl = "AU")
+#   priority  1 = must read, 2 = important, 3 = background / mainstream
+#   kind      gov | cert       official: government agency, national CERT/CSIRT (+1 to the score)
+#             research          university / independent institute (Citizen Lab, INSS, Fraunhofer)
+#             vendor            security-company research (Talos, Unit 42, Mandiant)
+#             community         community intelligence (SANS ISC, Shadowserver, abuse.ch)
+#             news | mainstream security press | general media (a country followed "in the news" is mainstream)
+#   type      rss    - RSS 2.0 / Atom / RDF feed at `url`
+#             html   - listing page at `url`; article links found by `link_pattern` (regex on href)
+#             (optional date_pattern: regex with named groups y, m, d to date each item; also tried on the link URL;
+#              dated_only = true skips undated links, e.g. help pages on an advisory index)
+#             gnews  - Google News RSS search: `site` (optional) + `query` (optional, else
+#                      built from the language's keywords); `hl`/`gl` pick the edition
+#             kev    - CISA Known Exploited Vulnerabilities JSON
+#             mops   - Taiwan TWSE/TPEx material-information JSON (OpenAPI); keeps only cyber-incident filings
+#             edgar  - US SEC EDGAR full-text search URL (8-K); keeps Item 1.05 and incident 8.01 filings
+#             dart   - Korea OpenDART disclosures (needs DART_API_KEY in .env); keeps hacking / data-leak filings
+#   url       feed or page URL
+#   filter    true = keep only items that match cyber keywords (use for mainstream/general feeds)
+#   focus     what to monitor (free text, shown on the Sources page)
+#   every_hours fetch every N hours (default 1); 6 for low-volume small-market sources
+#   enabled   false = skip
+#   verified  set to true once `python -m cybernews check` returns items for it
+
+[[source]]
+id = "xx-example"
+name = "Example Security News"
+country = "XX"
+language = "en"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://example.com/feed/"
+filter = false
+focus = "What this source is good for"
+enabled = false
+verified = false

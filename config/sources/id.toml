@@ -1,0 +1,277 @@
+# Indonesia. Sources are verified with `make check ARGS="--country ID"` before `verified = true`.
+
+[[source]]
+id = "id-bssn"
+name = "BSSN (Badan Siber dan Sandi Negara)"
+country = "ID"
+language = "id"
+priority = 1
+kind = "gov"
+type = "gnews"
+site = "bssn.go.id"
+query = "*"
+focus = "National cyber agency: alerts, policy, incident response"
+verified = true
+
+[[source]]
+id = "id-komdigi"
+name = "Komdigi (Kementerian Komunikasi dan Digital)"
+country = "ID"
+language = "id"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "komdigi.go.id"
+focus = "PDP law, online fraud, data-centre incidents"
+verified = true
+
+[[source]]
+id = "id-cnnindonesia"
+name = "CNN Indonesia Teknologi"
+country = "ID"
+language = "id"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.cnnindonesia.com/teknologi/rss"
+focus = "Tech desk, filtered to cyber"
+verified = true
+
+[[source]]
+id = "id-kompas"
+name = "Kompas"
+country = "ID"
+language = "id"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "kompas.com"
+focus = "Leading daily: breaches, hacks"
+every_hours = 2
+verified = true
+
+[[source]]
+id = "id-detik"
+name = "detikInet"
+country = "ID"
+language = "id"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "detik.com"
+focus = "Tech news, data leaks"
+every_hours = 2
+verified = true
+
+[[source]]
+id = "id-tempo"
+name = "Tempo"
+country = "ID"
+language = "id"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "tempo.co"
+focus = "Investigations, government breaches"
+every_hours = 2
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "id-dailysocial"
+name = "DailySocial"
+country = "ID"
+language = "id"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://dailysocial.id/feed"
+filter = true
+focus = "Indonesian startup and tech media"
+verified = true
+
+[[source]]
+id = "id-katadata"
+name = "Katadata"
+country = "ID"
+language = "id"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://katadata.co.id/rss"
+filter = true
+focus = "Indonesian business and data journalism"
+verified = true
+
+[[source]]
+id = "id-antara-tekno"
+name = "Antara Tekno"
+country = "ID"
+language = "id"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.antaranews.com/rss/tekno.xml"
+filter = true
+focus = "National news agency, technology"
+verified = true
+
+[[source]]
+id = "id-security-gnews"
+name = "Indonesia security media (cyber)"
+country = "ID"
+language = "id"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(site:indosec.id OR site:cyberthreat.id) (peretasan OR ransomware OR \"kebocoran data\" OR \"serangan siber\" OR hacker)"
+hl = "id"
+gl = "ID"
+focus = "IndoSec, Cyberthreat.id"
+verified = false
+
+
+# --- Local sources, added 2026-12-05 (prefer local outlets) ---
+[[source]]
+id = "id-selular"
+name = "Selular.id"
+country = "ID"
+language = "id"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://selular.id/feed/"
+filter = true
+focus = "Telecom and tech news, cyber stories by keyword"
+verified = true
+
+# --- Indonesian companies by name, added 2026-12-05 (Indonesian company audit) ---
+[[source]]
+id = "id-corp-fintech-1"
+name = "Indonesian fintech, payments, SaaS and IT-services companies (cyber)"
+country = "ID"
+language = "id"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(\"DANA Indonesia\" OR OVO OR Xendit OR DOKU OR Biznet OR Mekari OR Metrodata OR Multipolar OR NeutraDC OR Telkomsigma) (peretasan OR diretas OR \"serangan siber\" OR \"kebocoran data\" OR ransomware)"
+hl = "id"
+gl = "ID"
+every_hours = 2
+focus = "Cyber incidents at Indonesian fintech/SaaS/IT firms (company is the victim)"
+verified = true
+
+# probe (10-name version, names BCA OR Mandiri OR BRI ...): items=10 dated=10 cyber=7 newest=2026-12-05 but samples were generic cyber news (Kanada, Swiss) not about the banks: LOW PRECISION. This narrower 'Bank X' variant was NOT probed
+[[source]]
+id = "id-corp-banks-1"
+name = "Indonesian big banks (cyber)"
+country = "ID"
+language = "id"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(BCA OR \"Bank Mandiri\" OR \"Bank BRI\" OR \"Bank BNI\" OR \"Bank BTN\" OR \"Bank Syariah Indonesia\") (peretasan OR diretas OR \"kebocoran data\" OR ransomware)"
+hl = "id"
+gl = "ID"
+every_hours = 2
+focus = "Cyber incidents at major Indonesian banks"
+enabled = false  # make check 2026-12-05: no relevant items (empty or off-topic)
+verified = false
+
+# probe (10-name version): items=0; this split NOT probed
+[[source]]
+id = "id-corp-banks-2"
+name = "Indonesian mid-size banks and financiers (cyber)"
+country = "ID"
+language = "id"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(\"CIMB Niaga\" OR Danamon OR PermataBank OR \"Bank Mega\" OR \"Bank Jago\" OR \"Bank BJB\" OR \"Bank Panin\" OR \"Adira Finance\") (peretasan OR diretas OR \"kebocoran data\" OR ransomware)"
+hl = "id"
+gl = "ID"
+every_hours = 2
+focus = "Cyber incidents at mid-size Indonesian banks"
+enabled = false  # make check 2026-12-05: no relevant items (empty or off-topic)
+verified = false
+
+# probe (10-name version with 'GoTo' and 'serangan siber'): items=2 (unrelated); this split NOT probed
+[[source]]
+id = "id-corp-telco-ecom"
+name = "Indonesian telecom and e-commerce companies (cyber)"
+country = "ID"
+language = "id"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(Telkomsel OR \"Telkom Indonesia\" OR Indosat OR XLSmart OR Tokopedia OR Gojek OR Traveloka OR Bukalapak) (peretasan OR diretas OR \"kebocoran data\" OR ransomware)"
+hl = "id"
+gl = "ID"
+every_hours = 2
+focus = "Cyber incidents at Indonesian telecom and internet firms"
+verified = true
+
+# probe (10-name version): items=6 cyber=0 (sport and Pertamina PR); this split NOT probed
+[[source]]
+id = "id-corp-energy"
+name = "Indonesian energy, mining and heavy-industry companies (cyber)"
+country = "ID"
+language = "id"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(Pertamina OR \"PLN Persero\" OR \"Pupuk Indonesia\" OR \"Freeport Indonesia\" OR \"Medco Energi\" OR \"United Tractors\" OR \"Krakatau Steel\") (peretasan OR diretas OR \"kebocoran data\" OR ransomware)"
+hl = "id"
+gl = "ID"
+every_hours = 2
+focus = "Cyber incidents at Indonesian energy, mining and industrial firms"
+verified = true
+
+# probe (10-name versions group-1, group-2, consumer): items=0 each; this split NOT probed
+[[source]]
+id = "id-corp-groups"
+name = "Indonesian conglomerates and consumer groups (cyber)"
+country = "ID"
+language = "id"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(\"Astra International\" OR Indofood OR Indomaret OR \"Sinar Mas\" OR Djarum OR Alfamart OR \"Lippo Group\") (peretasan OR diretas OR \"kebocoran data\" OR ransomware)"
+hl = "id"
+gl = "ID"
+every_hours = 2
+focus = "Cyber incidents at Indonesian conglomerates, retail and consumer firms"
+enabled = false  # make check 2026-12-05: no relevant items (empty or off-topic)
+verified = false
+
+# probe (10-name version): items=0; this split NOT probed
+[[source]]
+id = "id-corp-transport"
+name = "Indonesian transport and logistics companies (cyber)"
+country = "ID"
+language = "id"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(\"Garuda Indonesia\" OR Pelindo OR \"Jasa Marga\" OR \"Kereta Api Indonesia\" OR \"Pos Indonesia\" OR \"Lion Air\" OR Citilink) (peretasan OR diretas OR \"kebocoran data\" OR ransomware)"
+hl = "id"
+gl = "ID"
+every_hours = 2
+focus = "Cyber incidents at Indonesian transport and logistics firms"
+enabled = false  # make check 2026-12-05: no relevant items (empty or off-topic)
+verified = false
+
+# probe: items=100 dated=100 cyber=10 newest=2026-12-05 (samples: "85.000 Data Nasabah UOB-Kay Hian Bobol, Riwayat Transaksi Bocor", "Petaka Hantam Bank Besar, M-Banking Lumpuh Semua Transaksi Disetop", "BSSN Turun Tangan, Mekari Lapor Kena Serangan Siber"); PASS. Direct RSS from CNBC Indonesia, strong on bank and corporate incidents. Not in config/sources/id.toml.
+[[source]]
+id = "id-cnbcindonesia-tech"
+name = "CNBC Indonesia Tech"
+country = "ID"
+language = "id"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.cnbcindonesia.com/tech/rss"
+filter = true
+focus = "Business-news tech desk: bank, fintech and corporate breaches, filtered to cyber"
+verified = true

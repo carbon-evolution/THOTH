@@ -1,0 +1,18 @@
+# Mali. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country ML"` before `verified = true`.
+
+[[source]]
+id = "ml-national-media"
+name = "Mali national media (cyber)"
+country = "ML"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:maliweb.net OR site:bamada.net OR site:studiotamani.org) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+

@@ -1,0 +1,17 @@
+# Dutch (Netherlands, Belgium/Flanders, Suriname). Added 2026-12-03 from the keyword dictionary.
+cyberattack   = ["cyberaanval", "hackaanval", "DDoS-aanval", "hackers", "gehackt", "cyberspionage", "APT"]
+ransomware    = ["ransomware", "gijzelsoftware", "losgeld", "afpersing"]
+breach        = ["datalek", "gegevenslek", "datadiefstal", "gestolen gegevens", "dark web"]
+vulnerability = ["beveiligingslek", "zero-day kwetsbaarheid", "kwetsbaarheid", "kwetsbaarheden", "beveiligingsupdate", "CVE"]
+malware       = ["malware", "kwaadaardige software", "trojan", "botnet", "spyware"]
+cloud         = ["cloudbeveiliging", "cloud security", "verkeerde configuratie"]
+identity      = ["authenticatie", "identiteitsdiefstal", "inloggegevens", "geprivilegieerde accounts"]
+ot            = ["kritieke infrastructuur", "industriële besturingssystemen", "OT-beveiliging"]
+ai            = ["AI-beveiliging", "deepfake", "deepfakes"]
+network       = ["cybersecurity", "cyberbeveiliging", "informatiebeveiliging", "netwerkbeveiliging", "firewall"]
+regulation    = ["NIS2", "AVG", "Autoriteit Persoonsgegevens", "Cyberbeveiligingswet", "NCSC", "GDPR"]
+fraud         = ["phishing", "phishingmail", "oplichting", "fraude", "bankhelpdeskfraude", "smishing"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["losgeld", "afpersing", "oplichting", "fraude", "kwetsbaarheid", "kwetsbaarheden", "authenticatie", "verkeerde configuratie"]

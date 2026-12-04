@@ -1,0 +1,659 @@
+# Taiwan — trade press (P1/P2), official intelligence (P1), mainstream (P3).
+
+# ---------- P1: trade press + official intelligence ----------
+[[source]]
+id = "tw-ithome"
+name = "iThome 資安"
+country = "TW"
+language = "zh-Hant"
+priority = 1
+kind = "news"
+type = "rss"
+url = "https://www.ithome.com.tw/rss"
+filter = true
+focus = "Daily cybersecurity news"
+
+[[source]]
+id = "tw-ithome-gn"
+name = "iThome 資安 (Google News)"
+country = "TW"
+language = "zh-Hant"
+priority = 1
+kind = "news"
+type = "gnews"
+site = "ithome.com.tw"
+hl = "zh-TW"
+gl = "TW"
+focus = "Backup path for iThome security stories"
+
+[[source]]
+id = "tw-isecurity"
+name = "資安人 Information Security"
+country = "TW"
+language = "zh-Hant"
+priority = 1
+kind = "news"
+type = "gnews"
+site = "informationsecurity.com.tw"
+query = "資安 OR 漏洞 OR 駭客 OR 勒索"
+hl = "zh-TW"
+gl = "TW"
+focus = "Technical security intelligence"
+
+[[source]]
+id = "tw-twse-mops"
+name = "TWSE 重大訊息 (listed-company cyber incident filings)"
+country = "TW"
+language = "zh-Hant"
+priority = 1
+kind = "gov"
+type = "mops"
+url = "https://openapi.twse.com.tw/v1/opendata/t187ap04_L"
+focus = "Listed companies' own material-information filings on cyber incidents (clause 26): the primary source"
+verified = true
+
+[[source]]
+id = "tw-tpex-mops"
+name = "TPEx 重大訊息 (OTC-company cyber incident filings)"
+country = "TW"
+language = "zh-Hant"
+priority = 1
+kind = "gov"
+type = "mops"
+url = "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O"
+focus = "OTC (TPEx) companies' material-information filings on cyber incidents"
+verified = false
+
+[[source]]
+id = "tw-twcert"
+name = "TWCERT/CC 台灣電腦網路危機處理暨協調中心"
+country = "TW"
+language = "zh-Hant"
+priority = 1
+kind = "cert"
+type = "html"
+url = "https://www.twcert.org.tw/tw/lp-104-1.html"
+link_pattern = "cp-104-\\d+"
+focus = "Official threat alerts, phishing, vulnerabilities, advisories, monthly newsletter"
+
+[[source]]
+id = "tw-twcert-vuln"
+name = "TWCERT/CC 漏洞通報 (TVN)"
+country = "TW"
+language = "zh-Hant"
+priority = 1
+kind = "cert"
+type = "html"
+url = "https://www.twcert.org.tw/tw/lp-132-1.html"
+link_pattern = "cp-132-\\d+"
+date_pattern = "TVN-(?P<y>20\\d{2})(?P<m>\\d{2})"
+focus = "Taiwan Vulnerability Notes (TVN) for local vendors"
+
+[[source]]
+id = "tw-nics"
+name = "國家資通安全研究院 NICS"
+country = "TW"
+language = "zh-Hant"
+priority = 1
+kind = "gov"
+type = "gnews"
+site = "nics.nat.gov.tw"
+query = "*"   # site-only: nics.nat.gov.tw is a JavaScript app with no feed
+hl = "zh-TW"
+gl = "TW"
+focus = "Government security policy, vulnerability warnings, N-ISAC, weekly intelligence"
+
+[[source]]
+id = "tw-acs"
+enabled = false  # 2026-12-05: replaced by tw-acs-press, ACS's own press listing
+name = "數位發展部 資通安全署 ACS"
+country = "TW"
+language = "zh-Hant"
+priority = 1
+kind = "gov"
+type = "gnews"
+site = "moda.gov.tw"
+query = "資安署 OR 資通安全"
+hl = "zh-TW"
+gl = "TW"
+focus = "Cyber policy, 資通安全管理法, government programs"
+
+[[source]]
+id = "tw-icsda"
+name = "中華民國資通安全發展協會 ICSDA"
+country = "TW"
+language = "zh-Hant"
+priority = 1
+kind = "community"
+type = "rss"
+url = "https://icsda.org.tw/feed/"
+focus = "Daily news, vulnerabilities, incidents, IOC intelligence, Taiwan victim disclosures"
+
+# ---------- P2: enterprise / business tech ----------
+[[source]]
+id = "tw-netadmin"
+enabled = false  # 2026-12-05: replaced by tw-netadmin-rss, the direct feed
+name = "網管人 NetAdmin"
+country = "TW"
+language = "zh-Hant"
+priority = 2
+kind = "news"
+type = "gnews"
+site = "netadmin.com.tw"
+hl = "zh-TW"
+gl = "TW"
+focus = "Enterprise infrastructure and OT security"
+
+[[source]]
+id = "tw-ciotaiwan"
+enabled = false  # 2026-12-05: replaced by tw-ciotaiwan-rss, the direct feed
+name = "CIO Taiwan"
+country = "TW"
+language = "zh-Hant"
+priority = 2
+kind = "news"
+type = "gnews"
+site = "cio.com.tw"
+hl = "zh-TW"
+gl = "TW"
+focus = "Governance, risk and compliance"
+
+[[source]]
+id = "tw-technews"
+name = "科技新報 TechNews"
+country = "TW"
+language = "zh-Hant"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://technews.tw/feed/"
+filter = true
+focus = "Technology and AI security"
+
+[[source]]
+id = "tw-inside"
+name = "INSIDE"
+country = "TW"
+language = "zh-Hant"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://www.inside.com.tw/feed/rss"
+filter = true
+focus = "Technology and business developments"
+
+# ---------- P3: mainstream (keyword-filtered) ----------
+[[source]]
+id = "tw-cna"
+name = "中央社 CNA"
+country = "TW"
+language = "zh-Hant"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "cna.com.tw"
+hl = "zh-TW"
+gl = "TW"
+focus = "Government cyberattacks, national incidents, regulation"
+
+[[source]]
+id = "tw-udn"
+name = "聯合新聞網 UDN"
+country = "TW"
+language = "zh-Hant"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "udn.com"
+hl = "zh-TW"
+gl = "TW"
+focus = "Local incidents, scams, data leaks"
+
+[[source]]
+id = "tw-ltn"
+name = "自由時報 Liberty Times"
+country = "TW"
+language = "zh-Hant"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "ltn.com.tw"
+hl = "zh-TW"
+gl = "TW"
+focus = "Government, political and cyber incidents"
+
+[[source]]
+id = "tw-tvbs"
+name = "TVBS"
+country = "TW"
+language = "zh-Hant"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "news.tvbs.com.tw"
+hl = "zh-TW"
+gl = "TW"
+focus = "Cybercrime, phishing, ransomware"
+
+[[source]]
+id = "tw-ettoday"
+name = "ETtoday"
+country = "TW"
+language = "zh-Hant"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "ettoday.net"
+hl = "zh-TW"
+gl = "TW"
+focus = "Data breaches, fraud, consumer security"
+
+[[source]]
+id = "tw-mirror"
+name = "鏡週刊 / 鏡新聞"
+country = "TW"
+language = "zh-Hant"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "mirrormedia.mg"
+hl = "zh-TW"
+gl = "TW"
+focus = "Investigations, government and corporate incidents"
+
+[[source]]
+id = "tw-digitimes"
+name = "DIGITIMES"
+country = "TW"
+language = "zh-Hant"
+priority = 3
+kind = "news"
+type = "gnews"
+site = "digitimes.com.tw"
+hl = "zh-TW"
+gl = "TW"
+focus = "Semiconductor and manufacturing security"
+
+[[source]]
+id = "tw-linetoday"
+name = "LINE TODAY Taiwan"
+country = "TW"
+language = "zh-Hant"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "today.line.me"
+hl = "zh-TW"
+gl = "TW"
+focus = "Aggregated articles from multiple publishers"
+
+# --- Added 2026-12-03 from the source registry ---
+
+[[source]]
+id = "tw-iii"
+name = "Institute for Information Industry (cyber)"
+country = "TW"
+language = "zh-Hant"
+priority = 3
+kind = "research"
+type = "gnews"
+site = "iii.org.tw"
+query = "資安 OR 資訊安全 OR 網路攻擊"
+focus = "Research, policy, Cyber Security Center"
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "tw-ithome-security"
+name = "iThome Security"
+country = "TW"
+language = "zh-Hant"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://www.ithome.com.tw/rss/security"
+focus = "iThome security channel"
+verified = true
+
+[[source]]
+id = "tw-technice"
+name = "科技島 Technice"
+country = "TW"
+language = "zh-Hant"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://technice.com.tw/feed/"
+filter = true
+focus = "Taiwan tech magazine"
+verified = true
+
+[[source]]
+id = "tw-cna-tech"
+name = "CNA Technology (中央社科技)"
+country = "TW"
+language = "zh-Hant"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://feeds.feedburner.com/rsscna/technology"
+filter = true
+focus = "Central News Agency technology feed; headline+snippet only, attribute CNA"
+verified = true
+
+[[source]]
+id = "tw-pts"
+name = "PTS News (公視新聞網)"
+country = "TW"
+language = "zh-Hant"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://news.pts.org.tw/xml/newsfeed.xml"
+filter = true
+focus = "Public Television Service news"
+verified = true
+
+[[source]]
+id = "tw-twreporter"
+name = "The Reporter (報導者)"
+country = "TW"
+language = "zh-Hant"
+priority = 3
+kind = "investigative"
+type = "rss"
+url = "https://www.twreporter.org/a/rss2.xml"
+filter = true
+focus = "Non-profit investigative journalism"
+verified = true
+
+[[source]]
+id = "tw-newtalk"
+name = "Newtalk (新頭殼)"
+country = "TW"
+language = "zh-Hant"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://newtalk.tw/rss/all"
+filter = true
+focus = "Taiwan online news"
+verified = true
+
+[[source]]
+id = "tw-tech-gnews"
+name = "Taiwan tech and national media (cyber)"
+country = "TW"
+language = "zh-Hant"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:techbang.com OR site:chinatimes.com) (資安 OR 駭客 OR 勒索軟體 OR 網路攻擊 OR 個資外洩 OR 資料外洩)"
+hl = "zh-Hant"
+gl = "TW"
+focus = "T客邦 and China Times"
+verified = true
+
+
+# From the user's "Cyber News" bookmarks, added 2026-12-05
+[[source]]
+id = "tw-vocus"
+name = "方格子 vocus (資安文章)"
+country = "TW"
+language = "zh-Hant"
+priority = 3
+kind = "community"
+type = "gnews"
+query = "site:vocus.cc (資安 OR 駭客 OR 勒索軟體 OR 網路攻擊 OR 個資外洩 OR 資料外洩 OR 漏洞)"
+hl = "zh-Hant"
+gl = "TW"
+every_hours = 6
+focus = "Taiwanese writers' cybersecurity articles"
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# Taiwan proposals. The first three REPLACE existing gnews sources (see TW.md: "switches"); ids are new so both can run until the old ones are retired.
+
+# probe: items=15 dated=15 cyber=12 newest=2026-12-04
+# SWITCH for tw-acs (gnews site:moda.gov.tw): the 資安署 press-release listing works directly
+[[source]]
+id = "tw-acs-press"
+name = "數位發展部 資通安全署 新聞稿 (direct)"
+country = "TW"
+language = "zh-Hant"
+priority = 1
+kind = "gov"
+type = "html"
+url = "https://www.moda.gov.tw/ACS/press/news/press/820"
+link_pattern = "/ACS/press/news/press/\\d+"
+dated_only = true
+every_hours = 6
+focus = "ACS press releases: vulnerability patch calls, audits, scam warnings, e-signage rules"
+verified = true
+
+# probe: items=10 dated=10 cyber=2 newest=2026-12-04
+# SWITCH for tw-netadmin (gnews site:netadmin.com.tw)
+[[source]]
+id = "tw-netadmin-rss"
+name = "網管人 NetAdmin (RSS)"
+country = "TW"
+language = "zh-Hant"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://www.netadmin.com.tw/rss"
+filter = true
+focus = "Enterprise infrastructure and OT security"
+verified = true
+
+# probe: items=10 dated=10 cyber=2 newest=2026-12-04
+# SWITCH for tw-ciotaiwan (gnews site:cio.com.tw)
+[[source]]
+id = "tw-ciotaiwan-rss"
+name = "CIO Taiwan (RSS)"
+country = "TW"
+language = "zh-Hant"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://www.cio.com.tw/feed/"
+filter = true
+focus = "Governance, risk and compliance, security policy"
+verified = true
+
+# probe: items=20 dated=20 cyber=4 newest=2026-12-04
+[[source]]
+id = "tw-techorange"
+name = "科技報橘 TechOrange"
+country = "TW"
+language = "zh-Hant"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://techorange.com/feed/"
+filter = true
+focus = "Tech and AI news with regular security and PQC coverage"
+verified = true
+
+# --- Taiwanese companies by name, added 2026-12-05: Google News searches for watched companies next to cyber words ---
+
+[[source]]
+id = "tw-corp-semi"
+name = "Taiwanese semiconductor and electronics companies (cyber)"
+country = "TW"
+language = "zh-Hant"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(台積電 OR 鴻海 OR 聯發科 OR 聯電 OR 日月光 OR 廣達 OR 緯創 OR 緯穎 OR 英業達 OR 仁寶 OR 和碩 OR 華碩 OR 宏碁 OR 技嘉 OR 微星 OR 台達電) (資安 OR 駭客 OR 勒索 OR 網路攻擊 OR 資料外洩 OR 個資外洩 OR 資安事件)"
+hl = "zh-TW"
+gl = "TW"
+every_hours = 2
+focus = "Cyber incidents at Taiwan's largest companies, from any outlet Google News indexes in Taiwan"
+verified = true
+
+[[source]]
+id = "tw-corp-infra"
+name = "Taiwanese telecom, energy and transport companies (cyber)"
+country = "TW"
+language = "zh-Hant"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(中華電信 OR 台灣大哥大 OR 遠傳 OR 台電 OR 中油 OR 台塑 OR 中鋼 OR 台泥 OR 長榮海運 OR 陽明海運 OR 萬海 OR 長榮航空 OR 華航 OR 台灣高鐵 OR 台水) (資安 OR 駭客 OR 勒索 OR 網路攻擊 OR 資料外洩 OR 個資外洩 OR 資安事件)"
+hl = "zh-TW"
+gl = "TW"
+every_hours = 2
+focus = "Cyber incidents at Taiwan's largest companies, from any outlet Google News indexes in Taiwan"
+verified = true
+
+[[source]]
+id = "tw-corp-finance"
+name = "Taiwanese banks and insurers (cyber)"
+country = "TW"
+language = "zh-Hant"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(國泰金控 OR 國泰世華 OR 國泰人壽 OR 富邦 OR 北富銀 OR 中信金 OR 中信銀 OR 中國信託 OR 兆豐 OR 玉山銀行 OR 元大 OR 合庫 OR 華南銀行 OR 第一銀行 OR 永豐 OR 台灣人壽 OR 新光金控 OR 新光人壽 OR 新光三越 OR 台新銀行 OR 91APP OR Cyberbiz) (資安 OR 駭客 OR 勒索 OR 網路攻擊 OR 資料外洩 OR 個資外洩 OR 資安事件)"
+hl = "zh-TW"
+gl = "TW"
+every_hours = 2
+focus = "Cyber incidents at Taiwan's largest companies, from any outlet Google News indexes in Taiwan"
+verified = true
+
+[[source]]
+id = "tw-corp-consumer"
+name = "Taiwanese retail, healthcare and industrial companies (cyber)"
+country = "TW"
+language = "zh-Hant"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(統一超商 OR 全家便利商店 OR 全聯 OR momo OR 網家 OR PChome OR 長庚 OR 台北榮總 OR 研華 OR 合勤 OR 友訊 OR 智邦 OR 和泰 OR 裕隆 OR Gogoro) (資安 OR 駭客 OR 勒索 OR 網路攻擊 OR 資料外洩 OR 個資外洩 OR 資安事件)"
+hl = "zh-TW"
+gl = "TW"
+every_hours = 2
+focus = "Cyber incidents at Taiwan's largest companies, from any outlet Google News indexes in Taiwan"
+verified = true
+
+[[source]]
+id = "tw-listed-incidents"
+name = "Taiwan listed-company cyber incidents (by disclosure wording)"
+country = "TW"
+language = "zh-Hant"
+priority = 2
+kind = "news"
+type = "gnews"
+query = '(委外 OR 子公司 OR 集團) (遭駭 OR 資料外洩 OR 勒索軟體 OR 加密) (上市 OR 上櫃 OR 重訊)'
+hl = "zh-TW"
+gl = "TW"
+every_hours = 2
+focus = "Any listed Taiwanese company disclosing a cyber incident, watched or not"
+verified = true
+
+[[source]]
+id = "tw-corp-electronics2-1"
+name = "Taiwanese chip, board and industrial-PC companies (cyber) 1"
+country = "TW"
+language = "zh-Hant"
+priority = 2
+kind = "news"
+type = "gnews"
+query = '(瑞昱 OR 光寶 OR 南亞科 OR 華邦電 OR 旺宏 OR 力積電 OR 力晶 OR 群聯 OR 聯詠 OR 矽品) (資安 OR 駭客 OR 勒索 OR 網路攻擊 OR 資料外洩 OR 資安事件)'
+hl = "zh-TW"
+gl = "TW"
+every_hours = 2
+focus = "Cyber incidents at Taiwanese chip, component and industrial-PC makers"
+verified = true
+
+[[source]]
+id = "tw-corp-electronics2-2"
+name = "Taiwanese chip, board and industrial-PC companies (cyber) 2"
+country = "TW"
+language = "zh-Hant"
+priority = 2
+kind = "news"
+type = "gnews"
+query = '(世芯 OR 創意電子 OR 慧榮 OR 力旺電子 OR 達發科技 OR 華擎 OR 研揚 OR 艾訊 OR 佳世達 OR 新漢) (資安 OR 駭客 OR 勒索 OR 網路攻擊 OR 資料外洩 OR 資安事件)'
+hl = "zh-TW"
+gl = "TW"
+every_hours = 2
+focus = "Cyber incidents at Taiwanese chip, component and industrial-PC makers"
+verified = true
+
+[[source]]
+id = "tw-corp-electronics2-3"
+name = "Taiwanese chip, board and industrial-PC companies (cyber) 3"
+country = "TW"
+language = "zh-Hant"
+priority = 2
+kind = "news"
+type = "gnews"
+query = '(威強電 OR 中磊 OR 明泰 OR 康舒 OR 元太 OR 友達 OR 群創 OR 精材) (資安 OR 駭客 OR 勒索 OR 網路攻擊 OR 資料外洩 OR 資安事件)'
+hl = "zh-TW"
+gl = "TW"
+every_hours = 2
+focus = "Cyber incidents at Taiwanese chip, component and industrial-PC makers"
+verified = true
+
+[[source]]
+id = "tw-corp-industrial2-1"
+name = "Taiwanese industrial, pharma and consumer companies (cyber) 1"
+country = "TW"
+language = "zh-Hant"
+priority = 2
+kind = "news"
+type = "gnews"
+query = '(東元 OR 上銀科技 OR 亞德客 OR 致茂 OR 盟立 OR 國巨集團 OR 華新科 OR 台光電 OR 臻鼎 OR 欣興) (資安 OR 駭客 OR 勒索 OR 網路攻擊 OR 資料外洩 OR 資安事件)'
+hl = "zh-TW"
+gl = "TW"
+every_hours = 2
+focus = "Cyber incidents at Taiwanese industrial, pharma and consumer companies"
+verified = true
+
+[[source]]
+id = "tw-corp-industrial2-2"
+name = "Taiwanese industrial, pharma and consumer companies (cyber) 2"
+country = "TW"
+language = "zh-Hant"
+priority = 2
+kind = "news"
+type = "gnews"
+query = '(景碩 OR 奇鋐 OR 川湖科技 OR 大立光 OR 亞洲水泥 OR 台肥 OR 台玻 OR 遠東新世紀 OR 光陽機車 OR 三陽) (資安 OR 駭客 OR 勒索 OR 網路攻擊 OR 資料外洩 OR 資安事件)'
+hl = "zh-TW"
+gl = "TW"
+every_hours = 2
+focus = "Cyber incidents at Taiwanese industrial, pharma and consumer companies"
+verified = true
+
+[[source]]
+id = "tw-corp-industrial2-3"
+name = "Taiwanese industrial, pharma and consumer companies (cyber) 3"
+country = "TW"
+language = "zh-Hant"
+priority = 2
+kind = "news"
+type = "gnews"
+query = '(中國附醫 OR 高端疫苗 OR 保瑞藥業 OR 美時製藥 OR 藥華藥 OR 旺旺集團 OR 金車集團 OR 85度C OR 美食達人 OR 寶成工業) (資安 OR 駭客 OR 勒索 OR 網路攻擊 OR 資料外洩 OR 資安事件)'
+hl = "zh-TW"
+gl = "TW"
+every_hours = 2
+focus = "Cyber incidents at Taiwanese industrial, pharma and consumer companies"
+verified = true
+
+[[source]]
+id = "tw-corp-industrial2-4"
+name = "Taiwanese industrial, pharma and consumer companies (cyber) 4"
+country = "TW"
+language = "zh-Hant"
+priority = 2
+kind = "news"
+type = "gnews"
+query = '(儒鴻 OR 信義房屋 OR 潤泰集團 OR 大同公司 OR 神腦 OR 台糖) (資安 OR 駭客 OR 勒索 OR 網路攻擊 OR 資料外洩 OR 資安事件)'
+hl = "zh-TW"
+gl = "TW"
+every_hours = 2
+focus = "Cyber incidents at Taiwanese industrial, pharma and consumer companies"
+verified = true

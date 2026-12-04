@@ -1,0 +1,51 @@
+# Norway. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country NO"` before `verified = true`.
+
+[[source]]
+id = "no-nsm"
+name = "NSM / NCSC-NO"
+country = "NO"
+language = "en"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "nsm.no"
+query = "*"
+hl = "no"
+gl = "NO"
+focus = "National cyber authority: alerts, guidance, incidents"
+every_hours = 3
+verified = false
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "no-tech-media"
+name = "Norway tech media (cyber)"
+country = "NO"
+language = "no"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:digi.no OR site:computerworld.no OR site:tu.no) (dataangrep OR løsepengevirus OR ransomware OR hackere OR cyberangrep)"
+hl = "no"
+gl = "NO"
+focus = "Technology and IT news, security stories"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "no-national-media"
+name = "Norway national media (cyber)"
+country = "NO"
+language = "no"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:nrk.no OR site:vg.no OR site:aftenposten.no) (dataangrep OR løsepengevirus OR ransomware OR hackere OR cyberangrep)"
+hl = "no"
+gl = "NO"
+focus = "National news, cyber and data-breach stories"
+every_hours = 6
+verified = true
+

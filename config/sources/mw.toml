@@ -1,0 +1,35 @@
+# Malawi. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country MW"` before `verified = true`.
+
+[[source]]
+id = "mw-cert"
+name = "Malawi cyber (in the news)"
+country = "MW"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"MwCERT\" OR Malawi) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and MwCERT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "mw-national-media"
+name = "Malawi media (cyber)"
+country = "MW"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:nyasatimes.com OR site:mwnation.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+

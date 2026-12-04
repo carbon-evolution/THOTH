@@ -1,0 +1,81 @@
+# Myanmar. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country MM"` before `verified = true`.
+
+[[source]]
+id = "mm-mmcert"
+name = "Myanmar cyber (in the news)"
+country = "MM"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(mmCERT OR Myanmar) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and mmCERT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "mm-irrawaddy"
+name = "The Irrawaddy"
+country = "MM"
+language = "en"
+priority = 3
+kind = "investigative"
+type = "rss"
+url = "https://www.irrawaddy.com/feed"
+filter = true
+focus = "Exile outlet; restricted media environment, junta-era coverage"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "mm-myanmarnow"
+name = "Myanmar Now"
+country = "MM"
+language = "en"
+priority = 3
+kind = "investigative"
+type = "rss"
+url = "https://myanmar-now.org/en/feed/"
+filter = true
+focus = "Exile/independent outlet; restricted media environment"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "mm-mizzima"
+name = "Mizzima (cyber)"
+country = "MM"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:mizzima.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Exile outlet; restricted media environment"
+every_hours = 6
+verified = false
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# probe: items=10 dated=10 cyber=4 newest=2026-11-16
+[[source]]
+id = "mm-mmcert-alerts"
+name = "mmCERT security alerts"
+country = "MM"
+language = "my"
+priority = 1
+kind = "cert"
+type = "html"
+url = "https://www.mmcert.org.mm/mm/services/alerts"
+link_pattern = "/mm/services/alerts/\\d{4}-"
+date_pattern = "/(?P<y>\\d{4})-(?P<m>\\d{2})-(?P<d>\\d{2})t"
+dated_only = true
+intel = "government_advisory"
+focus = "Myanmar national CERT vulnerability alerts (Burmese-language)"
+every_hours = 6
+verified = true

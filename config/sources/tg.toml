@@ -1,0 +1,35 @@
+# Togo. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country TG"` before `verified = true`.
+
+[[source]]
+id = "tg-cert"
+name = "Togo cyber (in the news)"
+country = "TG"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"CERT.tg\" OR Togo) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "National incidents and CERT.tg mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "tg-national-media"
+name = "Togo national media (cyber)"
+country = "TG"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:togofirst.com OR site:republicoftogo.com OR site:icilome.com) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+

@@ -1,0 +1,66 @@
+# Jordan. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country JO"` before `verified = true`.
+
+[[source]]
+id = "jo-ncsc"
+name = "Jordan cyber (in the news)"
+country = "JO"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Jordan) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and Jordan National Cyber Security Center mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "jo-media"
+name = "Jordan media (cyber)"
+country = "JO"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:jordantimes.com OR site:petra.gov.jo) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Jordan Times and Petra (state news agency), English"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "jo-media-ar"
+name = "Jordan media (cyber, Arabic)"
+country = "JO"
+language = "ar"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:royanews.tv OR site:ammonnews.net OR site:petra.gov.jo) (\"هجوم سيبراني\" OR اختراق OR \"الأمن السيبراني\" OR قراصنة OR ransomware)"
+hl = "ar"
+gl = "SA"
+focus = "Roya News, Ammon News and Petra (state agency), Arabic"
+every_hours = 6
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# probe: items=100 dated=100 cyber=4 newest=2026-12-06
+[[source]]
+id = "jo-media-ar2"
+name = "Jordan dailies (cyber, Arabic)"
+country = "JO"
+language = "ar"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:alghad.com OR site:alrai.com OR site:almamlaka.jo OR site:jo24.net) (\"هجوم سيبراني\" OR اختراق OR \"الأمن السيبراني\" OR قراصنة OR ransomware)"
+hl = "ar"
+gl = "JO"
+focus = "Al Ghad, Al Rai, Al Mamlaka, Jo24 (their feeds sit behind Cloudflare, so via Google News)"
+every_hours = 6
+verified = true

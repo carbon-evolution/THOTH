@@ -1,0 +1,34 @@
+# Timor-Leste. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country TL"` before `verified = true`.
+
+[[source]]
+id = "tl-gov"
+name = "Timor-Leste cyber (in the news)"
+country = "TL"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"Timor-Leste\" OR \"East Timor\") (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and Timor-Leste mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "tl-tatoli"
+name = "Tatoli"
+country = "TL"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://tatoli.tl/feed/"
+filter = true
+focus = "Timor-Leste national news agency"
+every_hours = 6
+verified = true
+

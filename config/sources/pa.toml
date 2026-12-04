@@ -1,0 +1,35 @@
+# Panama. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country PA"` before `verified = true`.
+
+[[source]]
+id = "pa-csirt"
+name = "Panama cyber (in the news)"
+country = "PA"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Panamá OR Panama) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "MX"
+focus = "National incidents and CSIRT Panamá mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "pa-national-media"
+name = "Panama national media (cyber)"
+country = "PA"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:prensa.com OR site:tvn-2.com OR site:panamaamerica.com.pa OR site:capital.com.pa) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "MX"
+focus = "La Prensa, TVN Noticias, Panama America, Capital Financiero"
+every_hours = 6
+verified = true
+

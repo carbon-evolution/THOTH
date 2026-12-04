@@ -1,0 +1,51 @@
+# Solomon Islands. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country SB"` before `verified = true`.
+
+[[source]]
+id = "sb-gov"
+name = "Solomon Islands cyber (in the news)"
+country = "SB"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"Solomon Islands\") (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and Solomon Islands mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "sb-media-gnews"
+name = "Solomon Islands media (cyber)"
+country = "SB"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:solomonstarnews.com OR site:sibconline.com.sb) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Solomon Star, SIBC"
+every_hours = 6
+verified = false
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# SB: no source passed the probe (see PACIFIC.md)
+
+[[source]]
+id = "sb-sibc"
+name = "SIBC"
+country = "SB"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.sibconline.com.sb/feed/"
+filter = true
+every_hours = 6
+focus = "Solomon Islands Broadcasting national news, cyber stories by keyword"
+verified = true

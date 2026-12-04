@@ -1,0 +1,18 @@
+# Burundi. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country BI"` before `verified = true`.
+
+[[source]]
+id = "bi-national-media"
+name = "Burundi media (cyber)"
+country = "BI"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:iwacu-burundi.org OR site:burundi-eco.com OR site:rtnb.bi) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = false
+

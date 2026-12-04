@@ -1,0 +1,33 @@
+# Mauritania. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country MR"` before `verified = true`.
+
+[[source]]
+id = "mr-national-media"
+name = "Mauritania Arabic media (cyber)"
+country = "MR"
+language = "ar"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:saharamedias.net OR site:alakhbar.info) (\"هجوم سيبراني\" OR اختراق OR \"الأمن السيبراني\" OR قراصنة OR ransomware)"
+hl = "ar"
+gl = "EG"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "mr-cridem"
+name = "Cridem Mauritania (cyber)"
+country = "MR"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:cridem.org) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+

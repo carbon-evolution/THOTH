@@ -1,0 +1,63 @@
+# Cuba. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country CU"` before `verified = true`.
+
+[[source]]
+id = "cu-gov"
+name = "Cuba cyber (in the news)"
+country = "CU"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Cuba) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "CU"
+focus = "National incidents and Cuba mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "cu-14ymedio"
+name = "14ymedio"
+country = "CU"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.14ymedio.com/rss/"
+filter = true
+focus = "Independent Cuban outlet"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "cu-eltoque"
+name = "El Toque"
+country = "CU"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://eltoque.com/feed"
+filter = true
+focus = "Independent Cuban outlet"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "cu-national-media"
+name = "Cuba state-run national media (cyber)"
+country = "CU"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:cubadebate.cu OR site:granma.cu) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "CU"
+focus = "Cubadebate and Granma (both state-run)"
+every_hours = 6
+verified = true
+

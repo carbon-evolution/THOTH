@@ -1,0 +1,153 @@
+# Philippines. Sources are verified with `make check ARGS="--country PH"` before `verified = true`.
+
+[[source]]
+id = "ph-cicc"
+name = "CICC (in the news)"
+country = "PH"
+language = "en"
+priority = 1
+kind = "gov"
+type = "gnews"
+query = 'CICC OR "Cybercrime Investigation and Coordinating Center"'
+hl = "en-PH"
+gl = "PH"
+focus = "Cybercrime alerts, scam advisories"
+verified = true
+
+[[source]]
+id = "ph-dict"
+name = "DICT (in the news)"
+country = "PH"
+language = "en"
+priority = 2
+kind = "gov"
+type = "gnews"
+query = 'DICT (cybersecurity OR hacked OR hackers OR "data breach" OR scam OR CERT-PH)'
+hl = "en-PH"
+gl = "PH"
+focus = "National cybersecurity plan, CERT-PH"
+verified = true
+
+[[source]]
+id = "ph-npc"
+name = "National Privacy Commission"
+country = "PH"
+language = "en"
+priority = 2
+kind = "gov"
+type = "rss"
+url = "https://privacy.gov.ph/feed"  # direct feed since 2026-12-05 (was Google News site:)
+every_hours = 6
+focus = "Breach notifications, Data Privacy Act"
+verified = true
+
+[[source]]
+id = "ph-inquirer"
+name = "Inquirer Technology"
+country = "PH"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://technology.inquirer.net/feed"
+focus = "Tech desk, filtered to cyber"
+verified = true
+
+[[source]]
+id = "ph-rappler"
+name = "Rappler"
+country = "PH"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.rappler.com/feed/"
+focus = "National news, filtered to cyber"
+verified = true
+
+[[source]]
+id = "ph-gma"
+name = "GMA News SciTech"
+country = "PH"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://data.gmanetwork.com/gno/rss/scitech/feed.xml"
+focus = "Sci-tech desk, filtered to cyber"
+verified = true
+
+[[source]]
+id = "ph-gnews"
+name = "Philippine cyber news (Google News)"
+country = "PH"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = 'Philippines (hackers OR hacked OR "data breach" OR ransomware OR cyberattack OR phishing OR "online scam" OR CICC)'
+hl = "en-PH"
+gl = "PH"
+focus = "Philstar, Inquirer, ABS-CBN, PNA and others, filtered to cyber"
+every_hours = 2
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "ph-yugatech"
+name = "YugaTech"
+country = "PH"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.yugatech.com/feed/"
+filter = true
+focus = "Philippine tech media"
+verified = true
+
+[[source]]
+id = "ph-bworld"
+name = "BusinessWorld"
+country = "PH"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.bworldonline.com/feed/"
+filter = true
+focus = "Philippine business daily"
+verified = true
+
+[[source]]
+id = "ph-media-gnews"
+name = "Philippines tech and national media (cyber)"
+country = "PH"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:techpinas.com OR site:mb.com.ph OR site:abs-cbn.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-PH"
+gl = "PH"
+focus = "TechPinas, Manila Bulletin, ABS-CBN"
+every_hours = 2
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# NEW: Inquirer main news desk (technology.inquirer.net is already covered by ph-inquirer).
+# probe: items=46 dated=46 cyber=3 newest=2026-12-04
+[[source]]
+id = "ph-inquirer-news"
+name = "Inquirer (cyber, Google News)"
+country = "PH"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = 'site:inquirer.net (cybersecurity OR hackers OR "data breach" OR ransomware OR phishing OR cybercrime)'
+hl = "en-PH"
+gl = "PH"
+focus = "Inquirer national desk cyber stories"
+verified = true

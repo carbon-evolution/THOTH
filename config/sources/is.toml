@@ -1,0 +1,36 @@
+# Iceland. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country IS"` before `verified = true`.
+
+[[source]]
+id = "is-certis"
+name = "CERT-IS"
+country = "IS"
+language = "en"
+priority = 2
+kind = "cert"
+type = "gnews"
+site = "cert.is"
+query = "*"
+hl = "is"
+gl = "IS"
+focus = "National cyber authority: alerts, guidance, incidents"
+every_hours = 3
+verified = false
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "is-media"
+name = "Iceland media (cyber)"
+country = "IS"
+language = "is"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:visir.is OR site:ruv.is OR site:icelandmonitor.mbl.is) (netárás OR tölvuárás OR gagnaleki OR ransomware OR hackers OR cyberattack)"
+hl = "en"
+gl = "US"
+focus = "National news, cyber and data-breach stories"
+every_hours = 6
+verified = true
+

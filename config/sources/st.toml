@@ -1,0 +1,18 @@
+# São Tomé and Príncipe. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country ST"` before `verified = true`.
+
+[[source]]
+id = "st-national-media"
+name = "Sao Tome and Principe media (cyber)"
+country = "ST"
+language = "pt"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:telanon.info) (ciberataque OR ransomware OR hacker OR \"vazamento de dados\" OR cibersegurança)"
+hl = "pt-PT"
+gl = "PT"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = false
+

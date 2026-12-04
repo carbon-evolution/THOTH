@@ -1,0 +1,35 @@
+# Namibia. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country NA"` before `verified = true`.
+
+[[source]]
+id = "na-csirt"
+name = "Namibia cyber (in the news)"
+country = "NA"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"NAM-CSIRT\" OR Namibia) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-NA"
+gl = "NA"
+focus = "National incidents and NAM-CSIRT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "na-national-media"
+name = "Namibia media (cyber)"
+country = "NA"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:namibian.com.na OR site:neweralive.na OR site:informante.web.na) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-NA"
+gl = "NA"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+

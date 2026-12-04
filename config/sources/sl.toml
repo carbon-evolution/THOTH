@@ -1,0 +1,18 @@
+# Sierra Leone. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country SL"` before `verified = true`.
+
+[[source]]
+id = "sl-national-media"
+name = "Sierra Leone national media (cyber)"
+country = "SL"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:ayvnews.com OR site:thesierraleonetelegraph.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+

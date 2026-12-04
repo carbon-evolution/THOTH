@@ -1,0 +1,17 @@
+# Czech (Czechia) plus common Slovak variants (Slovakia). Added 2026-12-03 from the keyword dictionary.
+cyberattack   = ["kybernetický útok", "kybernetické útoky", "kybernetického útoku", "hackerský útok", "hackerské útoky", "DDoS", "kybernetická špionáž", "kybernetická vojna", "hackeři", "APT"]
+ransomware    = ["ransomware", "ransomvér", "výkupní software", "vyděračský software", "vyděračský virus"]
+breach        = ["únik dat", "únik osobních údajů", "únik údajov", "únik informací", "únik informácií", "krádež dat", "krádež údajov", "darknet", "dark web"]
+vulnerability = ["bezpečnostní zranitelnost", "zranitelnost", "zraniteľnosť", "zero-day", "bezpečnostní chyba", "bezpečnostná chyba", "bezpečnostní aktualizace", "bezpečnostná aktualizácia"]
+malware       = ["škodlivý software", "škodlivý kód", "škodlivý softvér", "škodlivý program", "malware", "trojský kůň", "trójsky kôň", "botnet", "backdoor", "zadní vrátka"]
+cloud         = ["bezpečnost cloudu", "zabezpečení cloudu", "bezpečnosť cloudu", "chybná konfigurace", "AWS", "Azure"]
+identity      = ["krádež identity", "krádež totožnosti", "dvoufázové ověření", "dvojfaktorová autentizace", "dvojfaktorová autentifikácia", "ukradené přihlašovací údaje", "MFA"]
+ot            = ["kritická infrastruktura", "kritická infraštruktúra", "průmyslové řídicí systémy", "priemyselné riadiace systémy", "SCADA", "ICS", "OT bezpečnost"]
+ai            = ["deepfake", "prompt injection", "bezpečnost umělé inteligence", "bezpečnosť umelej inteligencie"]
+network       = ["kybernetická bezpečnost", "kybernetická bezpečnosť", "informační bezpečnost", "informačná bezpečnosť", "kybernetická obrana", "bezpečnost sítí", "firewall", "zero trust", "VPN"]
+regulation    = ["GDPR", "NÚKIB", "Úřad na ochranu osobních údajů", "ochrana osobních údajů", "ochrana osobných údajov", "NIS2", "zákon o kybernetické bezpečnosti"]
+fraud         = ["phishing", "podvodné SMS", "podvod na internetu", "internetový podvod", "sociální inženýrství", "sociálne inžinierstvo", "smishing", "vishing", "podvodné e-maily"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["zranitelnost", "zraniteľnosť", "zadní vrátka", "bezpečnostní chyba", "bezpečnostná chyba", "hackeři", "podvod na internetu", "internetový podvod"]

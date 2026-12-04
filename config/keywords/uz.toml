@@ -1,0 +1,19 @@
+# Uzbek (Uzbekistan, Latin script; ASCII terms match whole words only, so inflected forms are listed). Added 2026-12-03 from the keyword dictionary.
+cyberattack   = ["kiberhujum", "kiberhujumlar", "kiberhujumi", "xakerlik hujumi", "xakerlar", "kiberjinoyat", "kiberjosuslik"]
+ransomware    = ["tovlamachi dastur", "tovlamachi dasturlar", "tovlamachi virus"]
+breach        = ["ma'lumotlar sizib chiqishi", "ma'lumotlar o'g'irlanishi", "ma'lumotlar sizib chiqdi", "ma'lumotlar o'g'irlandi", "maʼlumotlar sizib chiqishi", "maʼlumotlar o‘g‘irlanishi", "ma'lumotlar oqishi"]
+vulnerability = ["xavfsizlik zaifligi", "xavfsizlik zaifliklari", "zaiflik", "zaifliklar", "nol kunlik zaiflik", "xavfsizlik yangilanishi"]
+malware       = ["zararli dastur", "zararli dasturlar", "zararli dasturiy ta'minot", "josuslik dasturi", "troyan virusi"]
+cloud         = ["bulutli xavfsizlik", "bulut xavfsizligi"]
+identity      = ["shaxsni o'g'irlash", "autentifikatsiya", "parol o'g'irlanishi"]
+ot            = ["sanoat boshqaruv tizimlari", "muhim infratuzilma", "kritik infratuzilma"]
+ai            = ["sun'iy intellekt xavfsizligi", "sun'iy intellekt", "dipfeyk"]
+network       = ["kiberxavfsizlik", "axborot xavfsizligi", "kiber himoya", "tarmoq xavfsizligi", "brandmauer"]
+regulation    = ["shaxsiy ma'lumotlar to'g'risidagi qonun", "kiberxavfsizlik to'g'risidagi qonun", "ma'lumotlarni himoya qilish"]
+fraud         = ["fishing", "kiberfiribgarlik", "onlayn firibgarlik", "ijtimoiy muhandislik", "soxta sayt", "firibgarlik"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["zaiflik", "zaifliklar", "firibgarlik", "soxta sayt", "ijtimoiy muhandislik", "sun'iy intellekt"]
+
+# unsure: tovlamachi virus; ma'lumotlar oqishi; brandmauer; apostrophe variants (ʼ, ‘) listed only for the breach phrases.

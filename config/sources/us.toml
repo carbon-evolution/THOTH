@@ -1,0 +1,320 @@
+# United States — federal agencies/standards + security press + mainstream.
+
+[[source]]
+id = "us-cisa-adv"
+name = "CISA Cybersecurity Advisories"
+country = "US"
+language = "en"
+priority = 1
+kind = "gov"
+type = "rss"
+url = "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+focus = "Alerts, ICS advisories, joint advisories"
+
+[[source]]
+id = "us-cisa-kev"
+name = "CISA Known Exploited Vulnerabilities"
+country = "US"
+language = "en"
+priority = 1
+kind = "gov"
+type = "kev"
+url = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+focus = "Actively exploited CVEs (feeds the KEV flag)"
+
+[[source]]
+id = "us-nist"
+name = "NIST Cybersecurity Insights"
+country = "US"
+language = "en"
+priority = 2
+kind = "gov"
+type = "rss"
+url = "https://www.nist.gov/blogs/cybersecurity-insights/rss.xml"
+focus = "Standards: CSF, SP 800, PQC"
+
+[[source]]
+id = "us-fbi-ic3"
+name = "FBI IC3 / FBI cyber"
+country = "US"
+language = "en"
+priority = 1
+kind = "gov"
+type = "gnews"
+site = "ic3.gov"
+query = "*"
+focus = "Public service announcements, fraud alerts"
+
+[[source]]
+id = "us-therecord"
+name = "The Record (Recorded Future News)"
+country = "US"
+language = "en"
+priority = 1
+kind = "news"
+type = "rss"
+url = "https://therecord.media/feed"
+focus = "Nation-state, ransomware, policy"
+
+[[source]]
+id = "us-bleeping"
+name = "BleepingComputer"
+country = "US"
+language = "en"
+priority = 1
+kind = "news"
+type = "gnews"
+site = "bleepingcomputer.com"
+query = "*"   # direct feed returns 403 to non-browser clients
+focus = "Breaches, ransomware, vulnerabilities"
+
+[[source]]
+id = "us-krebs"
+name = "Krebs on Security"
+country = "US"
+language = "en"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://krebsonsecurity.com/feed/"
+focus = "Cybercrime investigations"
+
+[[source]]
+id = "us-cyberscoop"
+name = "CyberScoop"
+country = "US"
+language = "en"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://cyberscoop.com/feed/"
+focus = "Government policy and incidents"
+
+[[source]]
+id = "us-darkreading"
+name = "Dark Reading"
+country = "US"
+language = "en"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://www.darkreading.com/rss.xml"
+focus = "Enterprise security"
+
+[[source]]
+id = "us-securityweek"
+name = "SecurityWeek"
+country = "US"
+language = "en"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://www.securityweek.com/feed/"
+focus = "Vulnerabilities, ICS, industry"
+
+[[source]]
+id = "us-reuters"
+name = "Reuters (cyber)"
+country = "US"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "reuters.com"
+focus = "Major incidents, sanctions, indictments"
+
+[[source]]
+id = "us-ap"
+name = "AP News (cyber)"
+country = "US"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "apnews.com"
+focus = "Major incidents"
+
+# --- Added 2026-12-03 from the source registry ---
+
+[[source]]
+id = "us-mitre-attack"
+name = "MITRE ATT&CK blog"
+country = "US"
+language = "en"
+priority = 3
+kind = "research"
+type = "rss"
+url = "https://medium.com/feed/mitre-attack"
+focus = "ATT&CK releases, TTP research"
+verified = true
+
+[[source]]
+id = "us-nsa"
+name = "NSA Cybersecurity"
+country = "US"
+language = "en"
+priority = 1
+kind = "gov"
+type = "gnews"
+site = "nsa.gov"
+query = "(cybersecurity OR advisory OR \"joint guidance\")"
+focus = "Cybersecurity advisories and technical guidance"
+verified = true
+
+[[source]]
+id = "us-certcc"
+name = "CERT/CC Vulnerability Notes"
+country = "US"
+language = "en"
+priority = 1
+kind = "cert"
+type = "rss"
+url = "https://www.kb.cert.org/vuls/atomfeed/"
+focus = "Coordinated vulnerability disclosure"
+verified = true
+
+[[source]]
+id = "us-fbi"
+name = "FBI (cyber)"
+country = "US"
+language = "en"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "fbi.gov"
+query = "(cybercrime OR cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+focus = "Cybercrime, takedowns, PSAs"
+verified = true
+
+[[source]]
+id = "us-dhs"
+name = "DHS (cyber)"
+country = "US"
+language = "en"
+priority = 3
+kind = "gov"
+type = "gnews"
+site = "dhs.gov"
+query = "(cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+focus = "National cyber policy, critical infrastructure"
+every_hours = 2
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "us-404media"
+name = "404 Media"
+country = "US"
+language = "en"
+priority = 3
+kind = "investigative"
+type = "rss"
+url = "https://www.404media.co/rss/"
+filter = true
+focus = "Investigative tech journalism: surveillance, hacking, privacy"
+verified = true
+
+[[source]]
+id = "us-arstechnica-sec"
+name = "Ars Technica Security"
+country = "US"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://arstechnica.com/security/feed/"
+focus = "Ars Technica security category"
+verified = true
+
+[[source]]
+id = "us-wired-sec"
+name = "WIRED Security"
+country = "US"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.wired.com/feed/category/security/latest/rss"
+focus = "WIRED security category"
+verified = true
+
+[[source]]
+id = "us-techcrunch-sec"
+name = "TechCrunch Security"
+country = "US"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://techcrunch.com/category/security/feed/"
+focus = "TechCrunch security category"
+verified = true
+
+[[source]]
+id = "us-theverge"
+name = "The Verge"
+country = "US"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.theverge.com/rss/index.xml"
+filter = true
+focus = "Technology news, whole-site feed keyword-filtered"
+verified = true
+
+[[source]]
+id = "us-national-media"
+name = "United States national media (cyber)"
+country = "US"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:axios.com OR site:politico.com OR site:washingtonpost.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Axios, Politico, Washington Post cyber coverage"
+every_hours = 2
+verified = true
+
+# ---------- Company incident filings (SEC EDGAR full-text search, no key) ----------
+[[source]]
+id = "us-sec-8k-cyber"
+name = "SEC EDGAR 8-K cybersecurity incident filings"
+country = "US"
+language = "en"
+priority = 1
+kind = "gov"
+type = "edgar"
+url = "https://efts.sec.gov/LATEST/search-index?q=%22cybersecurity%20incident%22&forms=8-K"
+focus = "US-listed companies' own incident disclosures: Item 1.05 (material) and Item 8.01 updates"
+verified = false
+
+[[source]]
+id = "us-sec-8k-item105"
+name = "SEC EDGAR 8-K Item 1.05 filings"
+country = "US"
+language = "en"
+priority = 1
+kind = "gov"
+type = "edgar"
+url = "https://efts.sec.gov/LATEST/search-index?q=%22Item%201.05%22&forms=8-K"
+focus = "Every 8-K that cites Item 1.05, Material Cybersecurity Incidents"
+verified = true
+
+# --- From CFIR (foreigninterference.org) and the outlets it cites, added 2026-12-06 ---
+[[source]]
+id = "us-openai-news"
+name = "OpenAI News (threat reports, cyber defense)"
+country = "US"
+language = "en"
+priority = 3
+kind = "vendor"
+type = "rss"
+url = "https://openai.com/news/rss.xml"
+filter = true
+every_hours = 6
+focus = "Disrupting malicious AI use (state influence operations, cyber misuse), AI cyber-defense announcements"
+verified = true

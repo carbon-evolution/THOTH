@@ -1,0 +1,35 @@
+# Rwanda. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country RW"` before `verified = true`.
+
+[[source]]
+id = "rw-csirt"
+name = "Rwanda cyber (in the news)"
+country = "RW"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"Rwanda CSIRT\" OR Rwanda) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and Rwanda CSIRT / NCSA mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "rw-national-media"
+name = "Rwanda media (cyber)"
+country = "RW"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:ktpress.rw OR site:newtimes.co.rw OR site:igihe.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+

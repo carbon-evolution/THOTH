@@ -1,0 +1,35 @@
+# Americas (regional). Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country XL"` before `verified = true`.
+
+[[source]]
+id = "xl-csirtamericas"
+name = "CSIRTAmericas / OAS cyber (in the news)"
+country = "XL"
+language = "en"
+priority = 3
+kind = "cert"
+type = "gnews"
+query = "(CSIRTAmericas OR \"OAS cybersecurity\" OR \"OEA ciberseguridad\") (cyber OR CSIRT OR cybersecurity OR ciberseguridad)"
+hl = "en-US"
+gl = "US"
+focus = "Government CSIRT network of the Americas"
+every_hours = 6
+verified = false
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "xl-caribbean-media"
+name = "Caribbean regional media (cyber)"
+country = "XL"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:loopnews.com OR site:caribbeannationalweekly.com OR site:caribbeannewsnow.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Loop Caribbean, Caribbean National Weekly, Caribbean News Now"
+every_hours = 6
+verified = true
+

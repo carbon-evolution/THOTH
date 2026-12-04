@@ -1,0 +1,19 @@
+# Traditional Chinese (Taiwan, Hong Kong). One array per category id.
+# Matching rules: non-ASCII terms match as substrings; ASCII terms match as whole
+# words; ASCII terms of 2-5 characters written in UPPERCASE are case-sensitive.
+cyberattack   = ["網路攻擊", "網攻", "駭客攻擊", "駭客", "APT", "入侵", "DDoS", "阻斷服務", "國家級駭客", "資安事件", "供應鏈攻擊"]
+ransomware    = ["勒索軟體", "勒索病毒", "勒索攻擊", "資料加密", "贖金"]
+breach        = ["個資外洩", "資料外洩", "資料洩漏", "個資洩漏", "外洩", "暗網", "資料外洩事件"]
+vulnerability = ["漏洞", "弱點", "CVE", "零時差漏洞", "零日漏洞", "修補", "更新修補", "KEV", "安全漏洞", "CVSS"]
+malware       = ["惡意程式", "惡意軟體", "木馬", "後門程式", "後門", "殭屍網路", "竊密程式"]
+cloud         = ["雲端安全", "雲端資安", "AWS", "Azure", "GCP", "SaaS安全"]
+identity      = ["身分驗證", "身份驗證", "特權帳號", "PAM", "IAM", "多因素驗證", "MFA", "帳號盜用"]
+ot            = ["工控資安", "工控", "ICS", "SCADA", "OT安全", "OT資安", "PLC", "關鍵基礎設施", "工業控制系統", "工控安全"]
+ai            = ["AI資安", "LLM安全", "AI代理攻擊", "提示注入", "生成式AI", "深偽", "Deepfake"]
+network       = ["防火牆", "零信任", "網路安全", "VPN", "資安防護", "資訊安全", "資安", "網路防禦"]
+regulation    = ["資通安全管理法", "資安法", "ISO 27001", "NIS2", "個資法", "資安署", "法規", "資安長"]
+fraud         = ["釣魚攻擊", "網路釣魚", "社交工程", "詐騙", "假冒", "電信詐騙", "投資詐騙"]
+
+# Terms with an everyday meaning ("loophole", "leak", "fraud"): they still tag a topic,
+# but cannot on their own make a mainstream story count as cyber news.
+_ambiguous = ["漏洞", "弱點", "外洩", "修補", "入侵", "後門", "法規", "假冒", "詐騙"]

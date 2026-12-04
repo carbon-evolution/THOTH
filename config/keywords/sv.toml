@@ -1,0 +1,18 @@
+# Swedish (Sweden, Finland). Added 2026-12-03 from the keyword dictionary.
+cyberattack   = ["cyberattack", "hackerattack", "dataintrång", "DDoS-attack", "APT"]
+ransomware    = ["utpressningsprogram", "ransomware", "lösensumma", "lösenprogram"]
+breach        = ["dataläcka", "dataläckage", "stulna uppgifter", "personuppgiftsincident", "dark web"]
+vulnerability = ["säkerhetsbrist", "noll-dagars sårbarhet", "sårbarhet", "säkerhetsuppdatering", "CVE"]
+malware       = ["skadlig kod", "skadeprogram", "trojan", "botnät", "spionprogram"]
+cloud         = ["molnsäkerhet", "säkerhet i molnet"]
+identity      = ["identitetsstöld", "inloggningsuppgifter", "autentisering", "tvåfaktorsautentisering"]
+ot            = ["kritisk infrastruktur", "industriella styrsystem", "samhällsviktig verksamhet", "OT-säkerhet"]
+ai            = ["AI-säkerhet", "deepfake"]
+network       = ["cybersäkerhet", "informationssäkerhet", "it-säkerhet", "brandvägg", "nätverkssäkerhet"]
+regulation    = ["NIS2", "GDPR", "Integritetsskyddsmyndigheten", "MSB", "Cybersäkerhetslagen", "dataskyddsförordningen", "säkerhetsskyddslagen"]
+fraud         = ["nätfiske", "phishing", "bedrägeri", "smishing"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["lösensumma", "bedrägeri", "sårbarhet", "autentisering", "samhällsviktig verksamhet", "dataintrång"]
+# unsure: lösenprogram not verified (kept out of strong use via ransom ambiguity); noll-dagars from dictionary.

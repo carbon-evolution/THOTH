@@ -1,0 +1,35 @@
+# Eswatini. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country SZ"` before `verified = true`.
+
+[[source]]
+id = "sz-cirt"
+name = "Eswatini cyber (in the news)"
+country = "SZ"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"SZ-CIRT\" OR Eswatini OR Swaziland) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and SZ-CIRT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "sz-national-media"
+name = "Eswatini media (cyber)"
+country = "SZ"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:observer.org.sz OR site:times.co.sz) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+

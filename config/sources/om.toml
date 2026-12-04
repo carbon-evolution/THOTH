@@ -1,0 +1,35 @@
+# Oman. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country OM"` before `verified = true`.
+
+[[source]]
+id = "om-ocert"
+name = "Oman cyber (in the news)"
+country = "OM"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Oman OR OCERT) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and OCERT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "om-media"
+name = "Oman media (cyber)"
+country = "OM"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:omanobserver.om OR site:timesofoman.com OR site:omannews.gov.om) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Oman Observer, Times of Oman, Oman News Agency (state agency)"
+every_hours = 6
+verified = true
+

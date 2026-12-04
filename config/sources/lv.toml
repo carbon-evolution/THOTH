@@ -1,0 +1,51 @@
+# Latvia. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country LV"` before `verified = true`.
+
+[[source]]
+id = "lv-certlv"
+name = "CERT.LV"
+country = "LV"
+language = "en"
+priority = 2
+kind = "cert"
+type = "gnews"
+site = "cert.lv"
+query = "*"
+hl = "lv"
+gl = "LV"
+focus = "National cyber authority: alerts, guidance, incidents"
+every_hours = 3
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "lv-gn-tech"
+name = "Latvia tech media (cyber)"
+country = "LV"
+language = "lv"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:kursors.lv) (kiberuzbrukums OR hakeri OR ransomware OR \"datu noplūde\" OR kiberdrošība)"
+hl = "lv"
+gl = "LV"
+focus = "Technology outlets: kursors.lv"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "lv-gn-mainstream"
+name = "Latvia national media (cyber)"
+country = "LV"
+language = "lv"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:lsm.lv OR site:delfi.lv) (kiberuzbrukums OR hakeri OR ransomware OR \"datu noplūde\" OR kiberdrošība)"
+hl = "lv"
+gl = "LV"
+focus = "National news outlets: lsm.lv, delfi.lv"
+every_hours = 6
+verified = true
+

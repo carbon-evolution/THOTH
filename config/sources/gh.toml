@@ -1,0 +1,50 @@
+# Ghana. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country GH"` before `verified = true`.
+
+[[source]]
+id = "gh-csa"
+name = "Ghana cyber (in the news)"
+country = "GH"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"Cyber Security Authority Ghana\" OR Ghana OR \"CERT-GH\") (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-GH"
+gl = "GH"
+focus = "National incidents and Cyber Security Authority Ghana mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "gh-tech-media"
+name = "Ghana tech media (cyber)"
+country = "GH"
+language = "en"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:techfocus24.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-GH"
+gl = "GH"
+focus = "Ghana tech news"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "gh-national-media"
+name = "Ghana national media (cyber)"
+country = "GH"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:citinewsroom.com OR site:myjoyonline.com OR site:graphic.com.gh OR site:ghanaweb.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-GH"
+gl = "GH"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+

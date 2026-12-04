@@ -1,0 +1,17 @@
+# German. Extended 2026-12-03 from the keyword dictionary.
+cyberattack   = ["Cyberangriff", "Cyberattacke", "Hackerangriff", "Hacker", "APT", "Angriff", "DDoS", "Spionage", "DDoS-Angriff", "Cyberkrieg", "Cyberkriminalität", "Cyberkriminelle", "Cyberkriminellen"]
+ransomware    = ["Ransomware", "Erpressungssoftware", "Lösegeld", "Erpressung"]
+breach        = ["Datenleck", "Datenpanne", "Datenabfluss", "Datendiebstahl", "Darknet", "Datenschutzverletzung"]
+vulnerability = ["Sicherheitslücke", "Schwachstelle", "CVE", "Zero-Day", "Patch", "Sicherheitsupdate", "Zero-Day-Schwachstelle"]
+malware       = ["Schadsoftware", "Malware", "Trojaner", "Hintertür", "Backdoor", "Botnetz", "Schadprogramm"]
+cloud         = ["Cloud-Sicherheit", "AWS", "Azure", "Fehlkonfiguration"]
+identity      = ["Authentifizierung", "privilegierte Konten", "PAM", "IAM", "Zwei-Faktor", "MFA", "Zugangsdaten", "Identitätsdiebstahl"]
+ot            = ["Industrieanlagen", "OT-Sicherheit", "ICS", "SCADA", "KRITIS", "kritische Infrastruktur", "PLC", "SPS"]
+ai            = ["KI-Sicherheit", "Prompt Injection", "Deepfake", "LLM"]
+network       = ["Firewall", "Zero Trust", "Netzwerksicherheit", "VPN", "Cybersicherheit", "IT-Sicherheit", "Informationssicherheit"]
+regulation    = ["NIS2", "NIS-2", "IT-Sicherheitsgesetz", "BSI-Gesetz", "DSGVO", "ISO 27001", "Cyber Resilience Act", "DORA", "Richtlinie", "Datenschutzbehörde"]
+fraud         = ["Phishing", "Social Engineering", "Betrug", "Betrugsmasche", "Smishing"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["Angriff", "Patch", "Erpressung", "Betrug", "Richtlinie", "Hintertür"]

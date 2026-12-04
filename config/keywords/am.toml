@@ -1,0 +1,19 @@
+# Amharic (Ethiopia, Ge'ez script). Added 2026-12-03 from the keyword dictionary.
+cyberattack   = ["የሳይበር ጥቃት", "የሳይበር ጥቃቶች", "ሳይበር ጥቃት", "የመረጃ ጠለፋ", "ሃከሮች"]
+ransomware    = ["ራንሰምዌር"]
+breach        = ["የመረጃ መፍሰስ", "የውሂብ ስርቆት", "የመረጃ ስርቆት"]
+vulnerability = ["የደህንነት ክፍተት", "ተጋላጭነት"]
+malware       = ["ማልዌር", "ጎጂ ሶፍትዌር"]
+cloud         = ["የደመና ደህንነት"]
+identity      = ["የማንነት ስርቆት", "የይለፍ ቃል ስርቆት"]
+ot            = ["ወሳኝ መሠረተ ልማት"]
+ai            = ["ሰው ሰራሽ አስተውሎት", "ዲፕፌክ"]
+network       = ["የሳይበር ደህንነት", "የመረጃ ደህንነት", "የመረጃ መረብ ደህንነት", "ፋየርዎል"]
+regulation    = ["የግል መረጃ ጥበቃ አዋጅ", "የኮምፒውተር ወንጀል አዋጅ"]
+fraud         = ["ፊሺንግ", "የሳይበር ማጭበርበር", "የበይነ መረብ ማጭበርበር"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["ተጋላጭነት", "ሃከሮች"]
+
+# unsure: የመረጃ ጠለፋ; የደህንነት ክፍተት; የደመና ደህንነት; ወሳኝ መሠረተ ልማት; ሰው ሰራሽ አስተውሎት; የግል መረጃ ጥበቃ አዋጅ; ራንሰምዌር (loanword).

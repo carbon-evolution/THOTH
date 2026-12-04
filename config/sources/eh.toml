@@ -1,0 +1,18 @@
+# W. Sahara. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country EH"` before `verified = true`.
+
+[[source]]
+id = "eh-sps"
+name = "Sahara Press Service (cyber)"
+country = "EH"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:spsrasd.info) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Sahrawi state news agency (Polisario)"
+every_hours = 6
+verified = false
+

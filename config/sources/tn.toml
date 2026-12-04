@@ -1,0 +1,51 @@
+# Tunisia. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country TN"` before `verified = true`.
+
+[[source]]
+id = "tn-cert"
+name = "Tunisia cyber (in the news)"
+country = "TN"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"tunCERT\" OR Tunisie OR Tunisia) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "National incidents and tunCERT / ANCS mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "tn-national-media"
+name = "Tunisia national media (cyber)"
+country = "TN"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:businessnews.com.tn OR site:kapitalis.com OR site:webdo.tn OR site:lapresse.tn) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# probe: items=9 dated=9 cyber=0 (html, no filter; titles are product names, e.g. "Google Android", "Produits Zyxel") newest=2026-12-04
+[[source]]
+id = "tn-ancs-vuln"
+name = "ANCS Tunisia vulnerability bulletins"
+country = "TN"
+language = "fr"
+priority = 1
+kind = "cert"
+type = "html"
+url = "https://www.ancs.tn/fr/vulnerabilites"
+link_pattern = "/fr/vulnerabilites/[a-z0-9-]+"
+dated_only = true
+focus = "National Cybersecurity Agency (ANCS) vulnerability advisories for products in use in Tunisia"
+every_hours = 6
+verified = true

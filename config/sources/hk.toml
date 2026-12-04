@@ -1,0 +1,183 @@
+# Hong Kong. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country HK"` before `verified = true`.
+
+[[source]]
+id = "hk-hkcert"
+name = "HKCERT"
+country = "HK"
+language = "zh-Hant"
+priority = 1
+kind = "cert"
+type = "rss"
+url = "https://www.hkcert.org/getrss/security-bulletin"
+focus = "Security bulletins"
+verified = true
+
+[[source]]
+id = "hk-govcert"
+name = "GovCERT.HK"
+country = "HK"
+language = "en"
+priority = 2
+kind = "cert"
+type = "gnews"
+site = "govcert.gov.hk"
+query = "*"
+focus = "Government CERT alerts"
+verified = true
+
+[[source]]
+id = "hk-gnews"
+name = "Hong Kong cyber (in the news)"
+country = "HK"
+language = "zh-Hant"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(網絡攻擊 OR 勒索軟件 OR 資料外洩 OR 黑客 OR 網絡安全) 香港"
+hl = "zh-HK"
+gl = "HK"
+filter = true
+focus = "HK incidents, PCPD, police cyber"
+every_hours = 2
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "hk-unwire"
+name = "Unwire.hk"
+country = "HK"
+language = "zh-Hant"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://unwire.hk/feed/"
+filter = true
+focus = "Hong Kong tech media"
+verified = true
+
+[[source]]
+id = "hk-scmp"
+name = "South China Morning Post"
+country = "HK"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.scmp.com/rss/91/feed"
+filter = true
+focus = "SCMP tech section"
+verified = true
+
+[[source]]
+id = "hk-hkfp"
+name = "Hong Kong Free Press"
+country = "HK"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://hongkongfp.com/feed/"
+filter = true
+focus = "Independent English-language news"
+verified = true
+
+[[source]]
+id = "hk-rthk"
+name = "RTHK"
+country = "HK"
+language = "zh-Hant"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://rthk.hk/rthk/news/rss/c_expressnews_clocal.xml"
+filter = true
+focus = "Public broadcaster local news"
+verified = true
+
+[[source]]
+id = "hk-media-gnews"
+name = "Hong Kong tech and national media (cyber)"
+country = "HK"
+language = "zh-Hant"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:hk01.com OR site:ezone.hk OR site:hkej.com) (資安 OR 駭客 OR 勒索軟體 OR 網路攻擊 OR 個資外洩 OR 資料外洩)"
+hl = "zh-Hant"
+gl = "HK"
+focus = "HK01, ezone, HKEJ"
+every_hours = 2
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# probe: items=100 dated=100 cyber=6 newest=2026-12-05
+[[source]]
+id = "hk-mingpao-gnews"
+name = "Ming Pao (cyber)"
+country = "HK"
+language = "zh-Hant"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "site:news.mingpao.com (黑客 OR 勒索軟件 OR 資料外洩 OR 網絡攻擊 OR 詐騙 OR 個人資料)"
+hl = "zh-HK"
+gl = "HK"
+filter = true
+focus = "Ming Pao local news, HK breaches"
+every_hours = 2
+verified = true
+
+# probe: items=57 dated=57 cyber=5 newest=2026-12-05
+[[source]]
+id = "hk-standard-gnews"
+name = "The Standard (cyber)"
+country = "HK"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "site:thestandard.com.hk (hack OR ransomware OR \"data breach\" OR cyberattack OR scam OR cybersecurity)"
+hl = "en-HK"
+gl = "HK"
+filter = true
+focus = "The Standard HK incidents"
+every_hours = 2
+verified = true
+
+# probe: items=100 dated=100 cyber=19 newest=2026-12-05
+# Uses HK wording; the existing hk-media-gnews uses Taiwan terms (資安, 駭客) and misses most HK01 stories.
+[[source]]
+id = "hk-hk01-gnews"
+name = "HK01 (cyber)"
+country = "HK"
+language = "zh-Hant"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "site:hk01.com (黑客 OR 勒索軟件 OR 資料外洩 OR 網絡攻擊 OR 網絡安全 OR 電騙)"
+hl = "zh-HK"
+gl = "HK"
+filter = true
+focus = "HK01 local news, breaches and scams"
+every_hours = 2
+verified = true
+
+# probe: items=54 dated=54 cyber=36 newest=2026-12-05
+# Catches PCPD, police CSTCB and OGCIO/government statements via news and gov.hk press releases, since pcpd.org.hk (bot challenge) and police.gov.hk have no usable feed.
+[[source]]
+id = "hk-gov-cyber-gnews"
+name = "HK PCPD / police cyber / government (in the news)"
+country = "HK"
+language = "zh-Hant"
+priority = 2
+kind = "mainstream"
+type = "gnews"
+query = "(網絡安全 OR 資料外洩 OR 黑客) (警方 OR 私隱專員公署 OR 網絡安全及科技罪案調查科) 香港"
+hl = "zh-HK"
+gl = "HK"
+filter = true
+focus = "PCPD, police cyber unit, government breach statements"
+every_hours = 2
+verified = true

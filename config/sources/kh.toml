@@ -1,0 +1,50 @@
+# Cambodia. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country KH"` before `verified = true`.
+
+[[source]]
+id = "kh-camcert"
+name = "Cambodia cyber (in the news)"
+country = "KH"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(CamCERT OR Cambodia) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and CamCERT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "kh-media-gnews"
+name = "Cambodia media (cyber)"
+country = "KH"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:khmertimes.com OR site:phnompenhpost.com OR site:kiripost.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Khmer Times, Phnom Penh Post, Kiripost"
+every_hours = 6
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# probe: items=14 dated=14 cyber=8 newest=2026-10-23
+[[source]]
+id = "kh-camcert-feed"
+name = "CamCERT advisories"
+country = "KH"
+language = "km"
+priority = 1
+kind = "cert"
+type = "rss"
+url = "https://www.camcert.gov.kh/feed/"
+intel = "government_advisory"
+focus = "Cambodia national CERT advisories (CamSA) and awareness posts (Khmer-language)"
+every_hours = 6
+verified = true

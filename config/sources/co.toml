@@ -1,0 +1,63 @@
+# Colombia. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country CO"` before `verified = true`.
+
+[[source]]
+id = "co-colcert"
+name = "Colombia cyber (in the news)"
+country = "CO"
+language = "es"
+priority = 2
+kind = "mainstream"
+type = "gnews"
+query = "(Colombia OR colCERT) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "CO"
+focus = "National incidents and colCERT / CCOC mentions, via news coverage"
+every_hours = 3
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "co-impactotic"
+name = "Impacto TIC"
+country = "CO"
+language = "es"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.impactotic.co/feed"
+filter = true
+focus = "Colombian ICT news"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "co-enter"
+name = "ENTER.CO"
+country = "CO"
+language = "es"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.enter.co/feed/"
+filter = true
+focus = "Colombian tech news"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "co-national-media"
+name = "Colombia national media (cyber)"
+country = "CO"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:eltiempo.com OR site:semana.com OR site:elespectador.com) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "CO"
+focus = "El Tiempo, Semana, El Espectador"
+every_hours = 6
+verified = true
+

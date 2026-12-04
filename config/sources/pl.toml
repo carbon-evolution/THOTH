@@ -1,0 +1,86 @@
+# Poland. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country PL"` before `verified = true`.
+
+[[source]]
+id = "pl-certpl"
+name = "CERT Polska (NASK)"
+country = "PL"
+language = "en"
+priority = 2
+kind = "cert"
+type = "rss"
+url = "https://cert.pl/en/rss.xml"
+focus = "National CERT advisories and warnings"
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "pl-sekurak"
+name = "Sekurak"
+country = "PL"
+language = "pl"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://sekurak.pl/feed/"
+focus = "Polish security news and tutorials"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "pl-niebezpiecznik"
+name = "Niebezpiecznik"
+country = "PL"
+language = "pl"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://niebezpiecznik.pl/feed/"
+focus = "Polish security news, scams and breaches"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "pl-cyberdefence24"
+name = "CyberDefence24"
+country = "PL"
+language = "pl"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://cyberdefence24.pl/feed"
+focus = "Polish cybersecurity and defence news"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "pl-gn-tech"
+name = "Poland tech media (cyber)"
+country = "PL"
+language = "pl"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:itwiz.pl) (cyberatak OR ransomware OR hakerzy OR \"wyciek danych\" OR cyberbezpieczeństwo)"
+hl = "pl"
+gl = "PL"
+focus = "Technology outlets: itwiz.pl"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "pl-gn-mainstream"
+name = "Poland national media (cyber)"
+country = "PL"
+language = "pl"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:tvn24.pl OR site:onet.pl OR site:rp.pl) (cyberatak OR ransomware OR hakerzy OR \"wyciek danych\" OR cyberbezpieczeństwo)"
+hl = "pl"
+gl = "PL"
+focus = "National news outlets: tvn24.pl, onet.pl, rp.pl"
+every_hours = 3
+verified = true
+

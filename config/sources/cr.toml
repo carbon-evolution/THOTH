@@ -1,0 +1,35 @@
+# Costa Rica. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country CR"` before `verified = true`.
+
+[[source]]
+id = "cr-csirt"
+name = "Costa Rica cyber (in the news)"
+country = "CR"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"Costa Rica\" OR CSIRT-CR) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "MX"
+focus = "National incidents and CSIRT-CR mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "cr-national-media"
+name = "Costa Rica national media (cyber)"
+country = "CR"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:crhoy.com OR site:delfino.cr OR site:elfinancierocr.com OR site:ameliarueda.com) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "MX"
+focus = "CRHoy, Delfino.cr, El Financiero, AmeliaRueda"
+every_hours = 6
+verified = true
+

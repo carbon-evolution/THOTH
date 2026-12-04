@@ -1,0 +1,79 @@
+# Argentina. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country AR"` before `verified = true`.
+
+[[source]]
+id = "ar-dnc"
+name = "Argentina cyber (in the news)"
+country = "AR"
+language = "es"
+priority = 2
+kind = "mainstream"
+type = "gnews"
+query = "(Argentina OR \"CERT.ar\") (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "AR"
+focus = "National incidents and Dirección Nacional de Ciberseguridad mentions, via news coverage"
+every_hours = 3
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "ar-seguinfo"
+name = "Segu-Info"
+country = "AR"
+language = "es"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(site:segu-info.com.ar) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "AR"
+focus = "Argentine cyber specialist (no verified RSS, via Google News)"
+every_hours = 6
+verified = false
+
+[[source]]
+id = "ar-itsitio"
+name = "ITSitio"
+country = "AR"
+language = "es"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.itsitio.com/feed/"
+filter = true
+focus = "Argentine IT news"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "ar-tech-media"
+name = "Argentina tech media (cyber)"
+country = "AR"
+language = "es"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:redusers.com) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "AR"
+focus = "RedUSERS"
+every_hours = 6
+verified = false
+
+[[source]]
+id = "ar-national-media"
+name = "Argentina national media (cyber)"
+country = "AR"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:clarin.com OR site:lanacion.com.ar OR site:infobae.com OR site:iprofesional.com) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "AR"
+focus = "Clarin, La Nacion, Infobae, iProfesional"
+every_hours = 6
+verified = true
+

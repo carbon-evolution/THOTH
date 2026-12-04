@@ -1,0 +1,36 @@
+# Macau. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country MO"` before `verified = true`.
+
+[[source]]
+id = "mo-mocert"
+name = "Macau cyber (in the news)"
+country = "MO"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"MOCERT\" OR Macau OR 澳門) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and MOCERT / Macau CARIC mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# probe: items=100 dated=100 cyber=21 newest=2026-12-05
+# Probed with hkcna.hk also in the query; that site is dropped here (mainland China news agency, not Macau). Re-probe after dropping.
+[[source]]
+id = "mo-media-gnews"
+name = "Macau media (cyber)"
+country = "MO"
+language = "zh-Hant"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:macaodaily.com OR site:tdm.com.mo OR site:cmcdn.com.mo) (黑客 OR 網絡攻擊 OR 勒索軟件 OR 資料外洩 OR 電信詐騙 OR 網絡安全 OR 網絡保安)"
+hl = "zh-HK"
+gl = "HK"
+filter = true
+focus = "Macao Daily, TDM, Macau media"
+every_hours = 6
+verified = true

@@ -1,0 +1,19 @@
+# Hungarian (Hungary). Added 2026-12-03 from the keyword dictionary.
+cyberattack   = ["kibertámadás", "hackertámadás", "hackerek", "DDoS", "DDoS-támadás", "kémkedés a neten", "kiberkémkedés", "kiberháború", "APT"]
+ransomware    = ["zsarolóvírus", "zsarolóprogram", "zsarolószoftver", "ransomware", "váltságdíj"]
+breach        = ["adatszivárgás", "adatvédelmi incidens", "adatlopás", "adatok kiszivárog", "adatbiztonsági incidens", "darkweb", "dark web"]
+vulnerability = ["biztonsági rés", "sérülékenység", "nulladik napi", "zero-day", "biztonsági frissítés", "biztonsági javítás", "kritikus sérülékenység"]
+malware       = ["kártevő", "kártékony program", "kártékony szoftver", "trójai", "botnet", "backdoor", "hátsó kapu", "malware"]
+cloud         = ["felhőbiztonság", "felhő biztonsága", "téves konfiguráció", "AWS", "Azure"]
+identity      = ["személyazonosság-lopás", "identitáslopás", "azonosítólopás", "kétfaktoros hitelesítés", "ellopott hitelesítő adat", "MFA"]
+ot            = ["kritikus infrastruktúra", "ipari irányítási rendszer", "SCADA", "ICS", "OT-biztonság", "létfontosságú rendszer"]
+ai            = ["deepfake", "prompt injection", "mesterséges intelligencia biztonság", "AI-biztonság"]
+network       = ["kiberbiztonság", "információbiztonság", "kibervédelem", "hálózatbiztonság", "tűzfal", "zero trust", "VPN"]
+regulation    = ["GDPR", "NAIH", "adatvédelmi hatóság", "NIS2", "személyes adatok védelme", "kiberbiztonsági törvény", "Nemzeti Kibervédelmi Intézet"]
+fraud         = ["adathalászat", "adathalász", "phishing", "online csalás", "internetes csalás", "telefonos csalás", "social engineering", "smishing", "vishing"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["sérülékenység", "hátsó kapu", "tűzfal", "online csalás", "telefonos csalás", "váltságdíj", "hackerek", "kártevő", ]
+
+# unsure: "adatok kiszivárog" and "kémkedés a neten" are loose phrasings; "kártevő" also means pest.

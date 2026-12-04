@@ -1,0 +1,35 @@
+# Guatemala. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country GT"` before `verified = true`.
+
+[[source]]
+id = "gt-gov"
+name = "Guatemala cyber (in the news)"
+country = "GT"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Guatemala) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "MX"
+focus = "National incidents and Guatemala CSIRT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "gt-national-media"
+name = "Guatemala national media (cyber)"
+country = "GT"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:prensalibre.com OR site:soy502.com OR site:republica.gt OR site:publinews.gt) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "MX"
+focus = "Prensa Libre, Soy502, Republica, Publinews"
+every_hours = 6
+verified = true
+

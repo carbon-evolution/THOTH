@@ -1,0 +1,78 @@
+# Mexico. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country MX"` before `verified = true`.
+
+[[source]]
+id = "mx-certmx"
+name = "Mexico cyber (in the news)"
+country = "MX"
+language = "es"
+priority = 2
+kind = "mainstream"
+type = "gnews"
+query = "(México OR CERT-MX) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "MX"
+focus = "National incidents and CERT-MX / Guardia Nacional mentions, via news coverage"
+every_hours = 3
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "mx-xataka"
+name = "Xataka Mexico"
+country = "MX"
+language = "es"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.xataka.com.mx/index.xml"
+filter = true
+focus = "Mexican consumer tech"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "mx-unocero"
+name = "Unocero"
+country = "MX"
+language = "es"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.unocero.com/feed/"
+filter = true
+focus = "Mexican tech news"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "mx-national-media"
+name = "Mexico national and business media (cyber)"
+country = "MX"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:expansion.mx OR site:eleconomista.com.mx OR site:forbes.com.mx OR site:eluniversal.com.mx OR site:milenio.com) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "MX"
+focus = "Expansion, El Economista, Forbes Mexico, El Universal, Milenio"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "mx-investigative-media"
+name = "Mexico investigative media (cyber)"
+country = "MX"
+language = "es"
+priority = 3
+kind = "investigative"
+type = "gnews"
+query = "(site:animalpolitico.com OR site:aristeguinoticias.com) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "MX"
+focus = "Animal Politico, Aristegui Noticias"
+every_hours = 3
+verified = true
+

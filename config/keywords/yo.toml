@@ -1,0 +1,19 @@
+# Yoruba (Nigeria, Benin; tone-marked forms plus the unmarked spellings most media use). Added 2026-12-03 from the keyword dictionary.
+cyberattack   = ["kọlu ayélujára", "ìkọlù orí ayélujára", "ikolu ori ayelujara", "kolu ayelujara"]
+ransomware    = []
+breach        = ["jíjí dátà", "ìfihàn dátà", "jiji data", "ifihan data"]
+vulnerability = []
+malware       = []
+cloud         = []
+identity      = []
+ot            = []
+ai            = []
+network       = ["ààbò ayélujára", "ààbò ìwífún", "ààbò orí ayélujára", "aabo ayelujara", "aabo iwifun", "aabo ori ayelujara"]
+regulation    = []
+fraud         = ["ìtanijẹ lórí ayélujára", "itanje lori ayelujara"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["ifihan data"]
+
+# unsure: most topics left empty (no reliable Yoruba terms known); ìkọlù orí ayélujára and the unmarked spellings are inferred from the dictionary terms.

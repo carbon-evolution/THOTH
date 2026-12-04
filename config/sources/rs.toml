@@ -1,0 +1,33 @@
+# Serbia. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country RS"` before `verified = true`.
+
+[[source]]
+id = "rs-gn-tech"
+name = "Serbia tech media (cyber)"
+country = "RS"
+language = "sr"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:benchmark.rs) (\"kibernetički napad\" OR hakeri OR ransomware OR \"curenje podataka\" OR \"sajber napad\")"
+hl = "sr"
+gl = "RS"
+focus = "Technology outlets: benchmark.rs"
+every_hours = 6
+verified = false
+
+[[source]]
+id = "rs-gn-mainstream"
+name = "Serbia national media (cyber)"
+country = "RS"
+language = "sr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:n1info.rs OR site:danas.rs OR site:rts.rs) (\"kibernetički napad\" OR hakeri OR ransomware OR \"curenje podataka\" OR \"sajber napad\")"
+hl = "sr"
+gl = "RS"
+focus = "National news outlets: n1info.rs, danas.rs, rts.rs"
+every_hours = 6
+verified = true
+

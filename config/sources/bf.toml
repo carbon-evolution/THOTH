@@ -1,0 +1,35 @@
+# Burkina Faso. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country BF"` before `verified = true`.
+
+[[source]]
+id = "bf-cirt"
+name = "Burkina Faso cyber (in the news)"
+country = "BF"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"CIRT.BF\" OR \"Burkina Faso\") (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "National incidents and CIRT.BF mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "bf-national-media"
+name = "Burkina Faso national media (cyber)"
+country = "BF"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:burkina24.com OR site:lefaso.net OR site:wakatsera.com OR site:sidwaya.info) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+

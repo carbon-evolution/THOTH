@@ -1,0 +1,19 @@
+# Azerbaijani (Azerbaijan, Latin script). Added 2026-12-03 from the keyword dictionary.
+cyberattack   = ["kiberhücum", "kiber hücum", "haker hücumu", "hakerlər", "kiberhücumlar", "kibercinayət", "kibercasusluq"]
+ransomware    = ["fidyə proqramı", "fidyə virusu", "fidyəçi proqram"]
+breach        = ["məlumat sızması", "məlumat oğurluğu", "məlumatların sızması", "məlumatların oğurlanması", "qaranlıq veb"]
+vulnerability = ["təhlükəsizlik boşluğu", "təhlükəsizlik boşluqları", "təhlükəsizlik zəifliyi", "sıfır gün", "sıfırıncı gün boşluğu", "təhlükəsizlik yeniləməsi"]
+malware       = ["zərərli proqram", "casus proqram", "troyan virusu", "bot şəbəkəsi"]
+cloud         = ["bulud təhlükəsizliyi"]
+identity      = ["şəxsiyyət oğurluğu", "şəxsiyyətin oğurlanması", "autentifikasiya", "parolların oğurlanması"]
+ot            = ["sənaye idarəetmə sistemləri", "kritik infrastruktur", "kritik informasiya infrastrukturu"]
+ai            = ["süni intellekt təhlükəsizliyi", "dipfeyk", "süni intellekt"]
+network       = ["kibertəhlükəsizlik", "informasiya təhlükəsizliyi", "kiber müdafiə", "şəbəkə təhlükəsizliyi", "brandmauer", "sıfır etibar"]
+regulation    = ["şəxsi məlumatlar haqqında qanun", "şəxsi məlumatların qorunması", "kibertəhlükəsizlik qanunu"]
+fraud         = ["fişinq", "kiber fırıldaqçılıq", "onlayn fırıldaq", "sosial mühəndislik", "saxta sayt", "fırıldaqçılıq"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["hakerlər", "sıfır gün", "fırıldaqçılıq", "saxta sayt", "sosial mühəndislik", "süni intellekt"]
+
+# unsure: fidyəçi proqram; bot şəbəkəsi; kibertəhlükəsizlik qanunu.

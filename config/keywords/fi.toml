@@ -1,0 +1,18 @@
+# Finnish (Finland). Added 2026-12-03 from the keyword dictionary. Non-ASCII terms are stems because Finnish inflects heavily.
+cyberattack   = ["kyberhyökkäy", "palvelunestohyökkäy", "hakkerihyökkäy", "kybervakoilu", "DDoS", "APT"]
+ransomware    = ["kiristyshaittaohjelma", "kiristysohjelma", "lunnaat"]
+breach        = ["tietovuoto", "tietovuodon", "tietomurto", "tietomurron", "tietomurrot", "varastettuja tietoja", "dark web"]
+vulnerability = ["haavoittuvuus", "haavoittuvuuden", "haavoittuvuuksia", "nollapäivä", "tietoturvapäivitys", "tietoturva-aukko", "CVE"]
+malware       = ["haittaohjelma", "troijalainen", "troijalaisen", "bottiverkko", "vakoiluohjelma"]
+cloud         = ["pilvitietoturva", "pilvipalveluiden tietoturva"]
+identity      = ["tunnistautuminen", "henkilöllisyysvarkaus", "käyttäjätunnukset", "tunnistetiedot"]
+ot            = ["kriittinen infrastruktuuri", "kriittisen infrastruktuurin", "teollisuuden ohjausjärjestelm"]
+ai            = ["tekoälyn tietoturva", "deepfake", "syväväärennös"]
+network       = ["kyberturvallisuus", "kyberturvallisuuden", "tietoturva", "palomuuri", "verkkoturvallisuus"]
+regulation    = ["tietosuoja", "tietosuojavaltuutettu", "NIS2", "GDPR", "Kyberturvallisuuskeskus", "Traficom"]
+fraud         = ["tietojenkalastelu", "phishing", "huijausviesti", "verkkopetos"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["lunnaat", "haavoittuvuus", "haavoittuvuuden", "haavoittuvuuksia", "tunnistautuminen", "tietosuoja", "nollapäivä"]
+# unsure: stems chosen deliberately; huijausviesti/verkkopetos/syväväärennös moderately sure.

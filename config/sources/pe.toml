@@ -1,0 +1,50 @@
+# Peru. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country PE"` before `verified = true`.
+
+[[source]]
+id = "pe-pecert"
+name = "Peru cyber (in the news)"
+country = "PE"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Perú OR PECERT) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "PE"
+focus = "National incidents and PECERT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "pe-tech-media"
+name = "Peru tech and business media (cyber)"
+country = "PE"
+language = "es"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:mercadonegro.pe OR site:gestion.pe) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "PE"
+focus = "Mercado Negro, Gestion"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "pe-national-media"
+name = "Peru national media (cyber)"
+country = "PE"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:larepublica.pe OR site:elcomercio.pe OR site:rpp.pe) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "PE"
+focus = "La Republica, El Comercio, RPP"
+every_hours = 6
+verified = true
+

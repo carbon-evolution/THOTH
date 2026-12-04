@@ -1,0 +1,459 @@
+# Japan.
+
+[[source]]
+id = "jp-jpcert"
+name = "JPCERT/CC"
+country = "JP"
+language = "ja"
+priority = 1
+kind = "cert"
+type = "rss"
+url = "https://www.jpcert.or.jp/rss/jpcert.rdf"
+focus = "Alerts and advisories"
+
+[[source]]
+id = "jp-jvn"
+name = "JVN iPedia (new vulnerabilities)"
+country = "JP"
+language = "ja"
+priority = 1
+kind = "cert"
+type = "rss"
+url = "https://jvndb.jvn.jp/ja/rss/jvndb_new.rdf"
+focus = "Japanese vulnerability database"
+
+[[source]]
+id = "jp-ipa"
+name = "IPA セキュリティ"
+country = "JP"
+language = "ja"
+priority = 1
+kind = "gov"
+type = "gnews"
+site = "ipa.go.jp"
+focus = "Security alerts, 10 major threats"
+
+[[source]]
+id = "jp-nisc"
+name = "NISC / 国家サイバー統括室"
+country = "JP"
+language = "ja"
+priority = 1
+kind = "gov"
+type = "gnews"
+site = "nisc.go.jp"
+query = "*"
+focus = "National policy, active cyber defence"
+
+[[source]]
+id = "jp-securitynext"
+name = "Security NEXT"
+country = "JP"
+language = "ja"
+priority = 1
+kind = "news"
+type = "rss"
+url = "https://www.security-next.com/feed"
+focus = "Daily incidents and breaches"
+
+[[source]]
+id = "jp-itmedia"
+name = "ITmedia エンタープライズ (セキュリティ)"
+country = "JP"
+language = "ja"
+priority = 2
+kind = "news"
+type = "gnews"
+site = "itmedia.co.jp"
+focus = "Enterprise security"
+
+[[source]]
+id = "jp-nikkei"
+name = "日経 xTECH / 日本経済新聞"
+country = "JP"
+language = "ja"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "nikkei.com"
+focus = "Corporate incidents"
+
+[[source]]
+id = "jp-nhk"
+name = "NHK (サイバー)"
+country = "JP"
+language = "ja"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "nhk.or.jp"
+focus = "National incidents"
+
+# --- Added 2026-12-03 from the source registry ---
+
+[[source]]
+id = "jp-nict"
+name = "NICT (cybersecurity)"
+country = "JP"
+language = "ja"
+priority = 3
+kind = "research"
+type = "gnews"
+site = "nict.go.jp"
+query = "サイバー OR セキュリティ OR NICTER"
+focus = "NICTER observations, cyber research"
+every_hours = 2
+verified = true
+
+[[source]]
+id = "jp-jnsa"
+name = "JNSA"
+country = "JP"
+language = "ja"
+priority = 3
+kind = "community"
+type = "gnews"
+site = "jnsa.org"
+query = "*"
+focus = "Japan Network Security Association"
+every_hours = 2
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "jp-scannetsecurity"
+name = "ScanNetSecurity"
+country = "JP"
+language = "ja"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://scan.netsecurity.ne.jp/rss/index.rdf"
+focus = "Japanese security news"
+verified = true
+
+[[source]]
+id = "jp-itmedia-security"
+name = "ITmedia Security"
+country = "JP"
+language = "ja"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://rss.itmedia.co.jp/rss/2.0/news_security.xml"
+focus = "ITmedia security channel"
+verified = true
+
+[[source]]
+id = "jp-itmedia-enterprise"
+name = "ITmedia Enterprise"
+country = "JP"
+language = "ja"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://rss.itmedia.co.jp/rss/2.0/enterprise.xml"
+filter = true
+focus = "ITmedia enterprise IT"
+verified = true
+
+[[source]]
+id = "jp-internetwatch"
+name = "INTERNET Watch"
+country = "JP"
+language = "ja"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://internet.watch.impress.co.jp/data/rss/1.0/iw/feed.rdf"
+filter = true
+focus = "Impress internet news"
+verified = true
+
+[[source]]
+id = "jp-impresswatch"
+name = "Impress Watch"
+country = "JP"
+language = "ja"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.watch.impress.co.jp/data/rss/1.0/ipw/feed.rdf"
+filter = true
+focus = "Impress Watch headlines"
+verified = true
+
+[[source]]
+id = "jp-japantimes"
+name = "The Japan Times"
+country = "JP"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.japantimes.co.jp/feed/"
+filter = true
+focus = "English-language national daily"
+verified = true
+
+[[source]]
+id = "jp-asahi"
+name = "Asahi Shimbun"
+country = "JP"
+language = "ja"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.asahi.com/rss/asahi/newsheadlines.rdf"
+filter = true
+focus = "National daily headlines"
+verified = true
+
+[[source]]
+id = "jp-tech-gnews"
+name = "Japan tech media (cyber)"
+country = "JP"
+language = "ja"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:ascii.jp OR site:xtech.nikkei.com) (サイバー攻撃 OR ランサムウェア OR 不正アクセス OR 情報漏えい OR 脆弱性)"
+hl = "ja"
+gl = "JP"
+focus = "ASCII.jp and Nikkei xTECH"
+every_hours = 2
+verified = true
+
+
+# --- Local sources, added 2026-12-05 (prefer local outlets) ---
+[[source]]
+id = "jp-piyolog"
+name = "piyolog"
+country = "JP"
+language = "ja"
+priority = 1
+kind = "community"
+type = "rss"
+url = "https://piyolog.hatenadiary.jp/rss"
+intel = "incident_response"
+focus = "Japan's leading incident tracker blog: breaches and attacks, with timelines"
+verified = true
+
+[[source]]
+id = "jp-ipa-alerts"
+name = "IPA 重要なセキュリティ情報"
+country = "JP"
+language = "ja"
+priority = 1
+kind = "gov"
+type = "rss"
+url = "https://www.ipa.go.jp/security/alert-rss.rdf"
+focus = "IPA urgent security alerts, direct feed"
+verified = true
+
+# --- Japanese companies by name, added 2026-12-05 (Japanese company audit) ---
+[[source]]
+id = "jp-corp-critical-1"
+name = "Japanese companies, Critical: Toyota, MUFG, Hitachi, NTT, SoftBank, SMBC, Mizuho, Tokyo Electron, Kioxia, Renesas (cyber)"
+country = "JP"
+language = "ja"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(トヨタ OR 三菱UFJ OR 日立 OR NTT OR ソフトバンク OR 三井住友銀行 OR みずほ OR 東京エレクトロン OR キオクシア OR ルネサス) (サイバー攻撃 OR ランサムウェア OR 不正アクセス OR 情報漏えい OR 個人情報漏洩 OR システム障害 OR 漏えい)"
+hl = "ja"
+gl = "JP"
+every_hours = 2
+focus = "Cyber incidents at major Japanese companies (company is the victim), from any outlet Google News indexes in Japan"
+verified = true
+
+# probe: items=29 dated=29 cyber=21 newest=2026-12-04
+[[source]]
+id = "jp-corp-critical-2"
+name = "Japanese companies, Critical: Fujitsu, NEC, NTT DATA, MHI, Mitsubishi Electric, Denso, FANUC, TEPCO, Kansai Electric, ENEOS (cyber)"
+country = "JP"
+language = "ja"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(富士通 OR NEC OR NTTデータ OR 三菱重工 OR 三菱電機 OR デンソー OR ファナック OR 東京電力 OR 関西電力 OR ENEOS) (サイバー攻撃 OR ランサムウェア OR 不正アクセス OR 情報漏えい OR 個人情報漏洩 OR システム障害 OR 漏えい)"
+hl = "ja"
+gl = "JP"
+every_hours = 2
+focus = "Cyber incidents at major Japanese companies (company is the victim), from any outlet Google News indexes in Japan"
+verified = true
+
+# probe: items=33 dated=33 cyber=13 newest=2026-12-05
+[[source]]
+id = "jp-corp-critical-3"
+name = "Japanese companies, Critical and top-50: KDDI, Nippon Steel, JAL, JR East, Mitsubishi Corp, Sony, Panasonic, Advantest, Toyota Tsusho, Honda (cyber)"
+country = "JP"
+language = "ja"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(KDDI OR 日本製鉄 OR 日本航空 OR JR東日本 OR 三菱商事 OR ソニー OR パナソニック OR アドバンテスト OR 豊田通商 OR ホンダ) (サイバー攻撃 OR ランサムウェア OR 不正アクセス OR 情報漏えい OR 個人情報漏洩 OR システム障害 OR 漏えい)"
+hl = "ja"
+gl = "JP"
+every_hours = 2
+focus = "Cyber incidents at major Japanese companies (company is the victim), from any outlet Google News indexes in Japan"
+verified = true
+
+# probe: items=100 dated=100 cyber=62 newest=2026-12-05
+[[source]]
+id = "jp-corp-top50-4"
+name = "Japanese companies, Top-50: Nissan, Fast Retailing, Keyence, Yaskawa, Murata, Japan Post, Tokio Marine, NRI, Rakuten, LINE Yahoo (cyber)"
+country = "JP"
+language = "ja"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(日産 OR ファーストリテイリング OR キーエンス OR 安川電機 OR 村田製作所 OR 日本郵政 OR 東京海上 OR 野村総合研究所 OR 楽天 OR LINEヤフー) (サイバー攻撃 OR ランサムウェア OR 不正アクセス OR 情報漏えい OR 個人情報漏洩 OR システム障害 OR 漏えい)"
+hl = "ja"
+gl = "JP"
+every_hours = 2
+focus = "Cyber incidents at major Japanese companies (company is the victim), from any outlet Google News indexes in Japan"
+verified = true
+
+# probe: items=34 dated=34 cyber=14 newest=2026-12-04
+[[source]]
+id = "jp-corp-top50-5"
+name = "Japanese companies, Top-50: JFE, Shin-Etsu, Sumitomo Electric, Komatsu, Takeda, Daiichi Sankyo, Seven & i, Aeon, Trend Micro, ANA (cyber)"
+country = "JP"
+language = "ja"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(JFE OR 信越化学 OR 住友電工 OR コマツ OR 武田薬品 OR 第一三共 OR セブン＆アイ OR イオン OR トレンドマイクロ OR 全日空) (サイバー攻撃 OR ランサムウェア OR 不正アクセス OR 情報漏えい OR 個人情報漏洩 OR システム障害 OR 漏えい)"
+hl = "ja"
+gl = "JP"
+every_hours = 2
+focus = "Cyber incidents at major Japanese companies (company is the victim), from any outlet Google News indexes in Japan"
+verified = true
+
+# probe: items=91 dated=91 cyber=62 newest=2026-12-05
+[[source]]
+id = "jp-corp-it-7"
+name = "Japanese companies, IT services, internet, telecom (cyber)"
+country = "JP"
+language = "ja"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(SCSK OR TIS OR BIPROGY OR 伊藤忠テクノソリューションズ OR サイバーエージェント OR リクルート OR GMO OR IIJ OR 日立システムズ OR 日立ソリューションズ) (サイバー攻撃 OR ランサムウェア OR 不正アクセス OR 情報漏えい OR 個人情報漏洩 OR システム障害 OR 漏えい)"
+hl = "ja"
+gl = "JP"
+every_hours = 2
+focus = "Cyber incidents at major Japanese companies (company is the victim), from any outlet Google News indexes in Japan"
+verified = true
+
+# probe: items=47 dated=47 cyber=12 newest=2026-12-04
+[[source]]
+id = "jp-corp-auto-8"
+name = "Japanese companies, Automotive and parts (cyber)"
+country = "JP"
+language = "ja"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(スズキ OR マツダ OR スバル OR いすゞ OR ヤマハ発動機 OR ブリヂストン OR ジェイテクト OR 日本精工 OR 三菱自動車 OR アイシン) (サイバー攻撃 OR ランサムウェア OR 不正アクセス OR 情報漏えい OR 個人情報漏洩 OR システム障害 OR 漏えい)"
+hl = "ja"
+gl = "JP"
+every_hours = 2
+focus = "Cyber incidents at major Japanese companies (company is the victim), from any outlet Google News indexes in Japan"
+verified = true
+
+# probe: items=100 dated=100 cyber=72 newest=2026-12-05
+[[source]]
+id = "jp-corp-finance-9"
+name = "Japanese companies, Insurers, securities, banks (cyber)"
+country = "JP"
+language = "ja"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(大和証券 OR 野村證券 OR MS&AD OR 損保ジャパン OR 第一生命 OR 日本生命 OR りそな OR SBI証券 OR ゆうちょ銀行 OR 楽天証券) (サイバー攻撃 OR ランサムウェア OR 不正アクセス OR 情報漏えい OR 個人情報漏洩 OR システム障害 OR 漏えい)"
+hl = "ja"
+gl = "JP"
+every_hours = 2
+focus = "Cyber incidents at major Japanese companies (company is the victim), from any outlet Google News indexes in Japan"
+verified = true
+
+# probe: items=26 dated=26 cyber=25 newest=2026-12-05
+[[source]]
+id = "jp-corp-energy-10"
+name = "Japanese companies, Utilities, energy, chemicals, steel (cyber)"
+country = "JP"
+language = "ja"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(中部電力 OR JERA OR 東京ガス OR 大阪ガス OR 出光興産 OR コスモエネルギー OR 神戸製鋼 OR 旭化成 OR 東レ OR レゾナック) (サイバー攻撃 OR ランサムウェア OR 不正アクセス OR 情報漏えい OR 個人情報漏洩 OR システム障害 OR 漏えい)"
+hl = "ja"
+gl = "JP"
+every_hours = 2
+focus = "Cyber incidents at major Japanese companies (company is the victim), from any outlet Google News indexes in Japan"
+verified = true
+
+# probe: items=42 dated=42 cyber=11 newest=2026-12-05
+[[source]]
+id = "jp-corp-heavy-11"
+name = "Japanese companies, Heavy industry, machinery, trading houses (cyber)"
+country = "JP"
+language = "ja"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(川崎重工 OR IHI OR 日本製鋼所 OR 日揮 OR クボタ OR 荏原製作所 OR 住友化学 OR 住友商事 OR 三井物産 OR 伊藤忠) (サイバー攻撃 OR ランサムウェア OR 不正アクセス OR 情報漏えい OR 個人情報漏洩 OR システム障害 OR 漏えい)"
+hl = "ja"
+gl = "JP"
+every_hours = 2
+focus = "Cyber incidents at major Japanese companies (company is the victim), from any outlet Google News indexes in Japan"
+verified = true
+
+# probe: items=42 dated=42 cyber=9 newest=2026-12-05
+[[source]]
+id = "jp-corp-consumer-12"
+name = "Japanese companies, Retail, food, beverage, tobacco (cyber)"
+country = "JP"
+language = "ja"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(メルカリ OR ドン・キホーテ OR 日本たばこ産業 OR アサヒ OR キリン OR サントリー OR 味の素 OR 日清食品 OR 明治ホールディングス OR ファミリーマート) (サイバー攻撃 OR ランサムウェア OR 不正アクセス OR 情報漏えい OR 個人情報漏洩 OR システム障害 OR 漏えい)"
+hl = "ja"
+gl = "JP"
+every_hours = 2
+focus = "Cyber incidents at major Japanese companies (company is the victim), from any outlet Google News indexes in Japan"
+verified = true
+
+# probe: items=62 dated=62 cyber=52 newest=2026-12-04
+[[source]]
+id = "jp-corp-extras-14"
+name = "Japanese companies, Companies hit in 2026-H2 supply-chain waves (cyber)"
+country = "JP"
+language = "ja"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(佐川急便 OR ヤマト運輸 OR ローソン OR 日本経済新聞 OR タイムズ OR ブックオフ OR ニチレイ OR ヤマダデンキ OR 良品計画 OR アスクル) (サイバー攻撃 OR ランサムウェア OR 不正アクセス OR 情報漏えい OR 個人情報漏洩 OR システム障害 OR 漏えい)"
+hl = "ja"
+gl = "JP"
+every_hours = 2
+focus = "Cyber incidents at major Japanese companies (company is the victim), from any outlet Google News indexes in Japan"
+verified = true
+
+# probe: items=100 dated=100 cyber=64 newest=2026-11-18 (Japanese Trend Micro security blog via feedburner; Patch Tuesday digests, threat research; ~1 post a week)
+[[source]]
+id = "jp-trendmicro-blog"
+name = "Trend Micro Japan security blog (トレンドマイクロ セキュリティブログ)"
+country = "JP"
+language = "ja"
+priority = 2
+kind = "research"
+type = "rss"
+url = "http://feeds.feedburner.com/tm-security-blog"
+filter = true
+every_hours = 6
+verified = true

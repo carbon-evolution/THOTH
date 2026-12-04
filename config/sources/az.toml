@@ -1,0 +1,50 @@
+# Azerbaijan. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country AZ"` before `verified = true`.
+
+[[source]]
+id = "az-cert"
+name = "Azerbaijan cyber (in the news)"
+country = "AZ"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Azerbaijan) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and CERT.GOV.AZ mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "az-gn-tech"
+name = "Azerbaijan tech media (cyber)"
+country = "AZ"
+language = "az"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:ictnews.az) (kiberhücum OR hakerlər OR ransomware OR \"məlumat sızması\" OR kibertəhlükəsizlik)"
+hl = "az"
+gl = "AZ"
+focus = "Technology outlets: ictnews.az"
+every_hours = 6
+verified = false
+
+[[source]]
+id = "az-gn-mainstream"
+name = "Azerbaijan national media (cyber)"
+country = "AZ"
+language = "az"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:trend.az OR site:report.az OR site:apa.az) (kiberhücum OR hakerlər OR ransomware OR \"məlumat sızması\" OR kibertəhlükəsizlik)"
+hl = "az"
+gl = "AZ"
+focus = "National news outlets: trend.az, report.az, apa.az"
+every_hours = 6
+verified = true
+

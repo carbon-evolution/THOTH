@@ -1,0 +1,18 @@
+# Sinhala (Sri Lanka). Added 2026-12-03 from the keyword dictionary.
+cyberattack   = ["සයිබර් ප්‍රහාරය", "සයිබර් ප්‍රහාර", "හැකින්", "හැකර්"]
+ransomware    = ["රැන්සම්වෙයාර්", "ransomware"]
+breach        = ["දත්ත කාන්දුව", "දත්ත සොරකම", "තොරතුරු කාන්දු"]
+vulnerability = ["ආරක්ෂක දුර්වලතා"]
+malware       = ["මැල්වෙයාර්"]
+cloud         = ["ක්ලවුඩ් ආරක්ෂාව"]
+identity      = ["අනන්‍යතා සොරකම"]
+ot            = ["තීරණාත්මක යටිතල පහසුකම්"]
+ai            = ["ඩීප්ෆේක්", "කෘත්‍රිම බුද්ධිය"]
+network       = ["සයිබර් ආරක්ෂාව", "තොරතුරු ආරක්ෂාව", "ෆයර්වෝල්"]
+regulation    = ["පුද්ගලික දත්ත ආරක්ෂණ පනත", "පරිගණක අපරාධ පනත"]
+fraud         = ["ෆිෂිං", "සයිබර් වංචා", "මාර්ගගත වංචා"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["කෘත්‍රිම බුද්ධිය", "දත්ත සොරකම"]
+# unsure: cloud, identity, ot, fraud (මාර්ගගත වංචා) and the regulation terms are best-effort Sinhala; native check advised.

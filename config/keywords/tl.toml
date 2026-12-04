@@ -1,0 +1,18 @@
+# Filipino / Tagalog (Philippines). Added 2026-12-03 from the keyword dictionary. ASCII-only: whole-word matches.
+cyberattack   = ["cyber attack", "cyberattack", "pag-hack", "na-hack", "hacker", "DDoS attack", "cybercrime", "cybercriminal"]
+ransomware    = ["ransomware"]
+breach        = ["paglabag sa datos", "pagtagas ng datos", "tagas ng datos", "pagnanakaw ng datos", "data leak"]
+vulnerability = ["kahinaan sa seguridad", "zero-day vulnerability", "zero-day"]
+malware       = ["malware", "spyware"]
+cloud         = ["seguridad sa cloud"]
+identity      = ["pagnanakaw ng pagkakakilanlan", "identity theft"]
+ot            = ["kritikal na imprastraktura", "industrial control system"]
+ai            = ["deepfake", "artificial intelligence"]
+network       = ["cybersecurity", "seguridad sa cyber", "seguridad ng impormasyon"]
+regulation    = ["Data Privacy Act", "National Privacy Commission", "DICT", "Cybercrime Prevention Act"]
+fraud         = ["phishing", "smishing", "online scam", "panloloko online", "scam"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["scam", "artificial intelligence", "zero-day"]
+# unsure: Tagalog has few native malware/identity terms; English loanwords are what media use.

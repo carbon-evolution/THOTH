@@ -1,0 +1,49 @@
+# Papua New Guinea. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country PG"` before `verified = true`.
+
+[[source]]
+id = "pg-ncsc"
+name = "Papua New Guinea cyber (in the news)"
+country = "PG"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"Papua New Guinea\" OR PNG) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and PNG National Cyber Security Centre mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "pg-postcourier"
+name = "Post-Courier"
+country = "PG"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://postcourier.com.pg/feed/"
+filter = true
+focus = "PNG national daily"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "pg-media-gnews"
+name = "Papua New Guinea media (cyber)"
+country = "PG"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:thenational.com.pg OR site:emtv.com.pg) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "The National, EMTV"
+every_hours = 6
+verified = true
+

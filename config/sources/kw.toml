@@ -1,0 +1,53 @@
+# Kuwait. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country KW"` before `verified = true`.
+
+[[source]]
+id = "kw-ncsc"
+name = "Kuwait cyber (in the news)"
+country = "KW"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Kuwait) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and Kuwait National Cybersecurity Center mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "kw-media"
+name = "Kuwait media (cyber)"
+country = "KW"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:kuwaittimes.com OR site:arabtimesonline.com OR site:kuna.net.kw) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Kuwait Times, Arab Times, KUNA (state news agency)"
+every_hours = 6
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# Kuwait proposals (probed 2026-12-06)
+
+# probe: items=100 dated=100 cyber=3 newest=2026-12-05
+[[source]]
+id = "kw-media-ar"
+name = "Kuwait media (cyber, Arabic)"
+country = "KW"
+language = "ar"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:alqabas.com OR site:alraimedia.com OR site:alanba.com.kw OR site:aljarida.com) (\"هجوم سيبراني\" OR اختراق OR \"الأمن السيبراني\" OR \"برامج الفدية\" OR احتيال OR \"تسريب بيانات\")"
+hl = "ar"
+gl = "KW"
+focus = "Al Qabas, Al Rai, Al Anba, Al Jarida (Kuwaiti Arabic dailies; no feeds available)"
+every_hours = 3
+verified = true

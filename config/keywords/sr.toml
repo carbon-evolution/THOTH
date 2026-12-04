@@ -1,0 +1,19 @@
+# Serbian, Croatian, Bosnian, Montenegrin (hr/bs/sr/me; Latin script plus main Serbian Cyrillic terms). Added 2026-12-03 from the keyword dictionary.
+cyberattack   = ["sajber napad", "kibernetički napad", "sajber napadi", "kibernetički napadi", "hakerski napad", "DDoS", "сајбер напад", "хакерски напад", "sajber špijunaža", "kibernetičko ratovanje", "hakeri"]
+ransomware    = ["ransomware", "ucjenjivački softver", "ucjenjivački virus", "softver za iznudu", "рансомвер", "otkupni softver"]
+breach        = ["curenje podataka", "istjecanje podataka", "krađa podataka", "povreda podataka", "цурење података", "dark web"]
+vulnerability = ["bezbednosni propust", "sigurnosni propust", "ranjivost", "ranjivost nultog dana", "zero-day", "sigurnosna ažuriranja", "безбедносни пропуст", "рањивост"]
+malware       = ["zlonamjerni softver", "zlonamerni softver", "zlonamjerni program", "zlonamerni program", "trojanac", "botnet", "backdoor", "malware", "злонамерни софтвер"]
+cloud         = ["sigurnost oblaka", "bezbednost oblaka", "sigurnost u oblaku", "pogrešna konfiguracija", "AWS", "Azure"]
+identity      = ["krađa identiteta", "krada identiteta", "dvofaktorska autentifikacija", "dvofaktorska autentikacija", "ukradeni pristupni podaci", "MFA"]
+ot            = ["kritična infrastruktura", "kritične infrastrukture", "industrijski kontrolni sustavi", "industrijski kontrolni sistemi", "SCADA", "ICS", "критична инфраструктура"]
+ai            = ["deepfake", "prompt injection", "sigurnost umjetne inteligencije", "bezbednost veštačke inteligencije", "дипфејк"]
+network       = ["sajber bezbednost", "kibernetička sigurnost", "informaciona sigurnost", "informacijska sigurnost", "sajber odbrana", "kibernetička zaštita", "vatrozid", "firewall", "zero trust", "сајбер безбедност"]
+regulation    = ["GDPR", "zaštita osobnih podataka", "zaštita ličnih podataka", "NIS2", "AZOP", "zakon o informacionoj bezbednosti", "zakon o kibernetičkoj sigurnosti"]
+fraud         = ["fišing", "phishing", "internetska prijevara", "internet prevara", "online prevara", "socijalni inženjering", "smishing", "vishing", "телефонска превара", "фишинг"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["ranjivost", "рањивост", "vatrozid", "hakeri", "online prevara", "internet prevara", "internetska prijevara", "backdoor"]
+
+# unsure: Cyrillic coverage is partial; "sigurnosna ažuriranja" kept generic; "otkupni softver" less common.

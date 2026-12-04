@@ -1,0 +1,105 @@
+# Africa (regional). Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country XA"` before `verified = true`.
+
+[[source]]
+id = "xa-africacert"
+name = "AfricaCERT (in the news)"
+country = "XA"
+language = "en"
+priority = 3
+kind = "cert"
+type = "gnews"
+query = "(AfricaCERT OR \"Africa CERT\") (cyber OR CERT OR incident OR cybersecurity)"
+hl = "en-US"
+gl = "US"
+focus = "African CERT coordination"
+every_hours = 6
+verified = false
+
+[[source]]
+id = "xa-au"
+name = "African Union (cyber)"
+country = "XA"
+language = "en"
+priority = 3
+kind = "gov"
+type = "gnews"
+site = "au.int"
+query = "(cyber OR cybersecurity OR \"Malabo Convention\")"
+focus = "Continental cyber policy"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "xa-techcabal"
+name = "TechCabal"
+country = "XA"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://techcabal.com/feed/"
+filter = true
+focus = "Pan-African tech, startups and security"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "xa-itwebafrica"
+name = "ITWeb Africa"
+country = "XA"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://itweb.africa/rss"
+filter = true
+focus = "Pan-African IT news"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "xa-allafrica"
+name = "AllAfrica"
+country = "XA"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf"
+filter = true
+focus = "Pan-African news aggregator"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "xa-africanews"
+name = "Africanews"
+country = "XA"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.africanews.com/feed/rss"
+filter = true
+focus = "Pan-African TV news"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "xa-african-business"
+name = "Africa-wide business media (cyber)"
+country = "XA"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:african.business OR site:africa.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Pan-African business magazines"
+every_hours = 6
+verified = true
+

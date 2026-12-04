@@ -1,0 +1,33 @@
+# Global settings for THOTH (Threat Horizon Observation & Tracking Hub).
+# Paths are relative to the project root.
+
+[storage]
+database = "data/cybernews.db"
+cache_dir = "data/cache"        # raw HTTP responses (one file per URL hash)
+cache_ttl_minutes = 30          # don't re-download a source more often than this
+retention_days = 365            # articles older than this are pruned by `prune`
+
+[collector]
+user_agent = "THOTH/0.2 (+threat news research; RSS reader)"
+timeout_seconds = 20
+max_workers = 8                 # parallel source fetches
+max_items_per_source = 100
+# Politeness: minimum seconds between two requests to the same host.
+per_host_delay_seconds = 2
+# Slower hosts (Google News rate-limits bursts with HTTP 429).
+# NVD allows 5 requests / 30 s without an API key (set NVD_API_KEY for 50 / 30 s).
+host_delays = { "news.google.com" = 4, "services.nvd.nist.gov" = 6.5 }
+
+[enrichment]
+nvd_lookups_per_run = 25        # CVEs looked up in NVD per collection run
+nvd_lookups_per_run_with_key = 200   # with NVD_API_KEY (0.7 s pacing, ~2.5 min max)
+nvd_retry_unscored_hours = 24   # re-check CVEs NVD has not scored yet after this long
+
+[server]
+host = "127.0.0.1"
+port = 8787
+
+[classifier]
+# Minimum keyword hits for an article from a `filter = true` source
+# (mainstream outlets) to be kept as cyber-relevant.
+min_hits_for_mainstream = 1

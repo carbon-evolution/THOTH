@@ -1,0 +1,35 @@
+# Benin. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country BJ"` before `verified = true`.
+
+[[source]]
+id = "bj-csirt"
+name = "Benin cyber (in the news)"
+country = "BJ"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"bjCSIRT\" OR Bénin OR Benin) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "National incidents and bjCSIRT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "bj-national-media"
+name = "Benin national media (cyber)"
+country = "BJ"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:banouto.bj OR site:beninwebtv.com OR site:24haubenin.info) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+

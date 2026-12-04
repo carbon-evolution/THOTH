@@ -1,0 +1,47 @@
+# Finland. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country FI"` before `verified = true`.
+
+[[source]]
+id = "fi-ncscfi"
+name = "NCSC-FI (Traficom)"
+country = "FI"
+language = "en"
+priority = 2
+kind = "cert"
+type = "rss"
+url = "https://www.kyberturvallisuuskeskus.fi/feed/rss/en"
+focus = "National CERT advisories and warnings"
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "fi-tech-media"
+name = "Finland tech media (cyber)"
+country = "FI"
+language = "fi"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:tivi.fi OR site:tietoviikko.fi OR site:afterdawn.com) (kyberhyökkäys OR kiristyshaittaohjelma OR ransomware OR tietomurto OR hakkeri)"
+hl = "fi"
+gl = "FI"
+focus = "Technology and IT news, security stories"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "fi-national-media"
+name = "Finland national media (cyber)"
+country = "FI"
+language = "fi"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:yle.fi OR site:hs.fi) (kyberhyökkäys OR kiristyshaittaohjelma OR ransomware OR tietomurto OR hakkeri)"
+hl = "fi"
+gl = "FI"
+focus = "National news, cyber and data-breach stories"
+every_hours = 6
+verified = true
+

@@ -1,0 +1,168 @@
+# Thailand. Sources are verified with `make check ARGS="--country TH"` before `verified = true`.
+
+[[source]]
+id = "th-thaicert"
+name = "ThaiCERT"
+country = "TH"
+language = "th"
+priority = 1
+kind = "cert"
+type = "gnews"
+site = "thaicert.or.th"
+query = "*"
+focus = "National CERT advisories"
+verified = true
+
+[[source]]
+id = "th-ncsa"
+name = "NCSA Thailand (สกมช.)"
+country = "TH"
+language = "th"
+priority = 1
+kind = "gov"
+type = "gnews"
+site = "ncsa.or.th"
+query = "*"
+focus = "Cybersecurity Act, CII guidance"
+verified = true
+
+[[source]]
+id = "th-blognone"
+name = "Blognone"
+country = "TH"
+language = "th"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://www.blognone.com/node/feed"
+filter = true
+focus = "Thai tech press, filtered to cyber"
+verified = true
+
+[[source]]
+id = "th-bangkokpost"
+name = "Bangkok Post (cyber)"
+country = "TH"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "bangkokpost.com"
+focus = "Call-centre gangs, breaches (English)"
+every_hours = 2
+verified = true
+
+[[source]]
+id = "th-nation"
+name = "The Nation Thailand (cyber)"
+country = "TH"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "nationthailand.com"
+focus = "National incidents (English)"
+every_hours = 2
+verified = true
+
+[[source]]
+id = "th-thairath"
+name = "ไทยรัฐ Thairath"
+country = "TH"
+language = "th"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "thairath.co.th"
+focus = "Thai-language scams and incidents"
+every_hours = 2
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "th-techtalkthai"
+name = "TechTalkThai"
+country = "TH"
+language = "th"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.techtalkthai.com/feed/"
+filter = true
+focus = "Thai enterprise IT and security"
+verified = true
+
+[[source]]
+id = "th-beartai"
+name = "Beartai"
+country = "TH"
+language = "th"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.beartai.com/feed"
+filter = true
+focus = "Thai consumer tech"
+verified = true
+
+[[source]]
+id = "th-security-gnews"
+name = "Thailand security media (cyber)"
+country = "TH"
+language = "th"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(site:thailandcybersecuritynews.com) (แฮกเกอร์ OR แรนซัมแวร์ OR \"โจมตีทางไซเบอร์\" OR \"ข้อมูลรั่วไหล\")"
+hl = "th"
+gl = "TH"
+focus = "Thailand Cybersecurity News"
+verified = false
+
+[[source]]
+id = "th-media-gnews"
+name = "Thailand tech and public media (cyber)"
+country = "TH"
+language = "th"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:thaiware.com OR site:thaipbs.or.th) (แฮกเกอร์ OR แรนซัมแวร์ OR \"โจมตีทางไซเบอร์\" OR \"ข้อมูลรั่วไหล\")"
+hl = "th"
+gl = "TH"
+focus = "Thaiware, Thai PBS"
+every_hours = 2
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# probe: items=100 dated=100 cyber=8 newest=2026-12-04
+[[source]]
+id = "th-matichon-khaosod-gnews"
+name = "Matichon + Khaosod (cyber)"
+country = "TH"
+language = "th"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:matichon.co.th OR site:khaosod.co.th) (แฮกเกอร์ OR แรนซัมแวร์ OR \"โจมตีทางไซเบอร์\" OR \"ข้อมูลรั่วไหล\" OR มิจฉาชีพ OR \"ภัยไซเบอร์\")"
+hl = "th"
+gl = "TH"
+focus = "Thai mainstream: government hacks, scams, cyber police"
+every_hours = 2
+verified = true
+
+# probe: items=10 dated=10 cyber=1 newest=2026-12-04
+[[source]]
+id = "th-techsauce"
+name = "Techsauce"
+country = "TH"
+language = "th"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.techsauce.co/feed"
+filter = true
+focus = "Thai startup/tech press, filtered to cyber"
+every_hours = 6
+verified = true

@@ -1,0 +1,179 @@
+# China. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country CN"` before `verified = true`.
+
+[[source]]
+id = "cn-cncert"
+name = "CNCERT/CC"
+country = "CN"
+language = "zh-Hans"
+priority = 1
+kind = "cert"
+type = "gnews"
+site = "cert.org.cn"
+query = "*"
+focus = "National CERT reports and warnings"
+verified = false
+
+[[source]]
+id = "cn-cac"
+name = "Cyberspace Administration of China (security)"
+country = "CN"
+language = "zh-Hans"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "cac.gov.cn"
+query = "网络安全 OR 数据安全 OR 个人信息 OR 网络攻击"
+focus = "Cybersecurity regulation and enforcement"
+verified = true
+
+[[source]]
+id = "cn-freebuf"
+name = "FreeBuf"
+country = "CN"
+language = "zh-Hans"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://www.freebuf.com/feed"
+focus = "Chinese security press"
+verified = true
+
+[[source]]
+id = "cn-gnews"
+name = "China cybersecurity (in the news)"
+country = "CN"
+language = "zh-Hans"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(网络攻击 OR 勒索软件 OR 数据泄露 OR 黑客 OR 网络安全) 中国"
+hl = "zh-CN"
+gl = "CN"
+filter = true
+focus = "Mainland China cyber news via Chinese-language coverage"
+every_hours = 2
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "cn-4hou"
+name = "4hou (嘶吼)"
+country = "CN"
+language = "zh-Hans"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://www.4hou.com/feed"
+focus = "Chinese security research and news"
+verified = true
+
+[[source]]
+id = "cn-ithome"
+name = "IT之家 (ITHome)"
+country = "CN"
+language = "zh-Hans"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.ithome.com/rss/"
+filter = true
+focus = "Chinese tech news"
+verified = true
+
+[[source]]
+id = "cn-security-gnews"
+name = "China security media (cyber)"
+country = "CN"
+language = "zh-Hans"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(site:anquanke.com) (网络安全 OR 黑客 OR 勒索软件 OR 网络攻击 OR 数据泄露)"
+hl = "zh-Hans"
+gl = "CN"
+focus = "安全客 Anquanke"
+verified = true
+
+[[source]]
+id = "cn-vendor-gnews"
+name = "China security vendor research blogs"
+country = "CN"
+language = "zh-Hans"
+priority = 3
+kind = "vendor"
+type = "gnews"
+query = "(site:ti.qianxin.com OR site:blog.nsfocus.net) (网络安全 OR 黑客 OR 勒索软件 OR 网络攻击 OR 数据泄露)"
+hl = "zh-Hans"
+gl = "CN"
+focus = "QiAnXin and NSFOCUS threat research"
+every_hours = 2
+verified = true
+
+[[source]]
+id = "cn-tech-gnews"
+name = "China tech media (cyber)"
+country = "CN"
+language = "zh-Hans"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:51cto.com OR site:csdn.net OR site:36kr.com) (网络安全 OR 黑客 OR 勒索软件 OR 网络攻击 OR 数据泄露)"
+hl = "zh-Hans"
+gl = "CN"
+focus = "51CTO, CSDN, 36Kr"
+every_hours = 2
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# China proposals. Probed 2026-12-05 from the collector container.
+
+# probe: items=84 dated=84 cyber=14 newest=2026-12-04
+[[source]]
+id = "cn-secrss"
+name = "安全内参 (secrss)"
+country = "CN"
+language = "zh-Hans"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "site:secrss.com (网络安全 OR 勒索 OR 数据泄露 OR 漏洞 OR 黑客)"
+hl = "zh-CN"
+gl = "CN"
+filter = true
+focus = "Chinese security trade press (breaches, regulation, advisories)"
+verified = true
+
+# probe: items=100 dated=100 cyber=51 newest=2026-12-05
+[[source]]
+id = "cn-cnvd-mps"
+name = "CNVD and Ministry of Public Security"
+country = "CN"
+language = "zh-Hans"
+priority = 2
+kind = "gov"
+type = "gnews"
+query = "site:cnvd.org.cn OR site:mps.gov.cn (漏洞 OR 网络安全 OR 网络诈骗 OR 黑客)"
+hl = "zh-CN"
+gl = "CN"
+filter = true
+intel = "government_advisory"
+focus = "National vulnerability database patch notices and police cybercrime"
+every_hours = 6
+verified = true
+
+# probe: items=15 dated=15 cyber=5 newest=2026-12-04
+[[source]]
+id = "cn-seebug-paper"
+name = "Seebug Paper (Knownsec)"
+country = "CN"
+language = "zh-Hans"
+priority = 3
+kind = "research"
+type = "rss"
+url = "https://paper.seebug.org/rss/"
+filter = true
+focus = "Translated security research papers and vulnerability write-ups"
+every_hours = 6
+verified = true

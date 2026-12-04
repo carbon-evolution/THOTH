@@ -1,0 +1,275 @@
+# Vietnam. ais.gov.vn and khonggianmang.vn do not answer from outside Vietnam, so the
+# authorities are followed through news coverage (Google News) instead of their own sites. Sources are verified with `make check ARGS="--country VN"` before `verified = true`.
+
+[[source]]
+id = "vn-ais"
+name = "Cục An toàn thông tin / NCSC (in the news)"
+country = "VN"
+language = "vi"
+priority = 1
+kind = "gov"
+type = "gnews"
+query = '"Cục An toàn thông tin" OR "Trung tâm Giám sát an toàn không gian mạng" OR VNCERT'
+focus = "National infosec authority, VNCERT/CC warnings"
+verified = true
+
+[[source]]
+id = "vn-vnexpress"
+name = "VnExpress Số hóa"
+country = "VN"
+language = "vi"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://vnexpress.net/rss/so-hoa.rss"
+focus = "Digital desk, filtered to cyber"
+verified = true
+
+[[source]]
+id = "vn-tuoitre"
+name = "Tuổi Trẻ Nhịp sống số"
+country = "VN"
+language = "vi"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://tuoitre.vn/rss/nhip-song-so.rss"
+focus = "Digital life desk, filtered to cyber"
+verified = true
+
+[[source]]
+id = "vn-vietnamnet"
+name = "VietNamNet / ICTnews"
+country = "VN"
+language = "vi"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "vietnamnet.vn"
+focus = "ICT news, fraud, data leaks"
+every_hours = 2
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "vn-thanhnien"
+name = "Thanh Nien"
+country = "VN"
+language = "vi"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://thanhnien.vn/rss/cong-nghe.rss"
+filter = true
+focus = "Technology section"
+verified = true
+
+[[source]]
+id = "vn-media-gnews"
+name = "Vietnam tech and national media (cyber)"
+country = "VN"
+language = "vi"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:vietnamplus.vn OR site:vnreview.vn OR site:ictnews.vietnamnet.vn) (\"tấn công mạng\" OR \"mã độc\" OR ransomware OR \"rò rỉ dữ liệu\" OR hacker)"
+hl = "vi"
+gl = "VN"
+focus = "VietnamPlus, VnReview, ICTNews"
+every_hours = 2
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# probe: items=100 dated=100 cyber=39 newest=2026-11-28
+[[source]]
+id = "vn-antoanthongtin"
+name = "Tạp chí An toàn thông tin (Ban Cơ yếu Chính phủ)"
+country = "VN"
+language = "vi"
+priority = 1
+kind = "gov"
+type = "gnews"
+site = "antoanthongtin.vn"
+hl = "vi"
+gl = "VN"
+focus = "Government information-security magazine: advisories, malware analysis, patches"
+every_hours = 6
+verified = true
+
+# probe: items=74 dated=74 cyber=4 newest=2026-12-05
+[[source]]
+id = "vn-news-gnews"
+name = "Znews / Pháp luật TP.HCM / VnExpress / Tuổi Trẻ (cyber)"
+country = "VN"
+language = "vi"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:znews.vn OR site:plo.vn OR site:vnexpress.net OR site:tuoitre.vn) (\"tấn công mạng\" OR \"mã độc\" OR \"rò rỉ dữ liệu\" OR \"lừa đảo trực tuyến\" OR hacker)"
+hl = "vi"
+gl = "VN"
+focus = "Znews and Pháp luật TP.HCM (no working cyber feed), plus extra VnExpress/Tuổi Trẻ cyber stories"
+every_hours = 2
+verified = true
+
+# probe: items=100 dated=100 cyber=3 newest=2026-12-04
+[[source]]
+id = "vn-police-gnews"
+name = "Công an Nhân dân / Báo Công an (cyber)"
+country = "VN"
+language = "vi"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(site:cand.com.vn OR site:congan.com.vn OR site:bocongan.gov.vn) (\"tấn công mạng\" OR \"an ninh mạng\" OR \"lừa đảo qua mạng\" OR \"mã độc\")"
+hl = "vi"
+gl = "VN"
+focus = "Ministry of Public Security outlets (A05 cybercrime coverage), deepfake and online fraud"
+every_hours = 6
+verified = true
+
+# --- Vietnamese companies by name, added 2026-12-05 (Vietnamese company audit) ---
+[[source]]
+id = "vn-corp-core-1"
+name = "Vietnam top state groups, banks and Vingroup (priority names, cyber)"
+country = "VN"
+language = "vi"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(Viettel OR FPT OR VNPT OR Vingroup OR Vietcombank OR BIDV OR VietinBank OR PetroVietnam OR EVN OR Petrolimex) (hacker OR \"tin tặc\" OR \"tấn công mạng\" OR \"rò rỉ dữ liệu\" OR \"lộ lọt dữ liệu\" OR ransomware OR \"mã độc tống tiền\")"
+hl = "vi"
+gl = "VN"
+every_hours = 2
+focus = "Cyber incidents at major Vietnamese companies (company is the victim), from any outlet Google News indexes in Vietnam"
+verified = true
+
+# probe: items=1 dated=1 cyber=0 newest=2026-12-04  (not enabled: no cyber-relevant items in the 7-day window; uncomment to try later)
+# [[source]]
+# id = "vn-corp-core-2"
+# name = "Vietnam VinFast, airlines, Hoa Phat, CMC, MobiFone and VNG (cyber)"
+# country = "VN"
+# language = "vi"
+# priority = 2
+# kind = "news"
+# type = "gnews"
+# query = "(VinFast OR Vietjet OR \"Vietnam Airlines\" OR CMC OR \"Hòa Phát\" OR MobiFone OR VNG OR Zalo OR VinaPhone OR \"FPT Telecom\") (hacker OR \"tin tặc\" OR \"tấn công mạng\" OR \"rò rỉ dữ liệu\" OR \"lộ lọt dữ liệu\" OR ransomware OR \"mã độc tống tiền\")"
+# hl = "vi"
+# gl = "VN"
+# every_hours = 2
+# focus = "Cyber incidents at major Vietnamese companies (company is the victim), from any outlet Google News indexes in Vietnam"
+# verified = false
+
+# probe: items=4 dated=4 cyber=1 newest=2026-12-05
+[[source]]
+id = "vn-corp-banks"
+name = "Vietnam commercial banks (cyber)"
+country = "VN"
+language = "vi"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(Agribank OR Techcombank OR MBBank OR ACB OR VPBank OR HDBank OR Sacombank OR SHB OR TPBank OR VIB) (hacker OR \"tin tặc\" OR \"tấn công mạng\" OR \"rò rỉ dữ liệu\" OR \"lộ lọt dữ liệu\" OR ransomware OR \"mã độc tống tiền\")"
+hl = "vi"
+gl = "VN"
+every_hours = 2
+focus = "Cyber incidents at major Vietnamese companies (company is the victim), from any outlet Google News indexes in Vietnam"
+verified = true
+
+# probe: items=7 dated=7 cyber=0 newest=2026-12-04  (not enabled: no cyber-relevant items in the 7-day window; uncomment to try later)
+# [[source]]
+# id = "vn-corp-finance"
+# name = "Vietnam smaller banks, securities firms and payments (cyber)"
+# country = "VN"
+# language = "vi"
+# priority = 2
+# kind = "news"
+# type = "gnews"
+# query = "(SeABank OR Eximbank OR LPBank OR OCB OR SSI OR VNDirect OR MoMo OR VNPAY OR NAPAS OR \"Bảo Việt\") (hacker OR \"tin tặc\" OR \"tấn công mạng\" OR \"rò rỉ dữ liệu\" OR \"lộ lọt dữ liệu\" OR ransomware OR \"mã độc tống tiền\")"
+# hl = "vi"
+# gl = "VN"
+# every_hours = 2
+# focus = "Cyber incidents at major Vietnamese companies (company is the victim), from any outlet Google News indexes in Vietnam"
+# verified = false
+
+# probe: items=0  (not enabled: no cyber-relevant items in the 7-day window; uncomment to try later)
+# [[source]]
+# id = "vn-corp-energy"
+# name = "Vietnam energy, oil, gas, coal and power grid companies (cyber)"
+# country = "VN"
+# language = "vi"
+# priority = 2
+# kind = "news"
+# type = "gnews"
+# query = "(\"PV GAS\" OR \"PV Power\" OR \"Bình Sơn\" OR EVNNPT OR EVNHCMC OR EVNSPC OR EVNHANOI OR Vinacomin OR Vinachem OR GELEX) (hacker OR \"tin tặc\" OR \"tấn công mạng\" OR \"rò rỉ dữ liệu\" OR \"lộ lọt dữ liệu\" OR ransomware OR \"mã độc tống tiền\")"
+# hl = "vi"
+# gl = "VN"
+# every_hours = 2
+# focus = "Cyber incidents at major Vietnamese companies (company is the victim), from any outlet Google News indexes in Vietnam"
+# verified = false
+
+# probe: items=2 dated=2 cyber=1 newest=2026-12-03
+[[source]]
+id = "vn-corp-retail"
+name = "Vietnam retail, consumer goods and pharmacy chains (cyber)"
+country = "VN"
+language = "vi"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(Masan OR WinMart OR \"Thế Giới Di Động\" OR \"Điện Máy Xanh\" OR \"Bách Hóa Xanh\" OR Vinamilk OR \"FPT Shop\" OR \"Long Châu\" OR Pharmacity OR \"Saigon Co.op\") (hacker OR \"tin tặc\" OR \"tấn công mạng\" OR \"rò rỉ dữ liệu\" OR \"lộ lọt dữ liệu\" OR ransomware OR \"mã độc tống tiền\")"
+hl = "vi"
+gl = "VN"
+every_hours = 2
+focus = "Cyber incidents at major Vietnamese companies (company is the victim), from any outlet Google News indexes in Vietnam"
+verified = true
+
+# probe: items=0  (not enabled: no cyber-relevant items in the 7-day window; uncomment to try later)
+# [[source]]
+# id = "vn-corp-transport"
+# name = "Vietnam logistics, ports, airports, delivery and e-commerce (cyber)"
+# country = "VN"
+# language = "vi"
+# priority = 2
+# kind = "news"
+# type = "gnews"
+# query = "(\"Vietnam Post\" OR \"Giao Hàng Nhanh\" OR GHTK OR Tiki OR Sendo OR VETC OR \"Tân Cảng Sài Gòn\" OR Gemadept OR VIMC OR \"Bamboo Airways\") (hacker OR \"tin tặc\" OR \"tấn công mạng\" OR \"rò rỉ dữ liệu\" OR \"lộ lọt dữ liệu\" OR ransomware OR \"mã độc tống tiền\")"
+# hl = "vi"
+# gl = "VN"
+# every_hours = 2
+# focus = "Cyber incidents at major Vietnamese companies (company is the victim), from any outlet Google News indexes in Vietnam"
+# verified = false
+
+# probe: items=0  (not enabled: no cyber-relevant items in the 7-day window; uncomment to try later)
+# [[source]]
+# id = "vn-corp-industrial"
+# name = "Vietnam conglomerates, industrial and Vingroup-family companies (cyber)"
+# country = "VN"
+# language = "vi"
+# priority = 2
+# kind = "news"
+# type = "gnews"
+# query = "(Vinhomes OR Vinmec OR Vinpearl OR Vincom OR \"Xanh SM\" OR THACO OR Sovico OR Becamex OR Viglacera OR \"Formosa Hà Tĩnh\") (hacker OR \"tin tặc\" OR \"tấn công mạng\" OR \"rò rỉ dữ liệu\" OR \"lộ lọt dữ liệu\" OR ransomware OR \"mã độc tống tiền\")"
+# hl = "vi"
+# gl = "VN"
+# every_hours = 2
+# focus = "Cyber incidents at major Vietnamese companies (company is the victim), from any outlet Google News indexes in Vietnam"
+# verified = false
+
+# probe: items=0  (not enabled: no cyber-relevant items in the 7-day window; uncomment to try later)
+# [[source]]
+# id = "vn-corp-it"
+# name = "Vietnam IT, software and telecom subsidiaries (cyber)"
+# country = "VN"
+# language = "vi"
+# priority = 2
+# kind = "news"
+# type = "gnews"
+# query = "(\"FPT Software\" OR \"FPT IS\" OR \"Viettel Telecom\" OR \"Viettel Solutions\" OR ViettelPay OR \"VNPT Technology\" OR MISA OR Rikkeisoft OR \"TMA Solutions\" OR HPT) (hacker OR \"tin tặc\" OR \"tấn công mạng\" OR \"rò rỉ dữ liệu\" OR \"lộ lọt dữ liệu\" OR ransomware OR \"mã độc tống tiền\")"
+# hl = "vi"
+# gl = "VN"
+# every_hours = 2
+# focus = "Cyber incidents at major Vietnamese companies (company is the victim), from any outlet Google News indexes in Vietnam"
+# verified = false
+

@@ -1,0 +1,184 @@
+# Türkiye. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country TR"` before `verified = true`.
+
+[[source]]
+id = "tr-usom"
+name = "Türkiye cyber (in the news)"
+country = "TR"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Türkiye OR Turkey OR Turkish OR USOM) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and USOM / TR-CERT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "tr-usom-site"
+name = "USOM (site)"
+country = "TR"
+language = "en"
+priority = 2
+kind = "cert"
+type = "gnews"
+query = '(site:usom.gov.tr OR site:siberguvenlik.gov.tr)'
+focus = "National CERT warnings"
+every_hours = 3
+verified = false
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "tr-gn-tech"
+name = "Türkiye tech media (cyber)"
+country = "TR"
+language = "tr"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = '(site:donanimhaber.com) ("siber saldırı" OR "fidye yazılımı" OR hacker OR "veri sızıntısı" OR ransomware)'
+hl = "tr"
+gl = "TR"
+focus = "Technology outlets: btthaber.com, donanimhaber.com, webrazzi.com"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "tr-gn-mainstream"
+name = "Türkiye national media (cyber)"
+country = "TR"
+language = "tr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = '(site:ntv.com.tr) ("siber saldırı" OR "fidye yazılımı" OR hacker OR "veri sızıntısı" OR ransomware)'
+hl = "tr"
+gl = "TR"
+focus = "National news outlets: aa.com.tr, hurriyet.com.tr, ntv.com.tr"
+every_hours = 3
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# probe: 
+[[source]]
+id = "tr-siberbulten"
+name = "Siber Bülten"
+country = "TR"
+language = "tr"
+priority = 1
+kind = "news"
+type = "rss"
+url = "https://www.siberbulten.com/feed"
+filter = false
+focus = "Dedicated Turkish cybersecurity news: incidents, vulnerabilities, vendors"
+every_hours = 3
+verified = true
+
+# probe: 
+[[source]]
+id = "tr-shiftdelete"
+name = "ShiftDelete.Net"
+country = "TR"
+language = "tr"
+priority = 2
+kind = "tech"
+type = "rss"
+url = "https://shiftdelete.net/feed"
+filter = true
+focus = "Large Turkish tech outlet; hacks and leaks (filtered)"
+every_hours = 3
+verified = true
+
+# probe: 
+[[source]]
+id = "tr-webrazzi"
+name = "Webrazzi"
+country = "TR"
+language = "tr"
+priority = 2
+kind = "tech"
+type = "rss"
+url = "https://webrazzi.com/feed/"
+filter = true
+focus = "Turkish startup/tech news; security and breach stories (filtered)"
+every_hours = 3
+verified = true
+
+# probe: 
+[[source]]
+id = "tr-milliyet-tech"
+name = "Milliyet Teknoloji"
+country = "TR"
+language = "tr"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.milliyet.com.tr/rss/rssnew/teknolojirss.xml"
+filter = true
+focus = "Milliyet tech section; cyberattacks and security (filtered)"
+every_hours = 3
+verified = true
+
+# probe: 
+[[source]]
+id = "tr-aa-tech"
+name = "Anadolu Ajansi Bilim-Teknoloji (state agency)"
+country = "TR"
+language = "tr"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.aa.com.tr/tr/rss/default?cat=bilim-teknoloji"
+filter = true
+focus = "State news agency science/tech section; official line (filtered)"
+every_hours = 3
+verified = true
+
+# probe: 
+[[source]]
+id = "tr-haberturk-tech"
+name = "Habertürk Teknoloji"
+country = "TR"
+language = "tr"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.haberturk.com/rss/teknoloji.xml"
+filter = true
+focus = "Habertürk tech section (filtered); covered X Corp attack arrests"
+every_hours = 3
+verified = true
+
+# probe: 
+[[source]]
+id = "tr-hurriyet-tech"
+name = "Hürriyet Teknoloji"
+country = "TR"
+language = "tr"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.hurriyet.com.tr/rss/teknoloji"
+filter = true
+focus = "Hürriyet tech section (filtered); low cyber yield"
+every_hours = 6
+verified = true
+
+# probe: items=20 dated=20 cyber=7 newest=2026-12-05
+[[source]]
+id = "tr-gn-sabah-cumhuriyet"
+name = "Sabah / Cumhuriyet (cyber)"
+country = "TR"
+language = "tr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:sabah.com.tr OR site:cumhuriyet.com.tr) (\"siber saldırı\" OR \"fidye yazılımı\" OR \"veri sızıntısı\" OR hacker)"
+hl = "tr"
+gl = "TR"
+focus = "Sabah (pro-government) and Cumhuriyet (opposition) dailies; feeds unusable, so via Google News"
+every_hours = 3
+verified = true

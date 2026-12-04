@@ -1,0 +1,35 @@
+# Botswana. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country BW"` before `verified = true`.
+
+[[source]]
+id = "bw-cert"
+name = "Botswana cyber (in the news)"
+country = "BW"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"BW CSIRT\" OR Botswana) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and BW CSIRT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "bw-national-media"
+name = "Botswana media (cyber)"
+country = "BW"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:mmegi.bw OR site:thegazette.news OR site:weekendpost.co.bw OR site:dailynews.gov.bw) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-BW"
+gl = "BW"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+

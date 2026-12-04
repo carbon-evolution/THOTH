@@ -1,0 +1,18 @@
+# Norwegian (Norway). Added 2026-12-03 from the keyword dictionary.
+cyberattack   = ["dataangrep", "cyberangrep", "hackerangrep", "DDoS-angrep", "APT"]
+ransomware    = ["løsepengevirus", "ransomware", "løsepenger", "løsepengeprogram"]
+breach        = ["datalekkasje", "datainnbrudd", "databrudd", "stjålne data", "dark web"]
+vulnerability = ["sikkerhetshull", "null-dagers sårbarhet", "sårbarhet", "sikkerhetsoppdatering", "CVE"]
+malware       = ["skadevare", "skadelig programvare", "trojaner", "botnett", "spionprogramvare"]
+cloud         = ["sikkerhet i skyen", "skysikkerhet"]
+identity      = ["identitetstyveri", "påloggingsinformasjon", "autentisering", "tofaktorautentisering"]
+ot            = ["kritisk infrastruktur", "industrielle kontrollsystemer", "OT-sikkerhet"]
+ai            = ["KI-sikkerhet", "deepfake"]
+network       = ["cybersikkerhet", "informasjonssikkerhet", "IT-sikkerhet", "datasikkerhet", "brannmur", "nettverkssikkerhet"]
+regulation    = ["NIS2", "GDPR", "personvernforordningen", "Datatilsynet", "Nasjonal sikkerhetsmyndighet", "digitalsikkerhetsloven"]
+fraud         = ["nettfisking", "phishing", "svindel", "bedrageri", "smishing"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["løsepenger", "svindel", "bedrageri", "sårbarhet", "autentisering", "datainnbrudd"]
+# unsure: løsepengeprogram and skysikkerhet not fully verified.

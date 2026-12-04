@@ -1,0 +1,1519 @@
+# Vendors behind the CVEs in the news: who makes the affected product, and where that company is based.
+#
+# A CVE is linked to a vendor by, in order:
+#   1. CISA KEV's vendorProject (exploited CVEs),
+#   2. NVD's CPE configurations (`cpe` = the vendor slug in cpe:2.3:<part>:<vendor>:...),
+#   3. a vendor or product name in NVD's description or the news headlines (`aliases`; same matching rules as
+#      the keyword files: ASCII whole words, 2-5 UPPERCASE letters case-sensitive, non-ASCII as substrings).
+# country = headquarters (ISO code); "OSS" = open-source project / foundation with no single home country.
+# entity  = id in config/watchlist.toml, so the vendor's CVEs show on that company's incident card.
+# A vendor not listed here still shows, by its KEV or CPE name, without a country.
+
+# ---------- Taiwan ----------
+[[vendor]]
+name = "ASUS"
+country = "TW"
+cpe = ["asus"]
+aliases = ["ASUS", "Asus", "ASUSTOR", "AsusWRT", "華碩"]
+entity = "asus"
+
+[[vendor]]
+name = "Acer"
+country = "TW"
+cpe = ["acer"]
+aliases = ["Acer", "宏碁"]
+entity = "acer"
+
+[[vendor]]
+name = "Zyxel"
+country = "TW"
+cpe = ["zyxel"]
+aliases = ["Zyxel", "ZyXEL", "合勤"]
+entity = "zyxel"
+
+[[vendor]]
+name = "D-Link"
+country = "TW"
+cpe = ["dlink", "d-link"]
+aliases = ["D-Link", "Dlink", "友訊"]
+entity = "dlink"
+
+[[vendor]]
+name = "Synology"
+country = "TW"
+cpe = ["synology"]
+aliases = ["Synology", "群暉"]
+
+[[vendor]]
+name = "QNAP"
+country = "TW"
+cpe = ["qnap"]
+aliases = ["QNAP", "威聯通"]
+
+[[vendor]]
+name = "Moxa"
+country = "TW"
+cpe = ["moxa"]
+aliases = ["Moxa", "四零四科技"]
+
+[[vendor]]
+name = "DrayTek"
+country = "TW"
+cpe = ["draytek"]
+aliases = ["DrayTek", "Vigor", "居易"]
+
+[[vendor]]
+name = "Edimax"
+country = "TW"
+cpe = ["edimax"]
+aliases = ["Edimax", "訊舟"]
+
+[[vendor]]
+name = "Realtek"
+country = "TW"
+cpe = ["realtek"]
+aliases = ["Realtek", "瑞昱"]
+entity = "realtek"
+
+[[vendor]]
+name = "MediaTek"
+country = "TW"
+cpe = ["mediatek"]
+aliases = ["MediaTek", "聯發科"]
+entity = "mediatek"
+
+[[vendor]]
+name = "Gigabyte"
+country = "TW"
+cpe = ["gigabyte"]
+aliases = ["Gigabyte Technology", "GIGABYTE", "技嘉"]
+entity = "gigabyte"
+
+[[vendor]]
+name = "MSI"
+country = "TW"
+cpe = ["msi"]
+aliases = ["Micro-Star", "微星科技"]
+entity = "msi"
+
+[[vendor]]
+name = "Advantech"
+country = "TW"
+cpe = ["advantech"]
+aliases = ["Advantech", "研華"]
+entity = "advantech"
+
+[[vendor]]
+name = "GeoVision"
+country = "TW"
+cpe = ["geovision"]
+aliases = ["GeoVision", "奇偶科技"]
+
+[[vendor]]
+name = "Planet Technology"
+country = "TW"
+cpe = ["planet", "planettechnology"]
+aliases = ["Planet Technology", "普萊德"]
+
+[[vendor]]
+name = "Delta Electronics"
+country = "TW"
+cpe = ["deltaww", "delta_electronics"]
+aliases = ["Delta Electronics", "台達電"]
+entity = "delta"
+
+[[vendor]]
+name = "Foxconn"
+country = "TW"
+cpe = ["foxconn"]
+aliases = ["Foxconn", "鴻海"]
+entity = "foxconn"
+
+[[vendor]]
+name = "Lite-On"
+country = "TW"
+cpe = ["liteon", "lite-on"]
+aliases = ["Lite-On", "LiteOn", "光寶科技"]
+entity = "liteon"
+
+[[vendor]]
+name = "Accton / Edgecore"
+country = "TW"
+cpe = ["edgecore", "accton"]
+aliases = ["Edgecore", "Accton", "智邦科技"]
+entity = "accton"
+
+[[vendor]]
+name = "Sercomm"
+country = "TW"
+cpe = ["sercomm"]
+aliases = ["Sercomm"]
+entity = "sercomm"
+
+[[vendor]]
+name = "Alpha Networks"
+country = "TW"
+cpe = ["alphanetworks", "alpha_networks"]
+aliases = ["Alpha Networks", "明泰科技"]
+entity = "alpha-networks"
+
+[[vendor]]
+name = "ASRock"
+country = "TW"
+cpe = ["asrock"]
+aliases = ["ASRock", "華擎"]
+entity = "asrock"
+
+# Bluetooth SoCs (MediaTek subsidiary, Hsinchu)
+[[vendor]]
+name = "Airoha"
+country = "TW"
+cpe = ["airoha"]
+aliases = ["Airoha", "達發科技"]
+entity = "airoha"
+
+# NVR / video surveillance, Taipei
+[[vendor]]
+name = "NUUO"
+country = "TW"
+cpe = ["nuuo"]
+aliases = ["NUUO"]
+
+# IP cameras / DVRs, Taipei
+[[vendor]]
+name = "AVTECH"
+country = "TW"
+cpe = ["avtech"]
+aliases = ["AVTECH"]
+
+[[vendor]]
+name = "Digiever"
+country = "TW"
+cpe = ["digiever"]
+aliases = ["Digiever"]
+
+# broadband routers (Compal group, Hsinchu)
+[[vendor]]
+name = "Arcadyan"
+country = "TW"
+cpe = ["arcadyan"]
+aliases = ["Arcadyan", "智易科技"]
+
+# ThreatSonar; Taipei
+[[vendor]]
+name = "TeamT5"
+country = "TW"
+cpe = ["teamt5"]
+aliases = ["TeamT5", "杜浦數位"]
+
+# ---------- China / Hong Kong ----------
+[[vendor]]
+name = "Hikvision"
+country = "CN"
+cpe = ["hikvision"]
+aliases = ["Hikvision", "海康威視", "海康威视"]
+
+[[vendor]]
+name = "Dahua"
+country = "CN"
+cpe = ["dahuasecurity", "dahua"]
+aliases = ["Dahua", "大華", "大华"]
+
+[[vendor]]
+name = "Huawei"
+country = "CN"
+cpe = ["huawei"]
+aliases = ["Huawei", "華為", "华为"]
+entity = "huawei"
+
+[[vendor]]
+name = "ZTE"
+country = "CN"
+cpe = ["zte"]
+aliases = ["ZTE", "中興通訊", "中兴通讯"]
+
+[[vendor]]
+name = "Xiaomi"
+country = "CN"
+cpe = ["xiaomi", "mi"]
+aliases = ["Xiaomi", "小米"]
+entity = "xiaomi"
+
+[[vendor]]
+name = "Lenovo"
+country = "CN"
+cpe = ["lenovo"]
+aliases = ["Lenovo", "聯想", "联想"]
+entity = "lenovo"
+
+[[vendor]]
+name = "TP-Link"
+country = "CN"
+cpe = ["tp-link", "tp_link", "tplink"]
+aliases = ["TP-Link", "TP-LINK", "普聯"]
+
+[[vendor]]
+name = "Tenda"
+country = "CN"
+cpe = ["tenda", "tendacn"]
+aliases = ["Tenda", "騰達", "腾达"]
+
+[[vendor]]
+name = "Ruijie"
+country = "CN"
+cpe = ["ruijie", "ruijienetworks"]
+aliases = ["Ruijie", "銳捷", "锐捷"]
+
+[[vendor]]
+name = "H3C"
+country = "CN"
+cpe = ["h3c"]
+aliases = ["H3C", "新華三", "新华三"]
+
+[[vendor]]
+name = "Sangfor"
+country = "CN"
+cpe = ["sangfor"]
+aliases = ["Sangfor", "深信服"]
+
+[[vendor]]
+name = "Uniview"
+country = "CN"
+cpe = ["uniview"]
+aliases = ["Uniview", "宇視", "宇视"]
+
+[[vendor]]
+name = "Tencent"
+country = "CN"
+cpe = ["tencent"]
+aliases = ["Tencent", "騰訊", "腾讯"]
+entity = "tencent"
+
+[[vendor]]
+name = "Alibaba"
+country = "CN"
+cpe = ["alibaba", "alibabagroup"]
+aliases = ["Alibaba", "阿里巴巴", "Nacos"]
+entity = "alibaba"
+
+[[vendor]]
+name = "Weaver (泛微)"
+country = "CN"
+cpe = ["weaver"]
+aliases = ["Weaver e-cology", "泛微"]
+
+[[vendor]]
+name = "Yonyou (用友)"
+country = "CN"
+cpe = ["yonyou"]
+aliases = ["Yonyou", "用友"]
+
+# WPS Office; Beijing / Zhuhai. Not 金山: also in 舊金山 (San Francisco)
+[[vendor]]
+name = "Kingsoft"
+country = "CN"
+cpe = ["kingsoft"]
+aliases = ["Kingsoft", "WPS Office"]
+
+[[vendor]]
+name = "Sumavision"
+country = "CN"
+cpe = ["sumavision"]
+aliases = ["Sumavision"]
+
+# Shenzhen TVT Digital Technology (DVR / NVR OEM). No bare "TVT" alias
+[[vendor]]
+name = "TVT Digital"
+country = "CN"
+cpe = ["tvt"]
+aliases = ["TVT Digital"]
+
+[[vendor]]
+name = "Yealink"
+country = "CN"
+cpe = ["yealink"]
+aliases = ["Yealink"]
+
+[[vendor]]
+name = "ZKTeco"
+country = "CN"
+cpe = ["zkteco"]
+aliases = ["ZKTeco", "中控智慧"]
+
+# Netis / Netcore routers, Shenzhen. No bare "Netis" alias
+[[vendor]]
+name = "Netis"
+country = "CN"
+cpe = ["netis-systems", "netis"]
+aliases = ["Netis Systems"]
+
+# NAS, Shenzhen
+[[vendor]]
+name = "TerraMaster"
+country = "CN"
+cpe = ["terra-master", "terramaster"]
+aliases = ["TerraMaster"]
+
+[[vendor]]
+name = "ByteDance"
+country = "CN"
+cpe = ["bytedance"]
+aliases = ["ByteDance"]
+entity = "bytedance"
+
+# Ahsay Systems Corporation, Hong Kong (backup software)
+[[vendor]]
+name = "Ahsay"
+country = "HK"
+cpe = ["ahsay"]
+aliases = ["Ahsay"]
+
+# Reolink Innovation, Hong Kong (R&D Shenzhen)
+[[vendor]]
+name = "Reolink"
+country = "HK"
+cpe = ["reolink"]
+aliases = ["Reolink"]
+
+# Not added (HQ unsure): GPUStack (open-source GPU cluster manager, maintainers in China?).
+
+# ---------- Japan ----------
+[[vendor]]
+name = "Trend Micro"
+country = "JP"
+cpe = ["trendmicro"]
+aliases = ["Trend Micro", "趨勢科技", "トレンドマイクロ"]
+entity = "trend-micro"
+
+[[vendor]]
+name = "Fujitsu"
+country = "JP"
+cpe = ["fujitsu"]
+aliases = ["Fujitsu", "富士通"]
+entity = "fujitsu"
+
+[[vendor]]
+name = "NEC"
+country = "JP"
+cpe = ["nec"]
+aliases = ["NEC Corporation", "日本電気"]
+entity = "nec"
+
+[[vendor]]
+name = "Sharp"
+country = "JP"
+cpe = ["sharp"]
+aliases = ["Sharp Corporation", "シャープ"]
+
+[[vendor]]
+name = "Canon"
+country = "JP"
+cpe = ["canon"]
+aliases = ["Canon", "キヤノン"]
+entity = "canon"
+
+[[vendor]]
+name = "Ricoh"
+country = "JP"
+cpe = ["ricoh"]
+aliases = ["Ricoh", "リコー"]
+
+[[vendor]]
+name = "Buffalo"
+country = "JP"
+cpe = ["buffalo", "buffalotech"]
+aliases = ["Buffalo Inc", "バッファロー"]
+
+[[vendor]]
+name = "I-O DATA"
+country = "JP"
+cpe = ["iodata"]
+aliases = ["I-O DATA", "アイ・オー・データ"]
+
+[[vendor]]
+name = "ELECOM"
+country = "JP"
+cpe = ["elecom"]
+aliases = ["ELECOM", "エレコム"]
+
+[[vendor]]
+name = "Yokogawa"
+country = "JP"
+cpe = ["yokogawa"]
+aliases = ["Yokogawa", "横河電機"]
+entity = "yokogawa"
+
+[[vendor]]
+name = "Mitsubishi Electric"
+country = "JP"
+cpe = ["mitsubishielectric", "mitsubishi_electric"]
+aliases = ["Mitsubishi Electric", "三菱電機"]
+entity = "mitsubishi-electric"
+
+[[vendor]]
+name = "Omron"
+country = "JP"
+cpe = ["omron"]
+aliases = ["Omron", "オムロン"]
+entity = "omron"
+
+# operational HQ Zürich; Hitachi subsidiary, country follows the watchlist entry. Listed before Hitachi so "Hitachi Energy" wins the tie
+[[vendor]]
+name = "Hitachi Energy"
+country = "JP"
+cpe = ["hitachienergy"]
+aliases = ["Hitachi Energy"]
+entity = "hitachi-energy"
+
+[[vendor]]
+name = "Hitachi"
+country = "JP"
+cpe = ["hitachi"]
+aliases = ["Hitachi", "日立"]
+entity = "hitachi"
+
+[[vendor]]
+name = "Sony"
+country = "JP"
+cpe = ["sony"]
+aliases = ["Sony", "ソニー"]
+entity = "sony"
+
+[[vendor]]
+name = "Toshiba"
+country = "JP"
+cpe = ["toshiba"]
+aliases = ["Toshiba", "東芝"]
+entity = "toshiba"
+
+[[vendor]]
+name = "Cybozu"
+country = "JP"
+cpe = ["cybozu"]
+aliases = ["Cybozu", "サイボウズ"]
+
+[[vendor]]
+name = "Panasonic"
+country = "JP"
+cpe = ["panasonic"]
+aliases = ["Panasonic", "パナソニック"]
+entity = "panasonic"
+
+[[vendor]]
+name = "Kyocera"
+country = "JP"
+cpe = ["kyocera", "kyoceradocumentsolutions"]
+aliases = ["Kyocera", "京セラ"]
+entity = "kyocera"
+
+[[vendor]]
+name = "Fujifilm"
+country = "JP"
+cpe = ["fujifilm", "fujixerox"]
+aliases = ["Fujifilm", "Fuji Xerox", "富士フイルム"]
+entity = "fujifilm"
+
+[[vendor]]
+name = "Renesas"
+country = "JP"
+cpe = ["renesas"]
+aliases = ["Renesas", "ルネサス"]
+entity = "renesas"
+
+[[vendor]]
+name = "Keyence"
+country = "JP"
+cpe = ["keyence"]
+aliases = ["Keyence", "キーエンス"]
+entity = "keyence"
+
+[[vendor]]
+name = "Nintendo"
+country = "JP"
+cpe = ["nintendo"]
+aliases = ["Nintendo", "任天堂"]
+entity = "nintendo"
+
+[[vendor]]
+name = "Sourcenext"
+country = "JP"
+cpe = ["sourcenext"]
+aliases = ["Sourcenext", "ソースネクスト"]
+entity = "sourcenext"
+
+# i-FILTER / m-FILTER
+[[vendor]]
+name = "Digital Arts"
+country = "JP"
+cpe = ["digitalarts", "daj"]
+aliases = ["i-FILTER", "Digital Arts Inc", "デジタルアーツ"]
+entity = "digital-arts"
+
+# KEV: "Soliton Systems K.K" (FileZen)
+[[vendor]]
+name = "Soliton Systems"
+country = "JP"
+cpe = ["soliton"]
+aliases = ["Soliton Systems", "ソリトンシステムズ"]
+
+# LanScope Endpoint Manager; Osaka (Kyocera group, kept separate)
+[[vendor]]
+name = "MOTEX"
+country = "JP"
+cpe = ["motex"]
+aliases = ["MOTEX", "LanScope", "エムオーテックス"]
+
+# Sky Co., Ltd., Osaka. CPE slug unverified; the KEV name "SKYSEA" resolves by alias
+[[vendor]]
+name = "Sky Co. (SKYSEA)"
+country = "JP"
+cpe = ["skygroup", "sky_co"]
+aliases = ["SKYSEA", "SKYSEA Client View"]
+
+# FXC Inc. (routers), Tokyo. No alias: "FXC" is too short to match safely in text
+[[vendor]]
+name = "FXC"
+country = "JP"
+cpe = ["fxc"]
+aliases = []
+
+# Active! mail, Tokyo
+[[vendor]]
+name = "Qualitia"
+country = "JP"
+cpe = ["qualitia"]
+aliases = ["Qualitia", "Active! mail"]
+
+# Proself, Tokyo
+[[vendor]]
+name = "North Grid"
+country = "JP"
+cpe = ["northgrid", "north_grid"]
+aliases = ["Proself", "ノースグリッド"]
+
+# e-Guardian group, Tokyo
+[[vendor]]
+name = "EG Secure Solutions"
+country = "JP"
+cpe = ["e-guardian", "eg-secure"]
+aliases = ["EG Secure Solutions", "SiteGuard"]
+
+# SolarView Compact; Osaka. KEV vendor "SolarView" resolves by alias
+[[vendor]]
+name = "Contec"
+country = "JP"
+cpe = ["contec"]
+aliases = ["CONTEC", "SolarView"]
+
+# ---------- Korea ----------
+[[vendor]]
+name = "Samsung"
+country = "KR"
+cpe = ["samsung"]
+aliases = ["Samsung", "삼성", "三星"]
+entity = "samsung-electronics"
+
+[[vendor]]
+name = "LG Electronics"
+country = "KR"
+cpe = ["lg", "lge"]
+aliases = ["LG Electronics", "LG전자"]
+entity = "lg-electronics"
+
+[[vendor]]
+name = "Hanwha Vision"
+country = "KR"
+cpe = ["hanwhavision", "hanwha"]
+aliases = ["Hanwha Vision", "Hanwha Techwin", "한화비전"]
+entity = "hanwha-group"
+
+[[vendor]]
+name = "AhnLab"
+country = "KR"
+cpe = ["ahnlab"]
+aliases = ["AhnLab", "안랩"]
+
+[[vendor]]
+name = "EFM Networks (ipTIME)"
+country = "KR"
+cpe = ["iptime", "efmnetworks"]
+aliases = ["ipTIME", "EFM Networks"]
+
+[[vendor]]
+name = "Naver"
+country = "KR"
+cpe = ["naver"]
+aliases = ["Naver", "NAVER", "네이버"]
+entity = "naver"
+
+[[vendor]]
+name = "Kakao"
+country = "KR"
+cpe = ["kakao"]
+aliases = ["Kakao", "KakaoTalk", "카카오"]
+entity = "kakao"
+
+[[vendor]]
+name = "Douzone Bizon"
+country = "KR"
+cpe = ["douzone", "douzonebizon"]
+aliases = ["Douzone", "더존비즈온"]
+entity = "douzone-bizon"
+
+# GPON routers of KEV "Dasan" (CVE-2018-10561/2); later DASAN Zhone (DZS, US). Country = the product's maker
+[[vendor]]
+name = "DASAN Networks"
+country = "KR"
+cpe = ["dasannetworks", "dasan"]
+aliases = ["DASAN Networks", "Dasan GPON"]
+
+# ---------- United States ----------
+[[vendor]]
+name = "Microsoft"
+country = "US"
+cpe = ["microsoft"]
+aliases = ["Microsoft", "Microsoft Windows", "Windows Server", "Windows Kernel", "Exchange Server", "SharePoint", "微軟", "微软"]
+
+[[vendor]]
+name = "Apple"
+country = "US"
+cpe = ["apple"]
+aliases = ["Apple", "macOS", "iPadOS", "Safari", "WebKit", "蘋果"]  # bare "iOS" would also match Cisco IOS
+
+[[vendor]]
+name = "Google"
+country = "US"
+cpe = ["google"]
+aliases = ["Google", "Chrome", "Chromium", "Android", "谷歌"]
+
+[[vendor]]
+name = "Meta"
+country = "US"
+cpe = ["facebook", "meta"]
+aliases = ["Meta Platforms", "React Server Components", "React2Shell", "WhatsApp"]
+
+[[vendor]]
+name = "Cisco"
+country = "US"
+cpe = ["cisco"]
+aliases = ["Cisco", "思科"]
+
+[[vendor]]
+name = "Fortinet"
+country = "US"
+cpe = ["fortinet"]
+aliases = ["Fortinet", "FortiOS", "FortiGate", "FortiWeb", "FortiManager", "FortiClient", "FortiSIEM", "飛塔"]
+
+[[vendor]]
+name = "Palo Alto Networks"
+country = "US"
+cpe = ["paloaltonetworks"]
+aliases = ["Palo Alto Networks", "Palo Alto Products", "PAN-OS", "GlobalProtect"]
+
+[[vendor]]
+name = "Ivanti"
+country = "US"
+cpe = ["ivanti", "pulsesecure"]
+aliases = ["Ivanti", "Pulse Connect Secure", "Endpoint Manager Mobile"]
+
+[[vendor]]
+name = "Citrix"
+country = "US"
+cpe = ["citrix", "cloud.com"]
+aliases = ["Citrix", "NetScaler"]
+
+[[vendor]]
+name = "Broadcom (VMware)"
+country = "US"
+cpe = ["vmware", "broadcom"]
+aliases = ["VMware", "vCenter", "ESXi", "Broadcom"]
+
+[[vendor]]
+name = "Oracle"
+country = "US"
+cpe = ["oracle"]
+aliases = ["Oracle", "WebLogic", "MySQL", "甲骨文"]
+
+[[vendor]]
+name = "Adobe"
+country = "US"
+cpe = ["adobe"]
+aliases = ["Adobe", "ColdFusion", "Acrobat"]
+
+[[vendor]]
+name = "IBM"
+country = "US"
+cpe = ["ibm"]
+aliases = ["IBM"]
+
+[[vendor]]
+name = "Intel"
+country = "US"
+cpe = ["intel"]
+aliases = ["Intel", "英特爾"]
+
+[[vendor]]
+name = "AMD"
+country = "US"
+cpe = ["amd"]
+aliases = ["AMD", "超微"]
+
+[[vendor]]
+name = "NVIDIA"
+country = "US"
+cpe = ["nvidia"]
+aliases = ["NVIDIA", "Nvidia", "輝達", "英伟达"]
+
+[[vendor]]
+name = "Qualcomm"
+country = "US"
+cpe = ["qualcomm"]
+aliases = ["Qualcomm", "高通"]
+
+[[vendor]]
+name = "HPE"
+country = "US"
+cpe = ["hpe", "arubanetworks"]
+aliases = ["Hewlett Packard Enterprise", "HPE", "Aruba"]
+
+[[vendor]]
+name = "HP"
+country = "US"
+cpe = ["hp"]
+aliases = ["HP Inc"]
+
+[[vendor]]
+name = "Dell"
+country = "US"
+cpe = ["dell"]
+aliases = ["Dell"]
+
+[[vendor]]
+name = "Juniper Networks"
+country = "US"
+cpe = ["juniper"]
+aliases = ["Juniper", "Junos"]
+
+[[vendor]]
+name = "F5"
+country = "US"
+cpe = ["f5"]
+aliases = ["F5 Networks", "BIG-IP"]
+
+[[vendor]]
+name = "SonicWall"
+country = "US"
+cpe = ["sonicwall"]
+aliases = ["SonicWall", "SonicOS"]
+
+[[vendor]]
+name = "Progress Software"
+country = "US"
+cpe = ["progress", "telerik"]
+aliases = ["Progress Software", "MOVEit", "WS_FTP", "Telerik"]
+
+[[vendor]]
+name = "SolarWinds"
+country = "US"
+cpe = ["solarwinds"]
+aliases = ["SolarWinds"]
+
+[[vendor]]
+name = "GitLab"
+country = "US"
+cpe = ["gitlab"]
+aliases = ["GitLab"]
+
+[[vendor]]
+name = "Mozilla"
+country = "US"
+cpe = ["mozilla"]
+aliases = ["Mozilla", "Firefox", "Thunderbird"]
+
+[[vendor]]
+name = "Netgear"
+country = "US"
+cpe = ["netgear"]
+aliases = ["Netgear", "NETGEAR"]
+
+[[vendor]]
+name = "Ubiquiti"
+country = "US"
+cpe = ["ui", "ubiquiti"]
+aliases = ["Ubiquiti", "UniFi"]
+
+[[vendor]]
+name = "Zoom"
+country = "US"
+cpe = ["zoom"]
+aliases = ["Zoom Video"]
+
+[[vendor]]
+name = "Salesforce"
+country = "US"
+cpe = ["salesforce"]
+aliases = ["Salesforce"]
+
+[[vendor]]
+name = "ServiceNow"
+country = "US"
+cpe = ["servicenow"]
+aliases = ["ServiceNow"]
+
+[[vendor]]
+name = "Veeam"
+country = "US"
+cpe = ["veeam"]
+aliases = ["Veeam"]
+
+[[vendor]]
+name = "Commvault"
+country = "US"
+cpe = ["commvault"]
+aliases = ["Commvault"]
+
+[[vendor]]
+name = "ConnectWise"
+country = "US"
+cpe = ["connectwise"]
+aliases = ["ConnectWise", "ScreenConnect"]
+
+[[vendor]]
+name = "Kaseya"
+country = "US"
+cpe = ["kaseya"]
+aliases = ["Kaseya"]
+
+[[vendor]]
+name = "CrushFTP"
+country = "US"
+cpe = ["crushftp"]
+aliases = ["CrushFTP"]
+
+[[vendor]]
+name = "Gladinet"
+country = "US"
+cpe = ["gladinet"]
+aliases = ["Gladinet", "CentreStack"]
+
+[[vendor]]
+name = "Cleo"
+country = "US"
+cpe = ["cleo"]
+aliases = ["Cleo Harmony", "Cleo VLTrader"]
+
+[[vendor]]
+name = "Rockwell Automation"
+country = "US"
+cpe = ["rockwellautomation"]
+aliases = ["Rockwell Automation", "Allen-Bradley"]
+
+[[vendor]]
+name = "Honeywell"
+country = "US"
+cpe = ["honeywell"]
+aliases = ["Honeywell"]
+
+[[vendor]]
+name = "Emerson"
+country = "US"
+cpe = ["emerson"]
+aliases = ["Emerson Electric"]
+
+[[vendor]]
+name = "Grafana Labs"
+country = "US"
+cpe = ["grafana"]
+aliases = ["Grafana"]
+
+[[vendor]]
+name = "Elastic"
+country = "US"
+cpe = ["elastic"]
+aliases = ["Elasticsearch", "Kibana"]
+
+[[vendor]]
+name = "HashiCorp"
+country = "US"
+cpe = ["hashicorp"]
+aliases = ["HashiCorp", "Terraform"]
+
+[[vendor]]
+name = "Docker"
+country = "US"
+cpe = ["docker"]
+aliases = ["Docker"]
+
+[[vendor]]
+name = "Vercel"
+country = "US"
+cpe = ["vercel"]
+aliases = ["Next.js", "Vercel"]
+
+[[vendor]]
+name = "Zimbra"
+country = "US"
+cpe = ["zimbra", "synacor"]
+aliases = ["Zimbra"]
+
+[[vendor]]
+name = "Veritas"
+country = "US"
+cpe = ["veritas"]
+aliases = ["Veritas", "Backup Exec"]
+
+# ---------- Europe ----------
+[[vendor]]
+name = "SAP"
+country = "DE"
+entity = "sap"
+cpe = ["sap"]
+aliases = ["SAP NetWeaver", "SAP", "BusinessObjects"]
+
+[[vendor]]
+name = "Siemens"
+country = "DE"
+entity = "siemens"
+cpe = ["siemens"]
+aliases = ["Siemens", "SIMATIC"]
+
+[[vendor]]
+name = "Phoenix Contact"
+country = "DE"
+cpe = ["phoenixcontact"]
+aliases = ["Phoenix Contact"]
+
+[[vendor]]
+name = "WAGO"
+country = "DE"
+cpe = ["wago"]
+aliases = ["WAGO"]
+
+[[vendor]]
+name = "Beckhoff"
+country = "DE"
+cpe = ["beckhoff"]
+aliases = ["Beckhoff", "TwinCAT"]
+
+[[vendor]]
+name = "CODESYS"
+country = "DE"
+cpe = ["codesys"]
+aliases = ["CODESYS"]
+
+[[vendor]]
+name = "Bosch"
+country = "DE"
+entity = "bosch"
+cpe = ["bosch"]
+aliases = ["Bosch"]
+
+[[vendor]]
+name = "AVM (FRITZ!Box)"
+country = "DE"
+cpe = ["avm"]
+aliases = ["FRITZ!Box", "AVM"]
+
+[[vendor]]
+name = "n8n"
+country = "DE"
+cpe = ["n8n"]
+aliases = ["n8n"]
+
+[[vendor]]
+name = "Schneider Electric"
+country = "FR"
+cpe = ["schneider-electric", "schneider_electric", "se"]
+aliases = ["Schneider Electric"]
+
+[[vendor]]
+name = "ABB"
+country = "CH"
+cpe = ["abb"]
+aliases = ["ABB"]
+entity = "abb"
+
+[[vendor]]
+name = "Acronis"
+country = "CH"
+cpe = ["acronis"]
+aliases = ["Acronis"]
+
+[[vendor]]
+name = "Sophos"
+country = "GB"
+cpe = ["sophos"]
+aliases = ["Sophos"]
+
+[[vendor]]
+name = "Arm"
+country = "GB"
+cpe = ["arm"]
+aliases = ["Arm Mali", "Arm Ltd"]
+
+[[vendor]]
+name = "Philips"
+country = "NL"
+cpe = ["philips"]
+aliases = ["Philips"]
+entity = "philips"
+
+[[vendor]]
+name = "Nokia"
+country = "FI"
+cpe = ["nokia"]
+aliases = ["Nokia"]
+entity = "nokia"
+
+[[vendor]]
+name = "Ericsson"
+country = "SE"
+cpe = ["ericsson"]
+aliases = ["Ericsson"]
+entity = "ericsson"
+
+[[vendor]]
+name = "Axis Communications"
+country = "SE"
+cpe = ["axis"]
+aliases = ["Axis Communications"]
+
+[[vendor]]
+name = "MikroTik"
+country = "LV"
+cpe = ["mikrotik"]
+aliases = ["MikroTik", "RouterOS"]
+
+[[vendor]]
+name = "JetBrains"
+country = "CZ"
+cpe = ["jetbrains"]
+aliases = ["JetBrains", "TeamCity"]
+
+[[vendor]]
+name = "Kaspersky"
+country = "RU"
+cpe = ["kaspersky"]
+aliases = ["Kaspersky"]
+
+[[vendor]]
+name = "Infineon"
+country = "DE"
+cpe = ["infineon"]
+aliases = ["Infineon"]
+entity = "infineon"
+
+[[vendor]]
+name = "NXP"
+country = "NL"
+cpe = ["nxp"]
+aliases = ["NXP"]
+entity = "nxp"
+
+[[vendor]]
+name = "Thales"
+country = "FR"
+cpe = ["thalesgroup", "thales"]
+aliases = ["Thales"]
+entity = "thales"
+
+# ---------- Rest of the world ----------
+[[vendor]]
+name = "Check Point"
+country = "IL"
+cpe = ["checkpoint"]
+aliases = ["Check Point"]
+entity = "check-point"
+
+[[vendor]]
+name = "CyberArk"
+country = "IL"
+cpe = ["cyberark"]
+aliases = ["CyberArk"]
+entity = "cyberark"
+
+[[vendor]]
+name = "SysAid"
+country = "IL"
+cpe = ["sysaid"]
+aliases = ["SysAid"]
+
+[[vendor]]
+name = "OpenText"
+country = "CA"
+cpe = ["opentext", "microfocus"]
+aliases = ["OpenText", "Micro Focus"]
+
+[[vendor]]
+name = "Mitel"
+country = "CA"
+cpe = ["mitel"]
+aliases = ["Mitel", "MiCollab"]
+
+[[vendor]]
+name = "BlackBerry"
+country = "CA"
+cpe = ["blackberry"]
+aliases = ["BlackBerry"]
+
+[[vendor]]
+name = "Atlassian"
+country = "AU"
+cpe = ["atlassian"]
+aliases = ["Atlassian", "Confluence", "Jira"]
+
+[[vendor]]
+name = "Zoho (ManageEngine)"
+country = "IN"
+cpe = ["zohocorp", "manageengine", "zoho"]
+aliases = ["ManageEngine", "Zoho"]
+entity = "zoho"
+
+# Melbourne
+[[vendor]]
+name = "PaperCut"
+country = "AU"
+cpe = ["papercut"]
+aliases = ["PaperCut"]
+
+# Dante; Sydney
+[[vendor]]
+name = "Audinate"
+country = "AU"
+cpe = ["audinate"]
+aliases = ["Audinate"]
+
+# Output Messenger; Chennai
+[[vendor]]
+name = "Srimax"
+country = "IN"
+cpe = ["srimax"]
+aliases = ["Srimax", "Output Messenger"]
+
+# HQ San Mateo (founded in Chennai; the watchlist entry is IN)
+[[vendor]]
+name = "Freshworks"
+country = "US"
+cpe = ["freshworks"]
+aliases = ["Freshworks"]
+entity = "freshworks"
+
+# Not added (HQ unsure or outside the scope): WSO2 (US HQ, engineering in Sri Lanka), Openwave Messaging,
+# Tejas Networks (CPE slug unknown), Primetek (TR).
+
+# ---------- Open source (no single home country) ----------
+[[vendor]]
+name = "Apache Software Foundation"
+country = "OSS"
+cpe = ["apache"]
+aliases = ["Apache", "Tomcat", "Struts", "Log4j", "ActiveMQ"]
+
+[[vendor]]
+name = "Linux kernel"
+country = "OSS"
+cpe = ["linux"]
+aliases = ["Linux kernel"]
+
+[[vendor]]
+name = "PHP"
+country = "OSS"
+cpe = ["php"]
+aliases = ["PHP Group", "PHP-FPM"]
+
+[[vendor]]
+name = "Drupal"
+country = "OSS"
+cpe = ["drupal"]
+aliases = ["Drupal"]
+
+[[vendor]]
+name = "WordPress"
+country = "OSS"
+cpe = ["wordpress"]
+aliases = ["WordPress"]
+
+[[vendor]]
+name = "Joomla"
+country = "OSS"
+cpe = ["joomla"]
+aliases = ["Joomla"]
+
+[[vendor]]
+name = "TYPO3"
+country = "OSS"
+cpe = ["typo3"]
+aliases = ["TYPO3"]
+
+[[vendor]]
+name = "OSGeo (GeoServer)"
+country = "OSS"
+cpe = ["osgeo", "geoserver"]
+aliases = ["GeoServer", "OSGeo"]
+
+[[vendor]]
+name = "OpenSSL"
+country = "OSS"
+cpe = ["openssl"]
+aliases = ["OpenSSL"]
+
+[[vendor]]
+name = "OpenSSH"
+country = "OSS"
+cpe = ["openbsd"]
+aliases = ["OpenSSH"]
+
+[[vendor]]
+name = "Jenkins"
+country = "OSS"
+cpe = ["jenkins"]
+aliases = ["Jenkins"]
+
+[[vendor]]
+name = "Roundcube"
+country = "OSS"
+cpe = ["roundcube"]
+aliases = ["Roundcube"]
+
+[[vendor]]
+name = "Python"
+country = "OSS"
+cpe = ["python"]
+aliases = ["CPython"]
+
+[[vendor]]
+name = "Node.js"
+country = "OSS"
+cpe = ["nodejs"]
+aliases = ["Node.js"]
+
+[[vendor]]
+name = "Kubernetes"
+country = "OSS"
+cpe = ["kubernetes"]
+aliases = ["Kubernetes"]
+
+[[vendor]]
+name = "OFFIS DCMTK"
+country = "OSS"
+cpe = ["offis"]
+aliases = ["DCMTK"]
+
+[[vendor]]
+name = "libxml2 / GNOME"
+country = "OSS"
+cpe = ["xmlsoft", "gnome"]
+aliases = ["libxml2"]
+
+# ---------- added after the first resolution check ----------
+
+[[vendor]]
+name = "Unisoc"
+country = "CN"
+cpe = ["unisoc"]
+aliases = ["Unisoc", "紫光展銳", "紫光展锐"]
+
+[[vendor]]
+name = "Barracuda Networks"
+country = "US"
+cpe = ["barracuda"]
+aliases = ["Barracuda"]
+
+[[vendor]]
+name = "Splunk (Cisco)"
+country = "US"
+cpe = ["splunk"]
+aliases = ["Splunk"]
+
+[[vendor]]
+name = "Red Hat"
+country = "US"
+cpe = ["redhat", "fedoraproject"]
+aliases = ["Red Hat", "389 Directory Server", "FreeIPA", "Keycloak"]
+
+[[vendor]]
+name = "Danfoss"
+country = "DK"
+cpe = ["danfoss"]
+aliases = ["Danfoss"]
+
+[[vendor]]
+name = "ASSA ABLOY"
+country = "SE"
+cpe = ["assaabloy", "assa_abloy"]
+aliases = ["ASSA ABLOY"]
+
+[[vendor]]
+name = "Mendix (Siemens)"
+country = "NL"
+cpe = ["mendix"]
+aliases = ["Mendix"]
+
+[[vendor]]
+name = "vBulletin"
+country = "US"
+cpe = ["vbulletin"]
+aliases = ["vBulletin"]
+
+[[vendor]]
+name = "REDCap (Vanderbilt University)"
+country = "US"
+cpe = ["vanderbilt", "projectredcap"]
+aliases = ["REDCap", "Vanderbilt University"]
+
+[[vendor]]
+name = "Project MONAI"
+country = "OSS"
+cpe = ["project-monai", "monai"]
+aliases = ["MONAI"]
+
+[[vendor]]
+name = "Fortra"
+country = "US"
+cpe = ["fortra", "helpsystems"]
+aliases = ["Fortra", "GoAnywhere"]
+
+[[vendor]]
+name = "BeyondTrust"
+country = "US"
+cpe = ["beyondtrust"]
+aliases = ["BeyondTrust"]
+
+[[vendor]]
+name = "WatchGuard"
+country = "US"
+cpe = ["watchguard"]
+aliases = ["WatchGuard"]
+
+[[vendor]]
+name = "Forcepoint"
+country = "US"
+cpe = ["forcepoint"]
+aliases = ["Forcepoint"]
+
+[[vendor]]
+name = "Array Networks"
+country = "US"
+cpe = ["arraynetworks"]
+aliases = ["Array Networks"]
+
+[[vendor]]
+name = "Trimble"
+country = "US"
+cpe = ["trimble"]
+aliases = ["Trimble", "Cityworks"]
+
+[[vendor]]
+name = "Sitecore"
+country = "US"
+cpe = ["sitecore"]
+aliases = ["Sitecore"]
+
+[[vendor]]
+name = "Craft CMS"
+country = "US"
+cpe = ["craftcms", "pixelandtonic"]
+aliases = ["Craft CMS"]
+
+[[vendor]]
+name = "Langflow (DataStax)"
+country = "US"
+cpe = ["langflow", "datastax"]
+aliases = ["Langflow"]
+
+[[vendor]]
+name = "SimpleHelp"
+country = "GB"
+cpe = ["simple-help", "simplehelp"]
+aliases = ["SimpleHelp"]
+
+[[vendor]]
+name = "Zabbix"
+country = "LV"
+cpe = ["zabbix"]
+aliases = ["Zabbix"]
+
+[[vendor]]
+name = "Nagios"
+country = "US"
+cpe = ["nagios"]
+aliases = ["Nagios"]
+
+[[vendor]]
+name = "Qlik"
+country = "US"
+cpe = ["qlik"]
+aliases = ["Qlik"]
+
+[[vendor]]
+name = "Okta"
+country = "US"
+cpe = ["okta"]
+aliases = ["Okta"]
+
+[[vendor]]
+name = "Cloudflare"
+country = "US"
+cpe = ["cloudflare"]
+aliases = ["Cloudflare"]
+
+[[vendor]]
+name = "Akamai"
+country = "US"
+cpe = ["akamai"]
+aliases = ["Akamai"]
+
+[[vendor]]
+name = "Autodesk"
+country = "US"
+cpe = ["autodesk"]
+aliases = ["Autodesk"]
+
+[[vendor]]
+name = "Dassault Systèmes"
+country = "FR"
+cpe = ["3ds", "dassault"]
+aliases = ["Dassault Systèmes", "SOLIDWORKS"]
+
+[[vendor]]
+name = "Erlang/OTP (Ericsson)"
+country = "OSS"
+cpe = ["erlang"]
+aliases = ["Erlang/OTP", "Erlang"]
+
+[[vendor]]
+name = "Wazuh"
+country = "US"
+cpe = ["wazuh"]
+aliases = ["Wazuh"]
+
+[[vendor]]
+name = "Samsung Mobile"
+country = "KR"
+cpe = ["samsung_mobile"]
+aliases = ["Galaxy S", "One UI"]
+entity = "samsung-electronics"
+
+[[vendor]]
+name = "Sungrow"
+country = "CN"
+cpe = ["sungrow"]
+aliases = ["Sungrow", "陽光電源", "阳光电源"]
+
+[[vendor]]
+name = "Growatt"
+country = "CN"
+cpe = ["growatt"]
+aliases = ["Growatt"]
+
+[[vendor]]
+name = "Unitronics"
+country = "IL"
+cpe = ["unitronics"]
+aliases = ["Unitronics"]
+
+[[vendor]]
+name = "Allied Telesis"
+country = "JP"
+cpe = ["alliedtelesis"]
+aliases = ["Allied Telesis", "アライドテレシス"]
+entity = "allied-telesis"

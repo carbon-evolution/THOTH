@@ -1,0 +1,33 @@
+# Bosnia and Herzegovina. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country BA"` before `verified = true`.
+
+[[source]]
+id = "ba-gn-tech"
+name = "Bosnia and Herzegovina tech media (cyber)"
+country = "BA"
+language = "bs"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:startbih.ba) (\"kibernetički napad\" OR hakeri OR ransomware OR \"curenje podataka\" OR \"sajber napad\")"
+hl = "sr"
+gl = "RS"
+focus = "Technology outlets: startbih.ba"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "ba-gn-mainstream"
+name = "Bosnia and Herzegovina national media (cyber)"
+country = "BA"
+language = "bs"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:klix.ba OR site:n1info.ba OR site:radiosarajevo.ba) (\"kibernetički napad\" OR hakeri OR ransomware OR \"curenje podataka\" OR \"sajber napad\")"
+hl = "sr"
+gl = "RS"
+focus = "National news outlets: klix.ba, n1info.ba, radiosarajevo.ba"
+every_hours = 6
+verified = true
+

@@ -1,0 +1,17 @@
+# English (US, UK, Singapore, Israel, Malaysia, Philippines, India, Australia, international). Extended 2026-12-03 from the keyword dictionary.
+cyberattack   = ["cyberattack", "cyber attack", "cyber-attack", "hackers", "hacked", "APT", "intrusion", "DDoS", "state-sponsored", "nation-state", "threat actor", "espionage", "hacking", "cyber warfare", "IOC", "TTP", "MITRE ATT&CK", "C2", "command and control", "supply-chain attack", "software supply chain", "dependency confusion", "typosquatting", "cybercrime", "cybercrimes", "cyber crime", "cyber-crime", "cybercriminal", "cybercriminals"]
+ransomware    = ["ransomware", "ransom", "extortion", "LockBit", "Akira", "Qilin", "BlackCat", "Cl0p"]
+breach        = ["data breach", "breach", "data leak", "leaked", "exposed data", "dark web", "stolen data", "third-party breach"]
+vulnerability = ["vulnerability", "vulnerabilities", "CVE", "zero-day", "0-day", "patch", "exploited", "KEV", "RCE", "remote code execution", "CVSS", "NVD", "LPE", "SQL injection", "XSS", "SSRF", "security flaw"]
+malware       = ["malware", "trojan", "backdoor", "botnet", "infostealer", "spyware", "wiper", "loader", "QakBot", "Emotet", "rootkit", "RAT"]
+cloud         = ["cloud security", "AWS", "Azure", "GCP", "S3 bucket", "misconfiguration", "SaaS", "cloud misconfiguration", "AWS breach", "Azure breach"]
+identity      = ["authentication", "privileged account", "PAM", "IAM", "MFA", "credential", "credentials", "single sign-on", "SSO", "identity", "OAuth", "SAML", "Entra ID", "identity theft"]
+ot            = ["OT security", "ICS", "SCADA", "operational technology", "industrial control", "PLC", "critical infrastructure", "critical information infrastructure", "HMI", "IEC 62443", "Modbus", "DNP3", "industrial control system"]
+ai            = ["AI security", "LLM security", "prompt injection", "agentic AI", "AI agent", "deepfake", "jailbreak"]
+network       = ["firewall", "zero trust", "network security", "VPN", "SASE", "router", "cybersecurity", "cyber security", "information security", "infosec", "cyber defence", "cyber defense", "SIEM", "SOAR", "EDR", "XDR", "NDR", "DFIR", "incident response", "threat hunting", "post-quantum cryptography", "PQC", "quantum-safe", "PKI", "HSM", "key compromise"]
+regulation    = ["regulation", "compliance", "ISO 27001", "NIS2", "DORA", "GDPR", "Cyber Resilience Act", "SEC disclosure", "NIST", "CMMC", "directive", "guidance", "Essential Eight", "SOCI Act", "Notifiable Data Breaches", "DPDP Act", "CERT-In", "Cyber Security Act", "Data Privacy Act", "SBOM"]
+fraud         = ["phishing", "social engineering", "scam", "fraud", "smishing", "BEC", "business email compromise", "digital arrest", "scam centre", "scam center", "money mule"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["breach", "patch", "ransom", "exposed data", "leaked", "intrusion", "credential", "credentials", "identity", "loader", "router", "scam", "fraud", "directive", "guidance", "regulation", "compliance"]

@@ -1,0 +1,18 @@
+# Madagascar. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country MG"` before `verified = true`.
+
+[[source]]
+id = "mg-national-media"
+name = "Madagascar media (cyber)"
+country = "MG"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:2424.mg OR site:midi-madagasikara.mg OR site:lexpress.mg) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = false
+

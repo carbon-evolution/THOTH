@@ -1,0 +1,51 @@
+# Fiji. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country FJ"` before `verified = true`.
+
+[[source]]
+id = "fj-cert"
+name = "Fiji cyber (in the news)"
+country = "FJ"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"Fiji\" OR \"Fiji-CERT\") (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and Fiji-CERT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "fj-media-gnews"
+name = "Fiji media (cyber)"
+country = "FJ"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:fijitimes.com.fj OR site:fbcnews.com.fj OR site:fijisun.com.fj) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Fiji Times, FBC News, Fiji Sun"
+every_hours = 6
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# FJ: no source passed the probe (see PACIFIC.md)
+
+[[source]]
+id = "fj-fbc"
+name = "FBC News"
+country = "FJ"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.fbcnews.com.fj/feed/"
+filter = true
+every_hours = 6
+focus = "Fiji Broadcasting Corporation national news, cyber stories by keyword"
+verified = true

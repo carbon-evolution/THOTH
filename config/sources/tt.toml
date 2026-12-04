@@ -1,0 +1,35 @@
+# Trinidad and Tobago. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country TT"` before `verified = true`.
+
+[[source]]
+id = "tt-csirt"
+name = "Trinidad and Tobago cyber (in the news)"
+country = "TT"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Trinidad OR TT-CSIRT) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and TT-CSIRT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "tt-national-media"
+name = "Trinidad and Tobago national media (cyber)"
+country = "TT"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:trinidadexpress.com OR site:newsday.co.tt OR site:cnc3.co.tt) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Trinidad Express, Newsday, CNC3"
+every_hours = 6
+verified = true
+

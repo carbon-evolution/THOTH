@@ -1,0 +1,18 @@
+# Eritrea. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country ER"` before `verified = true`.
+
+[[source]]
+id = "er-shabait"
+name = "Shabait Eritrea (state-run)"
+country = "ER"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:shabait.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Eritrea state-run media; low cyber volume, treat as official line"
+every_hours = 6
+verified = false
+

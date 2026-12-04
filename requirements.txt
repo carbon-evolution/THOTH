@@ -1,0 +1,5 @@
+# Direct dependencies. Exact versions are pinned in requirements.lock (make lock).
+fastapi>=0.115,<1
+uvicorn[standard]>=0.32,<1
+psycopg[binary,pool]>=3.2,<4
+redis>=5.2,<7

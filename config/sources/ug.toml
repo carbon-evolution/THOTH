@@ -1,0 +1,35 @@
+# Uganda. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country UG"` before `verified = true`.
+
+[[source]]
+id = "ug-cert"
+name = "Uganda cyber (in the news)"
+country = "UG"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"CERT.UG\" OR Uganda) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-UG"
+gl = "UG"
+focus = "National incidents and CERT.UG mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "ug-national-media"
+name = "Uganda media (cyber)"
+country = "UG"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:techjaja.com OR site:pctechmag.com OR site:monitor.co.ug OR site:nilepost.co.ug) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-UG"
+gl = "UG"
+focus = "Uganda tech and national news"
+every_hours = 6
+verified = true
+

@@ -1,0 +1,64 @@
+# Nepal. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country NP"` before `verified = true`.
+
+[[source]]
+id = "np-ncsc"
+name = "Nepal cyber (in the news)"
+country = "NP"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"Nepal\" OR \"NPCERT\") (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and Nepal National Cyber Security Centre mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "np-onlinekhabar"
+name = "Onlinekhabar English"
+country = "NP"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://english.onlinekhabar.com/feed"
+filter = true
+focus = "Nepal national news"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "np-media-gnews"
+name = "Nepal media (cyber)"
+country = "NP"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:kathmandupost.com OR site:techpana.com OR site:ratopati.com OR site:setopati.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Kathmandu Post, TechPana, Ratopati, Setopati"
+every_hours = 6
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# probe: items=55 dated=55 cyber=6 newest=2026-12-04
+[[source]]
+id = "np-onlinekhabar-tech"
+name = "Onlinekhabar Technology (Nepali)"
+country = "NP"
+language = "ne"
+priority = 2
+kind = "tech"
+type = "rss"
+url = "https://www.onlinekhabar.com/content/technology/feed"
+filter = true
+focus = "Nepali-language technology section; cyber crime, hacking, AI-security stories"
+every_hours = 6
+verified = true

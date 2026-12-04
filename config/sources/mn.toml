@@ -1,0 +1,17 @@
+# Mongolia. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country MN"` before `verified = true`.
+
+[[source]]
+id = "mn-cert"
+name = "Mongolia cyber (in the news)"
+country = "MN"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"MNCERT\" OR Mongolia) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and Mongolia national CERT mentions, via news coverage"
+every_hours = 6
+verified = true

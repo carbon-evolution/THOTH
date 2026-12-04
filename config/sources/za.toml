@@ -1,0 +1,78 @@
+# South Africa. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country ZA"` before `verified = true`.
+
+[[source]]
+id = "za-csirt"
+name = "South Africa cyber (in the news)"
+country = "ZA"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"South Africa national CSIRT\" OR \"South Africa\" OR SABRIC) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-ZA"
+gl = "ZA"
+focus = "National incidents and South Africa national CSIRT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "za-itweb"
+name = "ITWeb"
+country = "ZA"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.itweb.co.za/rss"
+filter = true
+focus = "South African IT and security news"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "za-techcentral"
+name = "TechCentral"
+country = "ZA"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://techcentral.co.za/feed/"
+filter = true
+focus = "South African technology news"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "za-tech-media"
+name = "South Africa tech media (cyber)"
+country = "ZA"
+language = "en"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:mybroadband.co.za) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-ZA"
+gl = "ZA"
+focus = "MyBroadband (RSS not found)"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "za-national-media"
+name = "South Africa national media (cyber)"
+country = "ZA"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:dailymaverick.co.za OR site:news24.com OR site:groundup.org.za) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-ZA"
+gl = "ZA"
+focus = "National and investigative news"
+every_hours = 3
+verified = true
+

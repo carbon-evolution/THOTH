@@ -1,0 +1,35 @@
+# El Salvador. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country SV"` before `verified = true`.
+
+[[source]]
+id = "sv-gov"
+name = "El Salvador cyber (in the news)"
+country = "SV"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"El Salvador\") (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "MX"
+focus = "National incidents and El Salvador mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "sv-national-media"
+name = "El Salvador national media (cyber)"
+country = "SV"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:elfaro.net OR site:revistafactum.com OR site:laprensagrafica.com) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "MX"
+focus = "El Faro (investigative), Revista Factum, La Prensa Grafica"
+every_hours = 6
+verified = true
+

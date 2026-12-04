@@ -1,0 +1,177 @@
+# Malaysia. Sources are verified with `make check ARGS="--country MY"` before `verified = true`.
+
+[[source]]
+id = "my-mycert"
+name = "MyCERT (CyberSecurity Malaysia)"
+country = "MY"
+language = "en"
+priority = 1
+kind = "cert"
+type = "rss"
+url = "https://www.mycert.org.my/portal/rss"
+focus = "National CERT advisories (MA-xxxx)"
+verified = true
+
+[[source]]
+id = "my-nacsa"
+name = "NACSA (National Cyber Security Agency)"
+country = "MY"
+language = "ms"
+priority = 1
+kind = "gov"
+type = "gnews"
+site = "nacsa.gov.my"
+query = "*"
+focus = "Cyber Security Act 2024, NCII sectors, national directives"
+verified = true
+
+[[source]]
+id = "my-cybersecurity"
+name = "CyberSecurity Malaysia (in the news)"
+country = "MY"
+language = "en"
+priority = 2
+kind = "gov"
+type = "gnews"
+query = '"CyberSecurity Malaysia" OR MyCERT OR Cyber999'
+hl = "en-MY"
+gl = "MY"
+focus = "Cyber999 incident stats, awareness"
+verified = true
+
+[[source]]
+id = "my-thestar"
+name = "The Star (cyber)"
+country = "MY"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "thestar.com.my"
+hl = "en-MY"
+gl = "MY"
+focus = "National incidents, scams, breaches"
+every_hours = 2
+verified = true
+
+[[source]]
+id = "my-malaymail"
+name = "Malay Mail"
+country = "MY"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.malaymail.com/feed/rss/malaysia"
+focus = "National news, filtered to cyber"
+verified = true
+
+[[source]]
+id = "my-bernama"
+name = "Bernama"
+country = "MY"
+language = "ms"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "bernama.com"
+focus = "National news agency (Malay)"
+every_hours = 2
+verified = true
+
+[[source]]
+id = "my-bharian"
+name = "Berita Harian"
+country = "MY"
+language = "ms"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "bharian.com.my"
+focus = "Malay-language scams and incidents"
+every_hours = 2
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "my-soyacincau"
+name = "SoyaCincau"
+country = "MY"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://soyacincau.com/feed/"
+filter = true
+focus = "Malaysian tech media"
+verified = true
+
+[[source]]
+id = "my-lowyat"
+name = "Lowyat.NET"
+country = "MY"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.lowyat.net/feed/"
+filter = true
+focus = "Malaysian tech media"
+verified = true
+
+[[source]]
+id = "my-fmt"
+name = "Free Malaysia Today"
+country = "MY"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.freemalaysiatoday.com/feed/"
+filter = true
+focus = "Malaysian national news"
+verified = true
+
+[[source]]
+id = "my-dna"
+name = "Digital News Asia"
+country = "MY"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://digitalnewsasia.com/rss.xml"
+filter = true
+focus = "Malaysia/ASEAN digital economy"
+verified = true
+
+[[source]]
+id = "my-edge-gnews"
+name = "Malaysia business media (cyber)"
+country = "MY"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:theedgemalaysia.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-MY"
+gl = "MY"
+focus = "The Edge Malaysia"
+every_hours = 2
+verified = true
+
+
+# --- Local sources, added 2026-12-05 (prefer local outlets) ---
+[[source]]
+id = "my-amanz"
+name = "Amanz"
+country = "MY"
+language = "ms"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://amanz.my/feed/"
+filter = true
+focus = "Malay-language tech news, cyber stories by keyword"
+verified = true

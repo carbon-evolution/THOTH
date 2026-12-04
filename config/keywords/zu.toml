@@ -1,0 +1,19 @@
+# Zulu (South Africa; ASCII, exact word forms). Added 2026-12-03 from the keyword dictionary.
+cyberattack   = ["ukuhlasela kwe-inthanethi", "ukuhlaselwa kwe-inthanethi", "ubugebengu be-inthanethi"]
+ransomware    = []
+breach        = ["ukwebiwa kwedatha", "ukuvuza kwedatha", "ukuvuza kolwazi", "ukwebiwa kolwazi"]
+vulnerability = []
+malware       = ["isofthiwe eyingozi"]
+cloud         = []
+identity      = ["ukwebiwa kobunikazi"]
+ot            = []
+ai            = ["ubuhlakani bokwenziwa"]
+network       = ["ukuphepha kwe-inthanethi", "ukuphepha kolwazi", "ukuphepha kwenethiwekhi"]
+regulation    = ["POPIA", "umthetho wokuvikelwa kolwazi lomuntu"]
+fraud         = ["inkohliso ye-inthanethi", "ukukhwabanisa"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["ukukhwabanisa"]
+
+# unsure: ransomware, vulnerability, cloud, ot left empty (no reliable term); isofthiwe eyingozi, ukwebiwa kobunikazi, ubuhlakani bokwenziwa, inkohliso ye-inthanethi.

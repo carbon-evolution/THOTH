@@ -1,0 +1,35 @@
+# Bahamas. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country BS"` before `verified = true`.
+
+[[source]]
+id = "bs-csirt"
+name = "Bahamas cyber (in the news)"
+country = "BS"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Bahamas) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and Bahamas national CSIRT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "bs-national-media"
+name = "Bahamas national media (cyber)"
+country = "BS"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:thenassauguardian.com OR site:ewnews.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Nassau Guardian, Eyewitness News"
+every_hours = 6
+verified = true
+

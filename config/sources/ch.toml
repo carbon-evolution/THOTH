@@ -1,0 +1,65 @@
+# Switzerland. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country CH"` before `verified = true`.
+
+[[source]]
+id = "ch-ncsc"
+name = "NCSC.ch / BACS"
+country = "CH"
+language = "de"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "ncsc.admin.ch"
+query = "*"
+hl = "de"
+gl = "CH"
+focus = "National cyber authority: alerts, guidance, incidents"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "ch-switch"
+name = "SWITCH-CERT"
+country = "CH"
+language = "en"
+priority = 3
+kind = "research"
+type = "gnews"
+site = "switch.ch"
+query = "(cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+focus = "Independent research institute"
+every_hours = 6
+verified = false
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "ch-tech-media"
+name = "Switzerland tech media (cyber)"
+country = "CH"
+language = "de"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:inside-it.ch OR site:swissitmagazine.ch OR site:netzwoche.ch) (Cyberangriff OR Ransomware OR Hackerangriff OR Datenleck OR Sicherheitslücke)"
+hl = "de"
+gl = "CH"
+focus = "Technology and IT news, security stories"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "ch-national-media"
+name = "Switzerland national media (cyber)"
+country = "CH"
+language = "de"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:srf.ch OR site:nzz.ch OR site:letemps.ch) (cyberattaque OR Cyberangriff OR ransomware OR \"fuite de données\" OR Datenleck)"
+hl = "de"
+gl = "CH"
+focus = "National news, cyber and data-breach stories"
+every_hours = 3
+verified = true
+

@@ -1,0 +1,18 @@
+# Niger. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country NE"` before `verified = true`.
+
+[[source]]
+id = "ne-national-media"
+name = "Niger national media (cyber)"
+country = "NE"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:actuniger.com OR site:lesahel.org) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+

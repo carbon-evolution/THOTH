@@ -1,0 +1,19 @@
+# Hausa (Nigeria, Niger; mostly ASCII, exact word forms). Added 2026-12-03 from the keyword dictionary.
+cyberattack   = ["harin yanar gizo", "hare-haren yanar gizo", "kutsen yanar gizo", "barazanar yanar gizo", "masu kutse"]
+ransomware    = []
+breach        = ["satar bayanai", "fallasa bayanai", "satar bayanan", "fallasa bayanan"]
+vulnerability = ["raunin tsaro", "gibin tsaro"]
+malware       = ["kwayar cutar kwamfuta", "manhaja mai cutarwa"]
+cloud         = ["tsaron gajimare"]
+identity      = ["satar kalmomi", "satar kalmar sirri", "satar shaida"]
+ot            = []
+ai            = ["basirar wucin gadi"]
+network       = ["tsaron yanar gizo", "tsaron bayanai", "tsaron intanet"]
+regulation    = ["dokar kare bayanai", "dokar laifukan yanar gizo"]
+fraud         = ["damfara ta yanar gizo", "damfarar yanar gizo", "zambar yanar gizo"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["masu kutse", "kwayar cutar kwamfuta"]
+
+# unsure: ransomware and ot left empty (only English loanwords known, already in en.toml); raunin tsaro, gibin tsaro, manhaja mai cutarwa, tsaron gajimare, basirar wucin gadi, satar shaida.

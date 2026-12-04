@@ -1,0 +1,78 @@
+# Nigeria. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country NG"` before `verified = true`.
+
+[[source]]
+id = "ng-cert"
+name = "Nigeria cyber (in the news)"
+country = "NG"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"ngCERT\" OR Nigeria OR ngCERT) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-NG"
+gl = "NG"
+focus = "National incidents and ngCERT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "ng-premiumtimes"
+name = "Premium Times"
+country = "NG"
+language = "en"
+priority = 3
+kind = "investigative"
+type = "rss"
+url = "https://www.premiumtimesng.com/feed"
+filter = true
+focus = "Nigerian investigative and national news"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "ng-nairametrics"
+name = "Nairametrics"
+country = "NG"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://nairametrics.com/feed/"
+filter = true
+focus = "Nigerian business and fintech news"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "ng-tech-media"
+name = "Nigeria tech media (cyber)"
+country = "NG"
+language = "en"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:techpoint.africa) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-NG"
+gl = "NG"
+focus = "Nigerian tech news"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "ng-national-media"
+name = "Nigeria national media (cyber)"
+country = "NG"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:thecable.ng OR site:punchng.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-NG"
+gl = "NG"
+focus = "National and local news on cyber incidents"
+every_hours = 3
+verified = true
+

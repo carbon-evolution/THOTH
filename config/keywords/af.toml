@@ -1,0 +1,19 @@
+# Afrikaans (South Africa, Namibia; ASCII, exact word forms). Added 2026-12-03 from the keyword dictionary.
+cyberattack   = ["kuberaanval", "kuberaanvalle", "kuberbedreiging", "kuberkrakers", "kuberkraker", "kubermisdaad"]
+ransomware    = ["losprysware", "losprysprogrammatuur", "losgeldsagteware"]
+breach        = ["datalek", "data-oortreding", "datalekkasie", "data-lek", "datadiefstal", "dataskending", "donker web"]
+vulnerability = ["sekuriteitskwesbaarheid", "sekuriteitskwesbaarhede", "kwesbaarheid", "kwesbaarhede", "nul-dag", "sekuriteitsopdatering"]
+malware       = ["kwaadwillige sagteware", "kwaadaardige sagteware", "wanware", "truuk-sagteware", "spioenasagteware"]
+cloud         = ["wolkveiligheid", "wolksekuriteit"]
+identity      = ["identiteitsdiefstal", "identiteitsbedrog", "wagwoorddiefstal", "multifaktor-verifikasie"]
+ot            = ["kritieke infrastruktuur", "industriële beheerstelsels", "nywerheidsbeheerstelsels"]
+ai            = ["kunsmatige intelligensie", "diepvervalsing"]
+network       = ["kuberveiligheid", "inligtingsekuriteit", "netwerksekuriteit", "brandmuur", "nul-vertroue"]
+regulation    = ["POPIA", "beskerming van persoonlike inligting", "Inligtingsreguleerder"]
+fraud         = ["uitvissing", "uitvissingsaanval", "uitvissingsaanvalle", "kuberbedrog", "aanlyn bedrog", "sosiale ingenieurswese", "kuberswendel"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["kwesbaarheid", "kwesbaarhede", "nul-dag", "sosiale ingenieurswese", "kunsmatige intelligensie", "datalek"]
+
+# unsure: truuk-sagteware; losprysprogrammatuur; losgeldsagteware; diepvervalsing; nul-vertroue; kuberkraker.

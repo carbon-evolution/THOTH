@@ -1,0 +1,31 @@
+# NC: local sources found by country research, added 2026-12-05.
+
+# NC: no source passed the probe (see PACIFIC.md)
+
+[[source]]
+id = "nc-lnc"
+name = "Les Nouvelles Calédoniennes"
+country = "NC"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.lnc.nc/rss.xml"
+filter = true
+every_hours = 6
+focus = "New Caledonia daily, cyber stories by keyword"
+verified = true
+
+[[source]]
+id = "nc-la1ere"
+name = "Nouvelle-Calédonie la 1ère"
+country = "NC"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://la1ere.franceinfo.fr/nouvellecaledonie/rss"
+filter = true
+every_hours = 6
+focus = "New Caledonia public broadcaster, cyber stories by keyword"
+verified = true

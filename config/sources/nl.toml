@@ -1,0 +1,78 @@
+# Netherlands. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country NL"` before `verified = true`.
+
+[[source]]
+id = "nl-ncsc"
+name = "NCSC-NL"
+country = "NL"
+language = "en"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "ncsc.nl"
+query = "*"
+hl = "nl"
+gl = "NL"
+focus = "National cyber authority: alerts, guidance, incidents"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "nl-tno"
+name = "TNO (cyber)"
+country = "NL"
+language = "en"
+priority = 3
+kind = "research"
+type = "gnews"
+site = "tno.nl"
+query = "(cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+focus = "Independent research institute"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "nl-securitynl"
+name = "Security.NL"
+country = "NL"
+language = "nl"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://www.security.nl/rss/headlines.xml"
+focus = "Dutch security news"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "nl-tech-media"
+name = "Netherlands tech media (cyber)"
+country = "NL"
+language = "nl"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:tweakers.net OR site:agconnect.nl OR site:computable.nl) (cyberaanval OR ransomware OR hackers OR datalek OR kwetsbaarheid)"
+hl = "nl"
+gl = "NL"
+focus = "Technology and IT news, security stories"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "nl-national-media"
+name = "Netherlands national media (cyber)"
+country = "NL"
+language = "nl"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:nos.nl OR site:nu.nl OR site:rtlnieuws.nl) (cyberaanval OR ransomware OR hackers OR datalek OR kwetsbaarheid)"
+hl = "nl"
+gl = "NL"
+focus = "National news, cyber and data-breach stories"
+every_hours = 3
+verified = true
+

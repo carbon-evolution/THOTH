@@ -1,0 +1,83 @@
+# Morocco. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country MA"` before `verified = true`.
+
+[[source]]
+id = "ma-cert"
+name = "Morocco cyber (in the news)"
+country = "MA"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"maCERT\" OR Maroc OR Morocco OR DGSSI) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "MA"
+focus = "National incidents and maCERT / DGSSI mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "ma-national-media"
+name = "Morocco national media (cyber)"
+country = "MA"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:medias24.com OR site:ledesk.ma OR site:telquel.ma OR site:leconomiste.com OR site:fr.hespress.com) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "MA"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "ma-hespress"
+name = "Hespress Arabic (cyber)"
+country = "MA"
+language = "ar"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:hespress.com) (\"هجوم سيبراني\" OR اختراق OR \"الأمن السيبراني\" OR قراصنة OR ransomware)"
+hl = "ar"
+gl = "MA"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# probe: items=28 dated=28 cyber=2 newest=2026-12-05
+[[source]]
+id = "ma-media2"
+name = "Morocco media: Le360, Le Matin, LeSiteInfo (cyber)"
+country = "MA"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:le360.ma OR site:lematin.ma OR site:leconomiste.com OR site:lesiteinfo.com) (cyberattaque OR rançongiciel OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "MA"
+focus = "Moroccan press on cyber incidents (Le360/Le Matin feeds are Cloudflare-blocked or down)"
+every_hours = 6
+verified = true
+
+# --- DGSSI / maCERT bulletins, added 2026-12-06. Keep the trailing slash: without it the site redirects to plain
+#     http://, which is blocked from the Docker network. ---
+[[source]]
+id = "ma-dgssi-bulletins"
+name = "DGSSI / maCERT security bulletins"
+country = "MA"
+language = "fr"
+priority = 1
+kind = "cert"
+type = "html"
+url = "https://www.dgssi.gov.ma/fr/bulletins/"
+link_pattern = "^(https://www\\.dgssi\\.gov\\.ma)?/fr/bulletins/[a-z0-9-]+/?$"
+focus = "Morocco's national cybersecurity agency (DGSSI) and maCERT: vulnerability and threat bulletins"
+dated_only = true
+every_hours = 6
+verified = true

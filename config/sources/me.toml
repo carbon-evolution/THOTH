@@ -1,0 +1,18 @@
+# Montenegro. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country ME"` before `verified = true`.
+
+[[source]]
+id = "me-gn-mainstream"
+name = "Montenegro national media (cyber)"
+country = "ME"
+language = "sr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:vijesti.me OR site:cdm.me OR site:rtcg.me) (\"kibernetički napad\" OR hakeri OR ransomware OR \"curenje podataka\" OR \"sajber napad\")"
+hl = "sr"
+gl = "RS"
+focus = "National news outlets: vijesti.me, cdm.me, rtcg.me"
+every_hours = 6
+verified = true
+

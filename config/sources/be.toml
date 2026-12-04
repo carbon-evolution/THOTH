@@ -1,0 +1,51 @@
+# Belgium. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country BE"` before `verified = true`.
+
+[[source]]
+id = "be-ccb"
+name = "Centre for Cybersecurity Belgium"
+country = "BE"
+language = "en"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "ccb.belgium.be"
+query = "*"
+hl = "nl"
+gl = "BE"
+focus = "National cyber authority: alerts, guidance, incidents"
+every_hours = 3
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "be-tech-media"
+name = "Belgium tech media (cyber)"
+country = "BE"
+language = "nl"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:datanews.knack.be OR site:itdaily.be) (cyberaanval OR cyberattaque OR ransomware OR hackers OR datalek OR \"fuite de données\")"
+hl = "nl"
+gl = "BE"
+focus = "Technology and IT news, security stories"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "be-national-media"
+name = "Belgium national media (cyber)"
+country = "BE"
+language = "nl"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:vrt.be OR site:lesoir.be OR site:standaard.be) (cyberaanval OR cyberattaque OR ransomware OR hackers OR datalek OR \"fuite de données\")"
+hl = "nl"
+gl = "BE"
+focus = "National news, cyber and data-breach stories"
+every_hours = 6
+verified = true
+

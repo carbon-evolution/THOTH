@@ -1,0 +1,51 @@
+# Denmark. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country DK"` before `verified = true`.
+
+[[source]]
+id = "dk-cfcs"
+name = "Danish Agency for Civil Protection / CFCS"
+country = "DK"
+language = "en"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "samsik.dk"
+query = "*"
+hl = "da"
+gl = "DK"
+focus = "National cyber authority: alerts, guidance, incidents"
+every_hours = 3
+verified = false
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "dk-tech-media"
+name = "Denmark tech media (cyber)"
+country = "DK"
+language = "da"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:version2.dk OR site:computerworld.dk) (cyberangreb OR ransomware OR hackere OR hackerangreb OR datalæk)"
+hl = "da"
+gl = "DK"
+focus = "Technology and IT news, security stories"
+every_hours = 6
+verified = false
+
+[[source]]
+id = "dk-national-media"
+name = "Denmark national media (cyber)"
+country = "DK"
+language = "da"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:dr.dk OR site:nyheder.tv2.dk OR site:politiken.dk) (cyberangreb OR ransomware OR hackere OR hackerangreb OR datalæk)"
+hl = "da"
+gl = "DK"
+focus = "National news, cyber and data-breach stories"
+every_hours = 6
+verified = true
+

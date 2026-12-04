@@ -1,0 +1,51 @@
+# Bulgaria. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country BG"` before `verified = true`.
+
+[[source]]
+id = "bg-certbg"
+name = "CERT Bulgaria"
+country = "BG"
+language = "en"
+priority = 2
+kind = "cert"
+type = "gnews"
+site = "govcert.bg"
+query = "*"
+hl = "bg"
+gl = "BG"
+focus = "National cyber authority: alerts, guidance, incidents"
+every_hours = 3
+verified = false
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "bg-gn-tech"
+name = "Bulgaria tech media (cyber)"
+country = "BG"
+language = "bg"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:kaldata.com OR site:computerworld.bg) (кибератака OR хакери OR ransomware OR \"изтичане на данни\" OR киберсигурност)"
+hl = "bg"
+gl = "BG"
+focus = "Technology outlets: kaldata.com, computerworld.bg"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "bg-gn-mainstream"
+name = "Bulgaria national media (cyber)"
+country = "BG"
+language = "bg"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:dnevnik.bg OR site:capital.bg OR site:bnt.bg) (кибератака OR хакери OR ransomware OR \"изтичане на данни\" OR киберсигурност)"
+hl = "bg"
+gl = "BG"
+focus = "National news outlets: dnevnik.bg, capital.bg, bnt.bg"
+every_hours = 6
+verified = true
+

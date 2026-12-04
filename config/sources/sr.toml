@@ -1,0 +1,35 @@
+# Suriname. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country SR"` before `verified = true`.
+
+[[source]]
+id = "sr-gov"
+name = "Suriname cyber (in the news)"
+country = "SR"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Suriname) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and Suriname mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "sr-national-media"
+name = "Suriname national media (cyber)"
+country = "SR"
+language = "nl"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:waterkant.net OR site:starnieuws.com OR site:dwtonline.com) (cyberaanval OR ransomware OR hackers OR datalek OR kwetsbaarheid)"
+hl = "nl"
+gl = "NL"
+focus = "Waterkant, Starnieuws, De Ware Tijd (Dutch)"
+every_hours = 6
+verified = true
+

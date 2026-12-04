@@ -1,0 +1,51 @@
+# Hungary. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country HU"` before `verified = true`.
+
+[[source]]
+id = "hu-ncsc"
+name = "NCSC Hungary (NKI)"
+country = "HU"
+language = "en"
+priority = 2
+kind = "cert"
+type = "gnews"
+site = "nki.gov.hu"
+query = "*"
+hl = "hu"
+gl = "HU"
+focus = "National cyber authority: alerts, guidance, incidents"
+every_hours = 3
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "hu-gn-tech"
+name = "Hungary tech media (cyber)"
+country = "HU"
+language = "hu"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:hwsw.hu OR site:itcafe.hu) (kibertámadás OR hackerek OR ransomware OR adatszivárgás OR zsarolóvírus)"
+hl = "hu"
+gl = "HU"
+focus = "Technology outlets: hwsw.hu, itcafe.hu"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "hu-gn-mainstream"
+name = "Hungary national media (cyber)"
+country = "HU"
+language = "hu"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:telex.hu OR site:hvg.hu OR site:24.hu) (kibertámadás OR hackerek OR ransomware OR adatszivárgás OR zsarolóvírus)"
+hl = "hu"
+gl = "HU"
+focus = "National news outlets: telex.hu, hvg.hu, 24.hu"
+every_hours = 6
+verified = true
+

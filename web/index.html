@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THOTH · Threat Horizon Observation &amp; Tracking Hub</title>
+<link rel="icon" type="image/png" sizes="32x32" href="img/thoth-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="img/thoth-64.png">
+<link rel="apple-touch-icon" href="img/thoth-192.png">
+<meta name="description" content="THOTH: Threat Horizon Observation &amp; Tracking Hub. Global threat monitoring from local-language cyber news, CERT alerts and company filings.">
+<link rel="stylesheet" href="styles.css?v=20261206b">
+</head>
+<body>
+<div class="viz-root">
+<div class="backdrop" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="brand">
+    <img class="logo" src="img/thoth-128.png" srcset="img/thoth-128.png 1x, img/thoth-256.png 2x" width="96" height="96" alt="THOTH emblem: an ibis inside a radar ring">
+    <div>
+      <h1 class="wordmark" title="Threat Horizon Observation &amp; Tracking Hub">THOTH</h1>
+      <p class="sub"><span class="exp">Threat Horizon Observation &amp; Tracking Hub</span><span class="tag" title="Local-language news, CERT alerts and company filings">Global threat monitoring</span></p>
+    </div>
+  </div>
+  <nav class="regions" id="regions" aria-label="Region">
+    <button data-region="" class="on">World</button>
+    <button data-region="APAC">APAC</button>
+    <button data-region="Europe">Europe</button>
+    <button data-region="Americas">Americas</button>
+    <button data-region="Middle East" title="Middle East, Central Asia and the Caucasus">Middle East</button>
+    <button data-region="Africa">Africa</button>
+    <button data-region="Global">International</button>
+  </nav>
+  <div class="top-right">
+    <span id="live" class="live" title="Collection status"><i></i><span id="last-run">…</span></span>
+    <button id="theme" class="icon" title="Toggle light/dark" aria-label="Toggle light or dark theme">◐</button>
+  </div>
+</header>
+
+<section class="filters" aria-label="Filters">
+  <div class="seg" id="range">
+    <button data-days="1">24h</button>
+    <button data-days="7" class="on">7d</button>
+    <button data-days="30">30d</button>
+    <button data-days="90">90d</button>
+  </div>
+  <select id="f-country" aria-label="Country"><option value="">All countries</option></select>
+  <select id="f-category" aria-label="Topic"><option value="">All topics</option></select>
+  <select id="f-kind" aria-label="Source type">
+    <option value="">All source types</option>
+    <option value="gov,cert">Government &amp; CERT</option>
+    <option value="research,vendor,community">Research &amp; threat intel</option>
+    <option value="news">Security press</option>
+    <option value="tech">Technology media</option>
+    <option value="mainstream">National media</option>
+    <option value="investigative">Investigative media</option>
+    <option value="community">Community</option>
+  </select>
+  <select id="f-intel" aria-label="Intelligence category">
+    <option value="">All intelligence</option>
+  </select>
+  <select id="f-priority" aria-label="Priority">
+    <option value="">All priorities</option>
+    <option value="1">P1 only</option>
+    <option value="2">P1 + P2</option>
+  </select>
+  <select id="f-severity" aria-label="Severity">
+    <option value="">All severities</option>
+    <option value="critical">Critical</option>
+    <option value="critical,high">Critical + High</option>
+    <option value="medium">Medium</option>
+    <option value="low">Low</option>
+  </select>
+  <input id="f-q" type="search" placeholder="Search any language: 勒索軟體, ransomware, mã độc, แรนซัมแวร์…" aria-label="Search">
+  <button id="reset" class="ghost">Reset</button>
+</section>
+
+<section class="kpis" id="kpis" aria-label="Key figures"></section>
+
+
+<section class="hero">
+  <article class="panel">
+    <header><h2 class="eyebrow">Countries</h2><span class="hint">Click to filter</span></header>
+    <ol id="country-list" class="country-list"></ol>
+  </article>
+
+  <article class="panel globe-panel">
+    <header>
+      <h2 class="eyebrow">Global threat picture</h2>
+      <span class="hint">Drag to rotate · arcs join countries reporting the same CVE or story</span>
+    </header>
+    <div class="globe-wrap">
+      <canvas id="globe" role="img" aria-label="Globe of articles by country; the country list next to it has the same data"></canvas>
+      <div class="gauges" id="gauges"></div>
+    </div>
+  </article>
+
+</section>
+
+<section class="panel watch-panel">
+  <header>
+    <h2 class="eyebrow">Watchlist incidents</h2>
+    <span class="hint" id="watch-hint">Reports about the same company grouped into one incident · sources in trust order</span>
+    <div class="seg sm" id="watch-view" role="group" aria-label="Incident view">
+      <button data-view="3d" class="on">3D</button><button data-view="cards">Cards</button>
+    </div>
+  </header>
+  <p class="watch-covered" id="watch-covered" hidden></p>
+  <div class="inc3d-wrap" id="inc3d-wrap">
+    <div class="stage">
+      <div class="cv"><canvas id="inc3d" role="img" aria-label="How each watchlist incident spread: one lane per incident from its first report, one bead per report coloured by source type. The Cards view has the same data."></canvas>
+        <button id="inc-replay" class="ghost replay" title="Replay how the reports came in">↻ Replay</button></div>
+      <aside class="inc3d-side" id="inc3d-side" aria-live="polite"></aside>
+    </div>
+    <div class="cve3d-legend" aria-hidden="true">
+      <span><i class="dot" style="--c: var(--series-1)"></i>Official / filing</span><span><i class="dot" style="--c: var(--series-2)"></i>Security press &amp; research</span>
+      <span><i class="dot" style="--c: var(--series-3)"></i>Tech &amp; investigative media</span><span><i class="dot" style="--c: var(--series-4)"></i>National media</span>
+      <span><i class="stem"></i>Column = reports at the same time · 📄 = company filing</span>
+      <span class="muted">Every lane starts at the incident's first report (time on a √ scale) · hover a bead for the report, click to open it · click a company to show its card · drag to tilt</span>
+    </div>
+  </div>
+  <div id="watch" class="watch" hidden></div>
+</section>
+
+<section class="panel cve-panel">
+  <header><h2 class="eyebrow">CVEs in the news</h2>
+    <span class="hint">What to act on first, who makes the product and where they are based · hover for details, click to open</span>
+    <div class="seg sm" id="cve-view" role="group" aria-label="CVE view">
+      <button data-view="3d" class="on">3D</button><button data-view="list">List</button>
+    </div></header>
+  <p id="cve-scope" class="cve-scope" hidden></p>
+  <div id="cve-summary" class="cve-summary"></div>
+  <div id="cve-vendors" class="cve-vendors" role="group" aria-label="Vendor's home country"></div>
+  <div class="cve3d-wrap" id="cve3d-wrap">
+    <div class="stage"><div class="cv"><canvas id="cve3d" role="img" aria-label="CVEs in the news as a 3D chart: rings by priority, wedges by vendor country, stem height = CVSS. The List view has the same data."></canvas></div>
+      <aside class="cve3d-side" id="cve3d-side" aria-label="Patch first"></aside></div>
+    <div class="cve3d-legend" aria-hidden="true">
+      <span><i class="ring kev"></i>Inner ring: exploited in the wild (CISA KEV)</span>
+      <span><i class="ring crit"></i>CVSS 9+</span><span><i class="ring high"></i>CVSS 7–8.9</span><span><i class="ring rest"></i>Other</span>
+      <span><i class="stem"></i>Height = severity: critical › high › medium › low (stub = not scored)</span><span><i class="bead"></i>Size = news stories</span>
+      <span><i class="pulse"></i>Pulse = exploited · double = ransomware</span>
+      <span class="muted">Wedge = vendor's home country · drag to rotate · click a country to bring it to the front</span>
+    </div>
+  </div>
+  <div id="cves" class="cve-lanes" hidden></div>
+</section>
+
+<section class="panel">
+  <header>
+    <h2 class="eyebrow">Signal stream</h2>
+    <div class="legend inline">
+      <span><i class="sw sw-all"></i>All stories</span>
+      <span><i class="sw sw-high"></i>High priority (score 8+)</span>
+      <span><i class="sw sw-crit"></i>Critical</span>
+      <span class="hint" id="stream-bucket"></span>
+    </div>
+  </header>
+  <div id="stream" class="chart stream"></div>
+</section>
+
+<section class="panel">
+  <header>
+    <h2 class="eyebrow">Topic spectrum</h2>
+    <span class="hint">Terrain: topic × day, height = stories, pins mark each topic's peak (drag to tilt) · strip: one line per story, red = critical, orange = high · click to filter</span>
+  </header>
+  <div class="terrain-wrap">
+    <canvas id="terrain" role="img" aria-label="Stories per topic per day as a 3D terrain; the strip below and the pins carry the same numbers"></canvas>
+    <div id="terrain-pins" class="terrain-pins"></div>
+  </div>
+  <div id="spectrum" class="chart spectrum"></div>
+</section>
+
+<section class="panel">
+  <header><h2 class="eyebrow">Topic momentum</h2><span class="hint">Stories per day · hover a line or legend item to focus, click to filter</span></header>
+  <div id="legend-waves" class="legend"></div>
+  <div id="waves" class="chart waves"></div>
+</section>
+
+<section class="panel">
+  <header><h2 class="eyebrow">Threat flow</h2><span class="hint">Top countries → what they report; line width = stories</span></header>
+  <div id="flow" class="flow"></div>
+</section>
+
+<section class="grid two">
+  <article class="panel">
+    <header><h2 class="eyebrow">Trending keywords</h2><span class="hint">vs the previous period · click to search</span></header>
+    <div id="keywords" class="chips"></div>
+  </article>
+  <article class="panel">
+    <header><h2 class="eyebrow">Source health</h2><span class="hint" id="src-summary"></span></header>
+    <div id="src-health" class="src-health"></div>
+    <div class="legend" id="src-legend"></div>
+  </article>
+</section>
+
+
+<section class="feed-row">
+  <article class="panel feed-card">
+    <header>
+      <h2 class="eyebrow">Activity <span id="feed-count" class="muted"></span></h2>
+      <div class="seg" id="sort">
+        <button data-sort="" class="on">Newest</button>
+        <button data-sort="score">Most important</button>
+      </div>
+    </header>
+    <div id="feed" class="feed"></div>
+    <button id="more" class="ghost wide">Load more</button>
+  </article>
+</section>
+
+<footer class="foot muted">
+  <b>THOTH</b> · Threat Horizon Observation &amp; Tracking Hub ·
+  Headlines and short snippets only, linked to the original publisher · collected hourly ·
+  <a href="/api/docs">API</a>
+</footer>
+
+<dialog id="detail" class="detail" aria-label="Story details">
+  <button id="detail-close" class="icon close" aria-label="Close">✕</button>
+  <div id="detail-body"></div>
+</dialog>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+</div>
+<script src="viz3d.js?v=20261206b"></script>
+<script src="app.js?v=20261206b"></script>
+</body>
+</html>

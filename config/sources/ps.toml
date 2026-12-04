@@ -1,0 +1,66 @@
+# Palestine. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country PS"` before `verified = true`.
+
+[[source]]
+id = "ps-nca"
+name = "Palestine cyber (in the news)"
+country = "PS"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Palestinian OR Palestine OR Gaza) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and Palestine National Cybersecurity Authority mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "ps-media"
+name = "Palestine media (cyber)"
+country = "PS"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:wafa.ps OR site:maannews.net OR site:wattan.net) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "WAFA (official Palestinian news agency), Ma'an News, Wattan"
+every_hours = 6
+verified = false
+
+[[source]]
+id = "ps-media-ar"
+name = "Palestine media (cyber, Arabic)"
+country = "PS"
+language = "ar"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:wafa.ps OR site:maannews.net OR site:wattan.net) (\"هجوم سيبراني\" OR اختراق OR \"الأمن السيبراني\" OR قراصنة OR ransomware)"
+hl = "ar"
+gl = "SA"
+focus = "WAFA (official agency), Ma'an News, Wattan, Arabic"
+every_hours = 6
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# probe: items=100 dated=100 cyber=5 newest=2026-12-05
+[[source]]
+id = "ps-media-ar2"
+name = "Palestine media (cyber, Arabic, more outlets)"
+country = "PS"
+language = "ar"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:alquds.com OR site:alwatanvoice.com OR site:palinfo.com OR site:qudsn.ps) (\"هجوم سيبراني\" OR اختراق OR \"الأمن السيبراني\" OR قراصنة OR ransomware)"
+hl = "ar"
+gl = "PS"
+focus = "Al-Quds, Watan Voice, Palinfo, Quds News; complements ps-media-ar (WAFA, Ma'an, Wattan)"
+every_hours = 6
+verified = true

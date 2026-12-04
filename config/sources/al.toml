@@ -1,0 +1,33 @@
+# Albania. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country AL"` before `verified = true`.
+
+[[source]]
+id = "al-gn-tech"
+name = "Albania tech media (cyber)"
+country = "AL"
+language = "sq"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:pcworld.al) (\"sulm kibernetik\" OR hakerë OR ransomware OR \"rrjedhje të dhënash\" OR \"siguria kibernetike\")"
+hl = "sq"
+gl = "AL"
+focus = "Technology outlets: pcworld.al"
+every_hours = 6
+verified = false
+
+[[source]]
+id = "al-gn-mainstream"
+name = "Albania national media (cyber)"
+country = "AL"
+language = "sq"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:topchannel.tv OR site:balkanweb.com) (\"sulm kibernetik\" OR hakerë OR ransomware OR \"rrjedhje të dhënash\" OR \"siguria kibernetike\")"
+hl = "sq"
+gl = "AL"
+focus = "National news outlets: topchannel.tv, balkanweb.com"
+every_hours = 6
+verified = true
+

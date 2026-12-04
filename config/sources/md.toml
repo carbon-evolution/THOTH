@@ -1,0 +1,33 @@
+# Moldova. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country MD"` before `verified = true`.
+
+[[source]]
+id = "md-gn-tech"
+name = "Moldova tech media (cyber)"
+country = "MD"
+language = "ro"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:diez.md OR site:agora.md OR site:newsmaker.md) (\"atac cibernetic\" OR hackeri OR ransomware OR \"scurgere de date\" OR \"securitate cibernetică\")"
+hl = "ro"
+gl = "MD"
+focus = "Technology outlets: diez.md, agora.md, newsmaker.md"
+every_hours = 6
+verified = false
+
+[[source]]
+id = "md-gn-mainstream"
+name = "Moldova national media (cyber)"
+country = "MD"
+language = "ro"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:tv8.md OR site:zdg.md) (\"atac cibernetic\" OR hackeri OR ransomware OR \"scurgere de date\" OR \"securitate cibernetică\")"
+hl = "ro"
+gl = "MD"
+focus = "National news outlets: tv8.md, zdg.md"
+every_hours = 6
+verified = true
+

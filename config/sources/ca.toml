@@ -1,0 +1,155 @@
+# Canada. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country CA"` before `verified = true`.
+
+[[source]]
+id = "ca-citizenlab"
+name = "Citizen Lab"
+country = "CA"
+language = "en"
+priority = 2
+kind = "research"
+type = "rss"
+url = "https://citizenlab.ca/feed/"
+focus = "Spyware, targeted surveillance investigations"
+verified = true
+
+[[source]]
+id = "ca-cccs"
+name = "Canadian Centre for Cyber Security"
+country = "CA"
+language = "en"
+priority = 1
+kind = "gov"
+type = "rss"
+url = "https://www.cyber.gc.ca/api/cccs/rss/v1/get?feed=alerts_advisories&lang=en"
+focus = "Alerts and advisories"
+verified = true
+
+[[source]]
+id = "ca-cse"
+name = "Communications Security Establishment"
+country = "CA"
+language = "en"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "cse-cst.gc.ca"
+query = "*"
+focus = "National cyber defence, threat assessments"
+verified = false
+
+[[source]]
+id = "ca-rcmp"
+name = "RCMP cybercrime (in the news)"
+country = "CA"
+language = "en"
+priority = 3
+kind = "gov"
+type = "gnews"
+query = "(RCMP OR \"National Cybercrime Coordination Centre\") (cybercrime OR ransomware OR hackers OR \"data breach\" OR fraud)"
+hl = "en-CA"
+gl = "CA"
+focus = "Cybercrime investigations"
+every_hours = 2
+verified = true
+
+[[source]]
+id = "ca-cic"
+name = "Canadian Institute for Cybersecurity (UNB)"
+country = "CA"
+language = "en"
+priority = 3
+kind = "research"
+type = "gnews"
+site = "unb.ca"
+query = "(\"Canadian Institute for Cybersecurity\" OR cybersecurity)"
+focus = "Academic research"
+every_hours = 2
+verified = false
+
+[[source]]
+id = "ca-itworld"
+name = "IT World Canada (security)"
+country = "CA"
+language = "en"
+priority = 3
+kind = "news"
+type = "gnews"
+site = "itworldcanada.com"
+hl = "en-CA"
+gl = "CA"
+focus = "Canadian security news"
+every_hours = 2
+verified = false
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "ca-betakit"
+name = "BetaKit"
+country = "CA"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://betakit.com/feed/"
+filter = true
+focus = "Canadian tech and startups"
+verified = true
+
+[[source]]
+id = "ca-thelogic"
+name = "The Logic"
+country = "CA"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://thelogic.co/feed/"
+filter = true
+focus = "Canadian tech and business news"
+verified = true
+
+[[source]]
+id = "ca-mobilesyrup"
+name = "MobileSyrup"
+country = "CA"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://mobilesyrup.com/feed/"
+filter = true
+focus = "Canadian consumer tech"
+verified = true
+
+[[source]]
+id = "ca-tech-media"
+name = "Canada tech media (cyber)"
+country = "CA"
+language = "en"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:itbusiness.ca) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-CA"
+gl = "CA"
+focus = "IT Business Canada"
+every_hours = 2
+verified = false
+
+[[source]]
+id = "ca-national-media"
+name = "Canada national media (cyber)"
+country = "CA"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:cbc.ca OR site:ctvnews.ca OR site:globalnews.ca OR site:theglobeandmail.com OR site:blacklocks.ca) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-CA"
+gl = "CA"
+focus = "CBC, CTV, Global News, Globe and Mail, Blacklock's Reporter"
+every_hours = 2
+verified = true
+

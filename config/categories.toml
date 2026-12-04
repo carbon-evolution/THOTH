@@ -1,0 +1,62 @@
+# Topic categories. Keywords for each category live in config/keywords/<lang>.toml
+# under the same id. `weight` feeds the importance score (higher = more urgent).
+
+[[category]]
+id = "cyberattack"
+label = "Cyberattacks"
+weight = 3
+
+[[category]]
+id = "ransomware"
+label = "Ransomware"
+weight = 4
+
+[[category]]
+id = "breach"
+label = "Data breaches"
+weight = 4
+
+[[category]]
+id = "vulnerability"
+label = "Vulnerabilities"
+weight = 3
+
+[[category]]
+id = "malware"
+label = "Malware"
+weight = 2
+
+[[category]]
+id = "cloud"
+label = "Cloud security"
+weight = 1
+
+[[category]]
+id = "identity"
+label = "Identity security"
+weight = 1
+
+[[category]]
+id = "ot"
+label = "OT / ICS security"
+weight = 3
+
+[[category]]
+id = "ai"
+label = "AI security"
+weight = 1
+
+[[category]]
+id = "network"
+label = "Network security"
+weight = 1
+
+[[category]]
+id = "regulation"
+label = "Regulation & standards"
+weight = 2
+
+[[category]]
+id = "fraud"
+label = "Fraud & phishing"
+weight = 2

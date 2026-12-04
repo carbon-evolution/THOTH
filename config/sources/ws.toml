@@ -1,0 +1,35 @@
+# Samoa. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country WS"` before `verified = true`.
+
+[[source]]
+id = "ws-samcert"
+name = "Samoa cyber (in the news)"
+country = "WS"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(SamCERT OR Samoa) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and SamCERT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "ws-media-gnews"
+name = "Samoa media (cyber)"
+country = "WS"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:samoaobserver.ws OR site:talanei.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Samoa Observer, Talanei"
+every_hours = 6
+verified = false
+

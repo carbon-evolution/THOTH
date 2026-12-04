@@ -1,0 +1,49 @@
+# Ecuador. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country EC"` before `verified = true`.
+
+[[source]]
+id = "ec-ecucert"
+name = "Ecuador cyber (in the news)"
+country = "EC"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Ecuador OR EcuCERT) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "MX"
+focus = "National incidents and EcuCERT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "ec-itahora"
+name = "IT Ahora"
+country = "EC"
+language = "es"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://itahora.com/feed/"
+filter = true
+focus = "Ecuadorian IT news"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "ec-national-media"
+name = "Ecuador national media (cyber)"
+country = "EC"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:primicias.ec OR site:eluniverso.com OR site:elcomercio.com OR site:ecuavisa.com) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "MX"
+focus = "Primicias, El Universo, El Comercio, Ecuavisa"
+every_hours = 6
+verified = true
+

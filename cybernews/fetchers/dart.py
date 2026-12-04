@@ -1,0 +1,111 @@
+"""Korea OpenDART (FSS): listed-company disclosures that report a cyber incident.
+
+Korean companies report hacking or personal-data leaks mostly as voluntary "other management matters"
+(기타경영사항 / 투자판단관련주요경영사항), whose title often names the subject. A filing is kept when its title
+names a cyber term, or, for management-matter filings, when the document text does (each document is read once;
+the verdict is remembered for RETAIN days). Needs DART_API_KEY in .env; the key never appears in errors.
+"""
+from __future__ import annotations
+
+import io
+import json
+import os
+import re
+import urllib.parse
+import zipfile
+from datetime import date, datetime, timedelta, timezone
+
+API = "https://opendart.fss.or.kr/api"
+KST = timezone(timedelta(hours=9))
+LOOKBACK_DAYS = 3
+MAX_PAGES = 10
+RETAIN = 14 * 86400
+CYBER = re.compile(r"해킹|사이버\s?(공격|침해|보안\s?사고)|침해\s?사고|개인정보\s?(유출|침해)|정보\s?유출|고객\s?정보\s?유출|"
+                   r"랜섬웨어|악성\s?코드|디도스|DDoS|보안\s?사고|무단\s?접근|해커")
+MATTERS = re.compile(r"기타경영사항|주요경영사항")
+
+
+def _key() -> str:
+    key = os.environ.get("DART_API_KEY", "")
+    if not key:
+        raise RuntimeError("DART_API_KEY is not set in .env")
+    return key
+
+
+def _url(path: str, **params) -> str:
+    return f"{API}/{path}?" + urllib.parse.urlencode({"crtfc_key": _key(), **params})
+
+
+def text_of(zipped: bytes) -> str | None:
+    """Plain text of a DART document ZIP, or None if DART has not published the file yet."""
+    if zipped[:2] != b"PK":
+        return None
+    zf = zipfile.ZipFile(io.BytesIO(zipped))
+    raw = " ".join(zf.read(n).decode("utf-8", "ignore") for n in zf.namelist())
+    raw = re.sub(r"<style.*?</style>", " ", raw, flags=re.S | re.I)
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw)).strip()
+
+
+def snippet(text: str, m: re.Match, width: int = 150) -> str:
+    return text[max(0, m.start() - width): m.end() + width].strip()
+
+
+def item(r: dict, snip: str) -> dict:
+    day = r["rcept_dt"]
+    report = re.sub(r"\s+", " ", r["report_nm"]).strip()
+    return {
+        "url": f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={r['rcept_no']}",
+        "title": f"{r['corp_name']} 공시: {report}",
+        "summary": snip[:360],
+        "published": datetime(int(day[:4]), int(day[4:6]), int(day[6:]), 12, tzinfo=KST),
+        "publisher": f"{r['corp_name']} via DART",
+    }
+
+
+def fetch(source, http, cfg) -> list[dict]:
+    key = _key()
+    try:
+        return _fetch(http, source)
+    except Exception as exc:  # never let the key reach logs or the dashboard
+        raise type(exc)(str(exc).replace(key, "<DART_API_KEY>")) from None
+
+
+def _fetch(http, source) -> list[dict]:
+    end = date.today()
+    start = end - timedelta(days=LOOKBACK_DAYS)
+    rows, page = [], 1
+    while page <= MAX_PAGES:
+        d = json.loads(http.get(_url("list.json", bgn_de=f"{start:%Y%m%d}", end_de=f"{end:%Y%m%d}", pblntf_ty="I",
+                                     page_count=100, page_no=page), timeout=source.timeout or None).body)
+        if d.get("status") == "013":  # no filings in range
+            break
+        if d.get("status") != "000":
+            raise RuntimeError(f"DART status {d.get('status')}: {d.get('message')}")
+        rows += d.get("list", [])
+        if page >= int(d.get("total_page") or 1):
+            break
+        page += 1
+    out = []
+    for r in rows:
+        name = r.get("report_nm", "")
+        m = CYBER.search(name)
+        if m:
+            out.append(item(r, name))
+            continue
+        if not MATTERS.search(name) or "자회사" in name:
+            continue
+        memo = f"cn:dart:{r['rcept_no']}"
+        seen = http.r.get(memo)
+        if seen is not None:
+            if seen:
+                out.append(item(r, seen.decode()))
+            continue
+        text = text_of(http.get(_url("document.xml", rcept_no=r["rcept_no"]), timeout=source.timeout or None).body)
+        if text is None:
+            continue  # not published yet; try again next run
+        m = CYBER.search(text)
+        snip = snippet(text, m) if m else ""
+        http.r.set(memo, snip, ex=RETAIN)
+        if m:
+            out.append(item(r, snip))
+    return out

@@ -1,0 +1,35 @@
+# Côte d'Ivoire. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country CI"` before `verified = true`.
+
+[[source]]
+id = "ci-cert"
+name = "Côte d'Ivoire cyber (in the news)"
+country = "CI"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"CI-CERT\" OR \"Côte d'Ivoire\") (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "National incidents and CI-CERT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "ci-national-media"
+name = "Cote d'Ivoire national media (cyber)"
+country = "CI"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:abidjan.net OR site:fratmat.info OR site:linfodrome.com OR site:connectionivoirienne.net) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+

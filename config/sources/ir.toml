@@ -1,0 +1,110 @@
+# Iran. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country IR"` before `verified = true`.
+
+[[source]]
+id = "ir-certcc"
+name = "Iran cyber (in the news)"
+country = "IR"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Iran OR Iranian) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and Iran CERTCC / Maher mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "ir-tech-media-fa"
+name = "Iran tech media (cyber, Persian)"
+country = "IR"
+language = "fa"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:zoomit.ir OR site:digiato.com OR site:peivast.com OR site:itiran.com) (\"حمله سایبری\" OR هک OR \"امنیت سایبری\" OR باج‌افزار)"
+hl = "en-US"
+gl = "US"
+focus = "Zoomit, Digiato, Peivast, ITiran; Persian-language tech outlets"
+every_hours = 6
+verified = false
+
+[[source]]
+id = "ir-national-media-fa"
+name = "Iran national media (cyber, Persian)"
+country = "IR"
+language = "fa"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:irna.ir OR site:sharghdaily.com OR site:etemadonline.com) (\"حمله سایبری\" OR هک OR \"امنیت سایبری\" OR باج‌افزار)"
+hl = "en-US"
+gl = "US"
+focus = "IRNA (state-run news agency, official line), Shargh and Etemad (reformist dailies)"
+every_hours = 6
+verified = false
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# probe: items=300 dated=300 cyber=5 newest=2026-12-05
+[[source]]
+id = "ir-zoomit"
+name = "Zoomit (Persian tech)"
+country = "IR"
+language = "fa"
+priority = 2
+kind = "tech"
+type = "rss"
+url = "https://zoomit.ir/feed/"
+filter = true
+focus = "Largest Persian tech outlet; hacks, malware, data leaks (filtered)"
+every_hours = 3
+verified = true
+
+# probe: items=10 dated=10 cyber=1 newest=2026-12-05
+[[source]]
+id = "ir-digiato-security"
+name = "Digiato Security (Persian)"
+country = "IR"
+language = "fa"
+priority = 2
+kind = "tech"
+type = "rss"
+url = "https://www.digiato.com/topic/security/feed"
+filter = false
+focus = "Digiato security section: vulnerabilities, malware, privacy"
+every_hours = 3
+verified = true
+
+# probe: items=30 dated=30 cyber=1 newest=2026-12-05
+[[source]]
+id = "ir-ictna"
+name = "ICTNA (Iran ICT news agency)"
+country = "IR"
+language = "fa"
+priority = 3
+kind = "news"
+type = "rss"
+url = "https://www.ictna.ir/rss"
+filter = true
+focus = "ICT / telecom news agency; cyber items about Iranian infrastructure and policy (filtered)"
+every_hours = 6
+verified = true
+
+# probe: items=30 dated=30 cyber=1 newest=2026-12-05
+[[source]]
+id = "ir-khabaronline"
+name = "Khabar Online (Persian)"
+country = "IR"
+language = "fa"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.khabaronline.ir/rss"
+filter = true
+focus = "General daily; picked up FATA arrest of 'Akse Yadegari' malware operator (filtered)"
+every_hours = 3
+verified = true

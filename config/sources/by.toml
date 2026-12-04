@@ -1,0 +1,50 @@
+# Belarus. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country BY"` before `verified = true`.
+
+[[source]]
+id = "by-cert"
+name = "Belarus cyber (in the news)"
+country = "BY"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Belarus OR Belarusian) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and Belarus national CERT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "by-gn-tech"
+name = "Belarus tech media (cyber)"
+country = "BY"
+language = "ru"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:dev.by OR site:onliner.by) (кибератака OR хакеры OR \"утечка данных\" OR вымогатель OR ransomware)"
+hl = "ru"
+gl = "RU"
+focus = "Technology outlets: dev.by, onliner.by (Belarus tech)"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "by-gn-mainstream"
+name = "Belarus national media (cyber)"
+country = "BY"
+language = "ru"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:zerkalo.io OR site:belsat.eu) (кибератака OR хакеры OR \"утечка данных\" OR вымогатель OR ransomware)"
+hl = "ru"
+gl = "RU"
+focus = "National news outlets: zerkalo.io, belsat.eu (independent outlets, mostly in exile)"
+every_hours = 6
+verified = true
+

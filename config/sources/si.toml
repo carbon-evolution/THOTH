@@ -1,0 +1,51 @@
+# Slovenia. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country SI"` before `verified = true`.
+
+[[source]]
+id = "si-sicert"
+name = "SI-CERT"
+country = "SI"
+language = "en"
+priority = 2
+kind = "cert"
+type = "gnews"
+site = "cert.si"
+query = "*"
+hl = "sl"
+gl = "SI"
+focus = "National cyber authority: alerts, guidance, incidents"
+every_hours = 3
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "si-gn-tech"
+name = "Slovenia tech media (cyber)"
+country = "SI"
+language = "sl"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:racunalniske-novice.com OR site:slo-tech.com OR site:monitor.si) (\"kibernetski napad\" OR hekerji OR ransomware OR \"uhajanje podatkov\" OR kibernetska varnost)"
+hl = "sl"
+gl = "SI"
+focus = "Technology outlets: racunalniske-novice.com, slo-tech.com, monitor.si"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "si-gn-mainstream"
+name = "Slovenia national media (cyber)"
+country = "SI"
+language = "sl"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:rtvslo.si OR site:delo.si OR site:24ur.com) (\"kibernetski napad\" OR hekerji OR ransomware OR \"uhajanje podatkov\" OR kibernetska varnost)"
+hl = "sl"
+gl = "SI"
+focus = "National news outlets: rtvslo.si, delo.si, 24ur.com"
+every_hours = 6
+verified = true
+

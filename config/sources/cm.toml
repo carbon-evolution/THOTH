@@ -1,0 +1,35 @@
+# Cameroon. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country CM"` before `verified = true`.
+
+[[source]]
+id = "cm-antic"
+name = "Cameroon cyber (in the news)"
+country = "CM"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"ANTIC\" OR Cameroun OR Cameroon) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "National incidents and ANTIC mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "cm-national-media"
+name = "Cameroon media (cyber)"
+country = "CM"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:businessincameroon.com OR site:journalducameroun.com OR site:actucameroun.com OR site:crtv.cm) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "Cameroon tech, business and national news"
+every_hours = 6
+verified = true
+

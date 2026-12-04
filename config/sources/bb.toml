@@ -1,0 +1,35 @@
+# Barbados. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country BB"` before `verified = true`.
+
+[[source]]
+id = "bb-csirt"
+name = "Barbados cyber (in the news)"
+country = "BB"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Barbados) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and Barbados national CSIRT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "bb-national-media"
+name = "Barbados national media (cyber)"
+country = "BB"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:barbadostoday.bb OR site:nationnews.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Barbados Today, Nation News"
+every_hours = 6
+verified = true
+

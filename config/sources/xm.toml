@@ -1,0 +1,17 @@
+# Middle East (regional). Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country XM"` before `verified = true`.
+
+[[source]]
+id = "xm-oiccert"
+name = "OIC-CERT (in the news)"
+country = "XM"
+language = "en"
+priority = 3
+kind = "cert"
+type = "gnews"
+query = "(\"OIC-CERT\" OR \"GCC cyber\" OR \"Gulf Cooperation Council\") (cyber OR CERT OR cybersecurity)"
+hl = "en-US"
+gl = "US"
+focus = "OIC-CERT and GCC cyber cooperation"
+every_hours = 6
+verified = true

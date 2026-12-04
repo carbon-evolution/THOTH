@@ -1,0 +1,35 @@
+# Dominican Republic. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country DO"` before `verified = true`.
+
+[[source]]
+id = "do-csirt"
+name = "Dominican Republic cyber (in the news)"
+country = "DO"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"República Dominicana\" OR CSIRT-RD) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "MX"
+focus = "National incidents and CSIRT-RD mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "do-national-media"
+name = "Dominican Republic national media (cyber)"
+country = "DO"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:diariolibre.com OR site:listindiario.com OR site:acento.com.do) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "MX"
+focus = "Diario Libre, Listin Diario, Acento"
+every_hours = 6
+verified = true
+

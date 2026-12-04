@@ -1,0 +1,36 @@
+# Cyprus. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country CY"` before `verified = true`.
+
+[[source]]
+id = "cy-dsa"
+name = "Digital Security Authority / CSIRT-CY"
+country = "CY"
+language = "en"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "csirt.cy"
+query = "*"
+hl = "el"
+gl = "CY"
+focus = "National cyber authority: alerts, guidance, incidents"
+every_hours = 3
+verified = false
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "cy-media"
+name = "Cyprus media (cyber)"
+country = "CY"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:cyprus-mail.com OR site:in-cyprus.philenews.com OR site:philenews.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR κυβερνοεπίθεση OR \"διαρροή δεδομένων\")"
+hl = "en"
+gl = "US"
+focus = "National news, cyber and data-breach stories"
+every_hours = 6
+verified = true
+

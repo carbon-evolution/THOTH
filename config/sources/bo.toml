@@ -1,0 +1,35 @@
+# Bolivia. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country BO"` before `verified = true`.
+
+[[source]]
+id = "bo-agetic"
+name = "Bolivia cyber (in the news)"
+country = "BO"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Bolivia OR AGETIC) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "MX"
+focus = "National incidents and AGETIC / CGII mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "bo-national-media"
+name = "Bolivia national media (cyber)"
+country = "BO"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:lostiempos.com OR site:eldeber.com.bo OR site:unitel.bo) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "MX"
+focus = "Los Tiempos, El Deber, Unitel"
+every_hours = 6
+verified = true
+

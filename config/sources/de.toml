@@ -1,0 +1,129 @@
+# Germany.
+
+[[source]]
+id = "de-bsi"
+name = "BSI Bundesamt für Sicherheit in der Informationstechnik"
+country = "DE"
+language = "de"
+priority = 1
+kind = "gov"
+type = "gnews"
+site = "bsi.bund.de"
+focus = "Warnings, IT-Grundschutz, KRITIS"
+
+[[source]]
+id = "de-certbund"
+name = "CERT-Bund WID Advisories"
+country = "DE"
+language = "de"
+priority = 1
+kind = "cert"
+type = "rss"
+url = "https://wid.cert-bund.de/content/public/securityAdvisory/rss"
+focus = "Vulnerability advisories"
+
+[[source]]
+id = "de-heise"
+name = "heise Security"
+country = "DE"
+language = "de"
+priority = 1
+kind = "news"
+type = "rss"
+url = "https://www.heise.de/security/rss/news-atom.xml"
+focus = "Daily security news"
+
+[[source]]
+id = "de-golem"
+name = "Golem.de Security"
+country = "DE"
+language = "de"
+priority = 2
+kind = "news"
+type = "gnews"
+site = "golem.de"
+focus = "Security news"
+
+[[source]]
+id = "de-spiegel"
+name = "Der Spiegel (Cyber)"
+country = "DE"
+language = "de"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "spiegel.de"
+focus = "Major incidents, politics"
+
+[[source]]
+id = "de-tagesschau"
+name = "tagesschau.de (Cyber)"
+country = "DE"
+language = "de"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "tagesschau.de"
+focus = "National incidents"
+
+# --- Added 2026-12-03 from the source registry ---
+
+[[source]]
+id = "de-aisec"
+name = "Fraunhofer AISEC"
+country = "DE"
+language = "de"
+priority = 3
+kind = "research"
+type = "gnews"
+site = "aisec.fraunhofer.de"
+query = "(cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+focus = "Independent research institute"
+every_hours = 2
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "de-computerbase"
+name = "ComputerBase"
+country = "DE"
+language = "de"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.computerbase.de/rss/news.xml"
+filter = true
+focus = "German tech news"
+verified = true
+
+[[source]]
+id = "de-tech-media"
+name = "Germany tech media (cyber)"
+country = "DE"
+language = "de"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:security-insider.de) (Cyberangriff OR Ransomware OR Hackerangriff OR Datenleck OR Sicherheitslücke)"
+hl = "de"
+gl = "DE"
+focus = "Technology and IT news, security stories"
+every_hours = 2
+verified = true
+
+[[source]]
+id = "de-national-media"
+name = "Germany national media (cyber)"
+country = "DE"
+language = "de"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:handelsblatt.com) (Cyberangriff OR Ransomware OR Hackerangriff OR Datenleck OR Sicherheitslücke)"
+hl = "de"
+gl = "DE"
+focus = "National news, cyber and data-breach stories"
+every_hours = 2
+verified = true
+

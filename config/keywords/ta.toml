@@ -1,0 +1,17 @@
+# Tamil (Tamil Nadu, Sri Lanka, Singapore, Malaysia). Added 2026-12-03 from the keyword dictionary.
+cyberattack   = ["சைபர் தாக்குதல்", "ஹேக்கிங்", "ஹேக்கர்"]
+ransomware    = ["ரான்சம்வேர்", "ransomware"]
+breach        = ["தரவு கசிவு", "தரவு திருட்டு", "தகவல் கசிவு"]
+vulnerability = ["பாதுகாப்பு குறைபாடு", "ஜீரோ-டே"]
+malware       = ["மால்வேர்", "ஸ்பைவேர்"]
+cloud         = ["கிளவுட் பாதுகாப்பு"]
+identity      = ["அடையாளத் திருட்டு"]
+ot            = ["முக்கிய உள்கட்டமைப்பு", "தொழில்துறை கட்டுப்பாட்டு"]
+ai            = ["டீப்ஃபேக்", "செயற்கை நுண்ணறிவு"]
+network       = ["இணையப் பாதுகாப்பு", "தகவல் பாதுகாப்பு", "சைபர் பாதுகாப்பு", "ஃபயர்வால்"]
+regulation    = ["தரவு பாதுகாப்பு சட்டம்", "தனிநபர் தரவு பாதுகாப்பு"]
+fraud         = ["பிஷிங்", "இணைய மோசடி", "ஆன்லைன் மோசடி", "சைபர் மோசடி"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["செயற்கை நுண்ணறிவு", "தகவல் பாதுகாப்பு", "தரவு திருட்டு"]

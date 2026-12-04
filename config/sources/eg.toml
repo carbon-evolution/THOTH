@@ -1,0 +1,107 @@
+# Egypt. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country EG"` before `verified = true`.
+
+[[source]]
+id = "eg-cert"
+name = "Egypt cyber (in the news)"
+country = "EG"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"EG-CERT\" OR Egypt OR مصر) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and EG-CERT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "eg-dailynewsegypt"
+name = "Daily News Egypt"
+country = "EG"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://dailynewsegypt.com/feed/"
+filter = true
+focus = "English-language Egyptian news"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "eg-english-media"
+name = "Egypt English-language media (cyber)"
+country = "EG"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:enterprise.press OR site:english.ahram.org.eg) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "eg-national-media"
+name = "Egypt Arabic national media (cyber)"
+country = "EG"
+language = "ar"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:masrawy.com OR site:youm7.com) (\"هجوم سيبراني\" OR اختراق OR \"الأمن السيبراني\" OR قراصنة OR ransomware)"
+hl = "ar"
+gl = "EG"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# probe: items=100 dated=100 cyber=7 newest=2026-12-05
+[[source]]
+id = "eg-arabic-media2"
+name = "Egypt Arabic media: Al-Watan, Shorouk, Al-Masry Al-Youm, Al Mal (cyber)"
+country = "EG"
+language = "ar"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:almalnews.com OR site:elwatannews.com OR site:shorouknews.com OR site:almasryalyoum.com) (\"هجوم سيبراني\" OR اختراق OR \"الأمن السيبراني\" OR قراصنة OR فدية)"
+hl = "ar"
+gl = "EG"
+focus = "Egyptian business and national press on cyber incidents"
+every_hours = 6
+verified = true
+
+# --- EG-CERT direct feeds, added 2026-12-06 (needs config/ca/ssl.com-tls-issuing-rsa-r1.pem: egcert.eg omits its intermediate) ---
+[[source]]
+id = "eg-egcert-alerts"
+name = "EG-CERT Alerts"
+country = "EG"
+language = "en"
+priority = 1
+kind = "cert"
+type = "rss"
+url = "https://egcert.eg/alerts/feed/"
+focus = "Egypt's national CERT: security alerts"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "eg-egcert-advisories"
+name = "EG-CERT Advisories"
+country = "EG"
+language = "en"
+priority = 1
+kind = "cert"
+type = "rss"
+url = "https://egcert.eg/advisories/feed/"
+focus = "Egypt's national CERT: vulnerability advisories"
+every_hours = 6
+verified = true

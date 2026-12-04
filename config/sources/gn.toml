@@ -1,0 +1,18 @@
+# Guinea. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country GN"` before `verified = true`.
+
+[[source]]
+id = "gn-national-media"
+name = "Guinea national media (cyber)"
+country = "GN"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:guineematin.com OR site:africaguinee.com OR site:guineenews.org) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+

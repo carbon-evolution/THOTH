@@ -1,0 +1,18 @@
+# Nepali (Nepal). Added 2026-12-03 from the keyword dictionary. Shares Devanagari with hi.toml.
+cyberattack   = ["साइबर आक्रमण", "ह्याकिङ", "ह्याकर"]
+ransomware    = ["र्‍यान्समवेयर", "र्यान्समवेयर", "ransomware"]
+breach        = ["डाटा चुहावट", "डाटा चोरी", "सूचना चुहावट"]
+vulnerability = ["सुरक्षा कमजोरी", "शून्य-दिन कमजोरी"]
+malware       = ["म्यालवेयर", "स्पाइवेयर"]
+cloud         = ["क्लाउड सुरक्षा"]
+identity      = ["परिचय चोरी", "पासवर्ड"]
+ot            = ["महत्त्वपूर्ण पूर्वाधार", "औद्योगिक नियन्त्रण प्रणाली"]
+ai            = ["डिपफेक", "कृत्रिम बुद्धिमत्ता"]
+network       = ["साइबर प्रतिरक्षा", "फायरवाल", "साइबर सुरक्षा नीति"]
+regulation    = ["विद्युतीय कारोबार ऐन", "व्यक्तिगत गोपनीयता ऐन"]
+fraud         = ["फिसिङ", "अनलाइन ठगी", "साइबर ठगी", "अनलाइन जालसाजी"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["पासवर्ड", "कृत्रिम बुद्धिमत्ता", "डाटा चोरी"]
+# unsure: "सूचना सुरक्षा"/"साइबर सुरक्षा" are already matched by hi.toml (same script), so omitted here.

@@ -1,0 +1,50 @@
+# Armenia. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country AM"` before `verified = true`.
+
+[[source]]
+id = "am-cert"
+name = "Armenia cyber (in the news)"
+country = "AM"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Armenia OR Armenian) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and Armenia CERT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "am-gn-tech"
+name = "Armenia tech media (cyber)"
+country = "AM"
+language = "hy"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:itel.am) (կիբերհարձակում OR հաքերներ OR ransomware OR \"տվյալների արտահոսք\")"
+hl = "hy"
+gl = "AM"
+focus = "Technology outlets: itel.am"
+every_hours = 6
+verified = false
+
+[[source]]
+id = "am-gn-mainstream"
+name = "Armenia national media (cyber)"
+country = "AM"
+language = "hy"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:hetq.am OR site:civilnet.am OR site:armenpress.am) (կիբերհարձակում OR հաքերներ OR ransomware OR \"տվյալների արտահոսք\")"
+hl = "hy"
+gl = "AM"
+focus = "National news outlets: hetq.am, civilnet.am, armenpress.am"
+every_hours = 6
+verified = false
+

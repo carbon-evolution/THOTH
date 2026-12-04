@@ -1,0 +1,35 @@
+# Uruguay. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country UY"` before `verified = true`.
+
+[[source]]
+id = "uy-certuy"
+name = "Uruguay cyber (in the news)"
+country = "UY"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Uruguay OR CERTuy) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "MX"
+focus = "National incidents and CERTuy mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "uy-national-media"
+name = "Uruguay national media (cyber)"
+country = "UY"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:elobservador.com.uy OR site:montevideo.com.uy OR site:elpais.com.uy OR site:ladiaria.com.uy) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "MX"
+focus = "El Observador, Montevideo Portal, El Pais, La Diaria"
+every_hours = 6
+verified = true
+

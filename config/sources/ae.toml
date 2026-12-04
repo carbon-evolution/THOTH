@@ -1,0 +1,144 @@
+# United Arab Emirates. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country AE"` before `verified = true`.
+
+[[source]]
+id = "ae-csc"
+name = "United Arab Emirates cyber (in the news)"
+country = "AE"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(UAE OR Emirates OR Dubai OR \"Abu Dhabi\") (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and UAE Cybersecurity Council / aeCERT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "ae-tahawultech"
+name = "TahawulTech"
+country = "AE"
+language = "en"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://www.tahawultech.com/feed/"
+focus = "Middle East enterprise IT and cybersecurity trade news (also covers Saudi Arabia)"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "ae-tech-media"
+name = "UAE tech media (cyber)"
+country = "AE"
+language = "en"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:gulfbusiness.com OR site:khaleejtimes.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Gulf Business and Khaleej Times; TahawulTech covered via RSS"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "ae-national-media"
+name = "UAE national media (cyber)"
+country = "AE"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:thenationalnews.com OR site:gulfnews.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "The National and Gulf News, UAE national dailies in English"
+every_hours = 3
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# UAE proposals (probed 2026-12-06)
+
+# probe: items=1 dated=1 cyber=1 newest=2026-12-05
+[[source]]
+id = "ae-csc-site"
+name = "UAE Cyber Security Council (site)"
+country = "AE"
+language = "en"
+priority = 1
+kind = "gov"
+type = "gnews"
+query = "site:csc.gov.ae OR site:aecert.ae OR site:cert.gov.ae"
+hl = "en-US"
+gl = "US"
+focus = "UAE Cyber Security Council policies and aeCERT notices (low volume)"
+every_hours = 6
+verified = true
+
+# probe: items=100 dated=100 cyber=7 newest=2026-12-06
+[[source]]
+id = "ae-national-media-ar"
+name = "UAE national media (cyber, Arabic)"
+country = "AE"
+language = "ar"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:alkhaleej.ae OR site:alittihad.ae OR site:albayan.ae OR site:emaratalyoum.com) (\"هجوم سيبراني\" OR اختراق OR \"الأمن السيبراني\" OR \"برامج الفدية\" OR احتيال OR \"تسريب بيانات\")"
+hl = "ar"
+gl = "AE"
+focus = "Al Khaleej, Al Ittihad, Al Bayan, Emarat Al Youm (Arabic UAE dailies; no working direct feeds)"
+every_hours = 3
+verified = true
+
+# --- Direct feeds that refuse THOTH's own User-Agent (browser_ua = true, approved by the user 2026-12-06) ---
+[[source]]
+id = "ae-arabianbusiness"
+name = "Arabian Business"
+country = "AE"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.arabianbusiness.com/feed"
+browser_ua = true
+filter = true
+focus = "Gulf business press (Dubai), filtered to cyber: GCC breaches, regulation, vendor deals"
+every_hours = 2
+verified = true
+
+[[source]]
+id = "ae-itp"
+name = "ITP.net"
+country = "AE"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.itp.net/feed"
+browser_ua = true
+filter = true
+focus = "Gulf IT trade press (Dubai), filtered to cyber"
+every_hours = 2
+verified = true
+
+# --- From the user's Middle East list, 2026-12-06 ---
+# probe: items=10 dated=10 cyber=6 newest=2026-11-25
+[[source]]
+id = "ae-helpag"
+name = "Help AG (UAE) blog: Top Middle East Cyber Threats"
+country = "AE"
+language = "en"
+priority = 3
+kind = "vendor"
+type = "rss"
+url = "https://www.helpag.com/feed/"
+filter = true
+every_hours = 12
+focus = "Regional threat roundups for the Middle East from a UAE security integrator (vendor blog, not incident reporting)"
+verified = true

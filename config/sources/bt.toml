@@ -1,0 +1,64 @@
+# Bhutan. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country BT"` before `verified = true`.
+
+[[source]]
+id = "bt-btcirt"
+name = "Bhutan cyber (in the news)"
+country = "BT"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(BtCIRT OR Bhutan) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and BtCIRT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "bt-bhutanese"
+name = "The Bhutanese"
+country = "BT"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://thebhutanese.bt/feed/"
+filter = true
+focus = "Independent Bhutan weekly"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "bt-media-gnews"
+name = "Bhutan media (cyber)"
+country = "BT"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:kuenselonline.com OR site:bbs.bt) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Kuensel, BBS"
+every_hours = 6
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# probe: items=10 dated=10 cyber=10 newest=2026-11-23
+[[source]]
+id = "bt-btcirt-advisories"
+name = "BtCIRT Advisories"
+country = "BT"
+language = "en"
+priority = 1
+kind = "cert"
+type = "rss"
+url = "https://btcirt.bt/category/newsevents/advisory/feed/"
+intel = "government_advisory"
+focus = "Bhutan national CERT (GovTech) vulnerability and threat advisories"
+every_hours = 6
+verified = true

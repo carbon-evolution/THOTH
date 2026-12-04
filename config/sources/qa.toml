@@ -1,0 +1,49 @@
+# Qatar. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country QA"` before `verified = true`.
+
+[[source]]
+id = "qa-ncsa"
+name = "Qatar cyber (in the news)"
+country = "QA"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Qatar) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and National Cyber Security Agency / Q-CERT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "qa-aljazeera"
+name = "Al Jazeera"
+country = "QA"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.aljazeera.com/xml/rss/all.xml"
+filter = true
+focus = "Qatar-based international broadcaster, Middle East and global news"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "qa-tech-media"
+name = "Qatar media (cyber)"
+country = "QA"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:thepeninsulaqatar.com OR site:qatar-tribune.com OR site:dohanews.co) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "The Peninsula, Qatar Tribune, Doha News; Al Jazeera covered via RSS"
+every_hours = 6
+verified = true
+

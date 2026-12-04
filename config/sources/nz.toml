@@ -1,0 +1,126 @@
+# New Zealand. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country NZ"` before `verified = true`.
+
+[[source]]
+id = "nz-ncsc"
+name = "NCSC NZ (incl. CERT NZ)"
+country = "NZ"
+language = "en"
+priority = 1
+kind = "gov"
+type = "gnews"
+site = "ncsc.govt.nz"
+query = "*"
+focus = "Alerts, advisories, annual threat report"
+verified = true
+
+[[source]]
+id = "nz-gnews"
+name = "New Zealand cyber (in the news)"
+country = "NZ"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "\"New Zealand\" (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-NZ"
+gl = "NZ"
+focus = "NZ incidents via national media"
+every_hours = 2
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "nz-reseller"
+name = "Reseller News NZ"
+country = "NZ"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.reseller.co.nz/rss"
+filter = true
+focus = "NZ channel and IT news"
+verified = true
+
+[[source]]
+id = "nz-itbrief"
+name = "IT Brief NZ"
+country = "NZ"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://itbrief.co.nz/rss"
+filter = true
+focus = "NZ IT news"
+verified = true
+
+[[source]]
+id = "nz-rnz"
+name = "RNZ"
+country = "NZ"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.rnz.co.nz/rss/national.xml"
+filter = true
+focus = "Public broadcaster national news"
+verified = true
+
+[[source]]
+id = "nz-stuff"
+name = "Stuff"
+country = "NZ"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.stuff.co.nz/rss"
+filter = true
+focus = "NZ news"
+verified = true
+
+[[source]]
+id = "nz-herald-tech"
+name = "NZ Herald Technology"
+country = "NZ"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.nzherald.co.nz/arc/outboundfeeds/rss/section/business/technology/?outputType=xml"
+filter = true
+focus = "Technology section"
+verified = false
+
+[[source]]
+id = "nz-spinoff"
+name = "The Spinoff (cyber)"
+country = "NZ"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:thespinoff.co.nz) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-NZ"
+gl = "NZ"
+focus = "NZ online magazine"
+every_hours = 2
+verified = true
+
+
+# --- Local sources, added 2026-12-05 (prefer local outlets) ---
+[[source]]
+id = "nz-securitybrief"
+name = "SecurityBrief NZ"
+country = "NZ"
+language = "en"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://securitybrief.co.nz/rss"
+focus = "NZ/APAC security trade news (same newsroom as SecurityBrief AU and Asia)"
+verified = true

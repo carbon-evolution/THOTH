@@ -1,0 +1,17 @@
+# Spanish. Extended 2026-12-03 from the keyword dictionary.
+cyberattack   = ["ciberataque", "ataque informático", "hackers", "piratas informáticos", "APT", "intrusión", "DDoS", "ciberespionaje", "piratería informática", "ataque DDoS", "ciberdelito", "ciberdelitos", "ciberdelincuencia", "ciberdelincuente", "ciberdelincuentes", "cibercrimen"]
+ransomware    = ["ransomware", "secuestro de datos", "rescate", "extorsión"]
+breach        = ["filtración de datos", "brecha de datos", "fuga de datos", "datos robados", "dark web"]
+vulnerability = ["vulnerabilidad", "vulnerabilidades", "CVE", "día cero", "zero-day", "parche", "actualización de seguridad", "vulnerabilidad de día cero", "falla de seguridad"]
+malware       = ["malware", "software malicioso", "troyano", "puerta trasera", "botnet", "software espía"]
+cloud         = ["seguridad en la nube", "AWS", "Azure"]
+identity      = ["autenticación", "cuentas privilegiadas", "PAM", "IAM", "MFA", "credenciales", "robo de identidad"]
+ot            = ["sistemas de control industrial", "seguridad OT", "ICS", "SCADA", "infraestructuras críticas"]
+ai            = ["seguridad de la IA", "inyección de prompts", "deepfake", "LLM"]
+network       = ["cortafuegos", "firewall", "confianza cero", "zero trust", "seguridad de red", "VPN", "ciberseguridad", "seguridad informática", "seguridad de la información"]
+regulation    = ["NIS2", "RGPD", "ENS", "Esquema Nacional de Seguridad", "ISO 27001", "DORA", "normativa", "directiva", "protección de datos"]
+fraud         = ["phishing", "ingeniería social", "estafa", "fraude", "smishing", "suplantación", "suplantación de identidad"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["vulnerabilidad", "vulnerabilidades", "rescate", "parche", "fraude", "estafa", "directiva", "normativa", "protección de datos", "falla de seguridad"]

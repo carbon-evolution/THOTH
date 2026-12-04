@@ -1,0 +1,13 @@
+# Public HTTPS front for a server deployment. Caddy obtains and renews certificates
+# automatically for {$DOMAIN}; with DOMAIN=localhost it uses its internal CA.
+{$DOMAIN} {
+	encode zstd gzip
+	# Operational endpoints stay private.
+	@ops path /metrics /readyz /healthz
+	respond @ops 404
+	reverse_proxy web:8080
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+}

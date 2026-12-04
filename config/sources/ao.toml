@@ -1,0 +1,18 @@
+# Angola. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country AO"` before `verified = true`.
+
+[[source]]
+id = "ao-national-media"
+name = "Angola media (cyber)"
+country = "AO"
+language = "pt"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:menosfios.com OR site:jornaldeangola.ao OR site:angop.ao OR site:expansao.co.ao) (ciberataque OR ransomware OR hacker OR \"vazamento de dados\" OR cibersegurança)"
+hl = "pt-PT"
+gl = "PT"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+

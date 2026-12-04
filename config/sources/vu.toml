@@ -1,0 +1,51 @@
+# Vanuatu. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country VU"` before `verified = true`.
+
+[[source]]
+id = "vu-cert"
+name = "Vanuatu cyber (in the news)"
+country = "VU"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"CERT VU\" OR Vanuatu) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and CERT VU mentions, via news coverage"
+every_hours = 6
+verified = false
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "vu-media-gnews"
+name = "Vanuatu media (cyber)"
+country = "VU"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:dailypost.vu OR site:vbtc.vu) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Vanuatu Daily Post, VBTC"
+every_hours = 6
+verified = false
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# VU: no source passed the probe (see PACIFIC.md)
+
+[[source]]
+id = "vu-dailypost"
+name = "Vanuatu Daily Post"
+country = "VU"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "http://www.dailypost.vu/search/?f=rss&t=article&l=50&s=start_time&sd=desc"
+filter = true
+every_hours = 6
+focus = "Vanuatu national news, cyber stories by keyword"
+verified = false

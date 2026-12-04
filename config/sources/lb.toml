@@ -1,0 +1,79 @@
+# Lebanon. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country LB"` before `verified = true`.
+
+[[source]]
+id = "lb-media-en"
+name = "Lebanon media (cyber)"
+country = "LB"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:executive-magazine.com OR site:today.lorientlejour.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Executive Magazine (business) and L'Orient Today, English"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "lb-media-fr"
+name = "Lebanon media (cyber, French)"
+country = "LB"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:lorientlejour.com) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "L'Orient-Le Jour, French-language Lebanese daily"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "lb-media-ar"
+name = "Lebanon media (cyber, Arabic)"
+country = "LB"
+language = "ar"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:mtv.com.lb) (\"هجوم سيبراني\" OR اختراق OR \"الأمن السيبراني\" OR قراصنة OR ransomware)"
+hl = "ar"
+gl = "LB"
+focus = "MTV Lebanon, Arabic"
+every_hours = 6
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# probe: items=50 dated=50 cyber=1 newest=2026-12-05
+[[source]]
+id = "lb-annahar"
+name = "Annahar (النهار)"
+country = "LB"
+language = "ar"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.annahar.com/rss"
+filter = true
+focus = "Lebanese daily, direct feed (general news, cyber items filtered)"
+every_hours = 6
+verified = true
+
+# probe: items=100 dated=100 cyber=4 newest=2026-12-05
+[[source]]
+id = "lb-media-ar2"
+name = "Lebanon media (cyber, Arabic, more outlets)"
+country = "LB"
+language = "ar"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:nna-leb.gov.lb OR site:annahar.com OR site:lbcgroup.tv OR site:aljadeed.tv OR site:lebanon24.com) (\"هجوم سيبراني\" OR اختراق OR \"الأمن السيبراني\" OR قراصنة OR ransomware)"
+hl = "ar"
+gl = "LB"
+focus = "NNA (state agency), Annahar, LBCI, Al Jadeed, Lebanon24; complements lb-media-ar (MTV)"
+every_hours = 6
+verified = true

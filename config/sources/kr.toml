@@ -1,0 +1,363 @@
+# South Korea.
+
+[[source]]
+id = "kr-kisa"
+name = "KISA / KrCERT 보호나라"
+country = "KR"
+language = "ko"
+priority = 1
+kind = "cert"
+type = "gnews"
+site = "boho.or.kr"
+enabled = false  # replaced 2026-12-05 by kr-kisa-rss, KISA's own feed
+focus = "Security notices, vulnerabilities"
+
+[[source]]
+id = "kr-pipc"
+name = "PIPC 개인정보보호위원회"
+country = "KR"
+language = "ko"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "pipc.go.kr"
+focus = "Breach fines"
+
+[[source]]
+id = "kr-boannews"
+name = "보안뉴스 Boannews"
+country = "KR"
+language = "ko"
+priority = 1
+kind = "news"
+type = "gnews"
+site = "boannews.com"
+focus = "Daily security news"
+
+[[source]]
+id = "kr-dailysecu"
+name = "데일리시큐 Dailysecu"
+country = "KR"
+language = "ko"
+priority = 1
+kind = "news"
+type = "rss"
+url = "https://www.dailysecu.com/rss/allArticle.xml"  # direct feed since 2026-12-05 (was Google News site:)
+focus = "Daily security news"
+
+[[source]]
+id = "kr-zdnet"
+name = "ZDNet Korea"
+country = "KR"
+language = "ko"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://feeds.feedburner.com/zdkorea"  # direct feed since 2026-12-05 (was Google News site:)
+filter = true
+focus = "IT and security"
+
+[[source]]
+id = "kr-yonhap"
+name = "연합뉴스 Yonhap"
+country = "KR"
+language = "ko"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "yna.co.kr"
+focus = "National incidents, North Korea APT"
+
+# --- Added 2026-12-03 from the source registry ---
+
+[[source]]
+id = "kr-asec"
+name = "AhnLab ASEC"
+country = "KR"
+language = "en"
+priority = 2
+kind = "vendor"
+type = "rss"
+url = "https://asec.ahnlab.com/en/feed/"
+focus = "Malware analysis, Korean threat actors"
+verified = true
+
+[[source]]
+id = "kr-ncsc"
+name = "NIS National Cyber Security Center"
+country = "KR"
+language = "ko"
+priority = 1
+kind = "gov"
+type = "gnews"
+site = "ncsc.go.kr"
+query = "*"
+focus = "State threat warnings, advisories"
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "kr-itchosun"
+name = "IT Chosun"
+country = "KR"
+language = "ko"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://it.chosun.com/rss/allArticle.xml"
+filter = true
+focus = "Korean IT media"
+verified = true
+
+[[source]]
+id = "kr-tech-gnews"
+name = "Korea tech and national media (cyber)"
+country = "KR"
+language = "ko"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:etnews.com) (해킹 OR 랜섬웨어 OR \"개인정보 유출\" OR \"사이버 공격\" OR 취약점)"
+hl = "ko"
+gl = "KR"
+focus = "ETNews / Electronic Times"
+every_hours = 2
+verified = true
+
+[[source]]
+id = "kr-joongang"
+name = "Korea JoongAng Daily (cyber)"
+country = "KR"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:koreajoongangdaily.joins.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "English-language daily"
+every_hours = 2
+verified = true
+
+# ---------- Company incident filings (OpenDART, key DART_API_KEY in .env) ----------
+[[source]]
+id = "kr-dart-cyber"
+name = "DART 공시 (listed-company hacking / data-leak disclosures)"
+country = "KR"
+language = "ko"
+priority = 1
+kind = "gov"
+type = "dart"
+url = "https://opendart.fss.or.kr/api/list.json"
+focus = "Korean listed companies' own disclosures that report hacking or personal-data leaks (rare: no Korean rule requires them)"
+every_hours = 3
+verified = false
+
+# --- Local sources, added 2026-12-05 (prefer local outlets) ---
+[[source]]
+id = "kr-datanet"
+name = "데이터넷 Datanet"
+country = "KR"
+language = "ko"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://www.datanet.co.kr/rss/allArticle.xml"
+filter = true
+focus = "Network and security trade news, cyber stories by keyword"
+verified = true
+
+[[source]]
+id = "kr-kisa-rss"
+name = "KISA 보호나라 보안공지"
+country = "KR"
+language = "ko"
+priority = 1
+kind = "cert"
+type = "rss"
+url = "https://www.boho.or.kr/kr/rss.do?bbsId=B0000133"
+focus = "KrCERT security notices, direct feed"
+verified = true
+
+# --- Korean companies by name + ESTsecurity ALYac, added 2026-12-05 (Korean company audit) ---
+# probe: items=100 dated=100 cyber=96 newest=2026-12-03 (probed with the earlier query that had bare 한화; the query below narrows it to 한화시스템/한화오션/한화솔루션/두산에너빌리티 and was NOT re-probed because the 6-probe budget was used; re-run before enabling)
+# probe: items=100 dated=100 cyber=9 newest=2026-12-05
+# probe: items=56 dated=56 cyber=13 newest=2026-12-04
+# probe: items=100 dated=100 cyber=1 newest=2026-12-05 (low yield: few incidents in this sector; optional)
+# probe: items=50 dated=50 cyber=49 newest=2026-11-27 (direct RSS, vendor advisories on vulnerabilities, phishing and malware; Korean)
+[[source]]
+id = "kr-estsecurity-alyac"
+name = "ESTsecurity ALYac blog (이스트시큐리티 알약 블로그)"
+country = "KR"
+language = "ko"
+priority = 2
+kind = "vendor"
+type = "rss"
+url = "https://blog.alyac.co.kr/rss"
+focus = "Korean vendor advisories: urgent patches, phishing and malware campaigns"
+verified = true
+
+# OPTIONAL (borderline, left commented): S2W research blog, probe: items=10 dated=10 cyber=10 newest=2026-09-16 (80 days old, about 1 post/month; ransomware and threat research, English)
+# [[source]]
+# id = "kr-s2w-blog"
+# name = "S2W Blog (Medium)"
+# country = "KR"
+# language = "en"
+# priority = 2
+# kind = "research"
+# type = "rss"
+# url = "https://medium.com/feed/s2wblog"
+# every_hours = 12
+# focus = "Korean threat-intelligence firm: ransomware and threat actor reports"
+# verified = false
+
+[[source]]
+id = "kr-corp-tech-1"
+name = "Korean Samsung, SK, LG, telecom and platform companies (cyber) 1"
+country = "KR"
+language = "ko"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(삼성전자 OR 삼성SDS OR 삼성SDI OR 삼성전기 OR SK하이닉스 OR SK텔레콤 OR SK쉴더스 OR SK브로드밴드 OR LG전자 OR LG유플러스) (해킹 OR 랜섬웨어 OR \"개인정보 유출\" OR \"사이버 공격\" OR \"정보 유출\" OR 침해사고 OR 디도스)"
+hl = "ko"
+gl = "KR"
+every_hours = 2
+focus = "Cyber incidents at major Korean companies (company is the victim), from any outlet Google News indexes in Korea"
+verified = true
+
+[[source]]
+id = "kr-corp-tech-2"
+name = "Korean Samsung, SK, LG, telecom and platform companies (cyber) 2"
+country = "KR"
+language = "ko"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(LG에너지솔루션 OR \"LG CNS\" OR KT OR 네이버 OR 카카오 OR 쿠팡) (해킹 OR 랜섬웨어 OR \"개인정보 유출\" OR \"사이버 공격\" OR \"정보 유출\" OR 침해사고 OR 디도스)"
+hl = "ko"
+gl = "KR"
+every_hours = 2
+focus = "Cyber incidents at major Korean companies (company is the victim), from any outlet Google News indexes in Korea"
+verified = true
+
+[[source]]
+id = "kr-corp-industrial-1"
+name = "Korean automotive, steel, defence, energy and transport companies (cyber) 1"
+country = "KR"
+language = "ko"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(현대자동차 OR 기아 OR 현대모비스 OR 현대오토에버 OR 현대제철 OR HD현대 OR 포스코 OR 한화시스템 OR 한화오션 OR 한화솔루션) (해킹 OR 랜섬웨어 OR \"개인정보 유출\" OR \"사이버 공격\" OR \"정보 유출\" OR 침해사고 OR 디도스)"
+hl = "ko"
+gl = "KR"
+every_hours = 2
+focus = "Cyber incidents at major Korean companies (company is the victim), from any outlet Google News indexes in Korea"
+verified = true
+
+[[source]]
+id = "kr-corp-industrial-2"
+name = "Korean automotive, steel, defence, energy and transport companies (cyber) 2"
+country = "KR"
+language = "ko"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(두산에너빌리티 OR LS일렉트릭 OR 한국전력 OR 한국수력원자력 OR 한국가스공사 OR 고려아연 OR 대한항공 OR 아시아나) (해킹 OR 랜섬웨어 OR \"개인정보 유출\" OR \"사이버 공격\" OR \"정보 유출\" OR 침해사고 OR 디도스)"
+hl = "ko"
+gl = "KR"
+every_hours = 2
+focus = "Cyber incidents at major Korean companies (company is the victim), from any outlet Google News indexes in Korea"
+verified = true
+
+[[source]]
+id = "kr-corp-finance-1"
+name = "Korean banks, securities firms, card companies and insurers (cyber) 1"
+country = "KR"
+language = "ko"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(KB국민은행 OR KB금융 OR 신한은행 OR 신한카드 OR 하나은행 OR 우리은행 OR 농협 OR 미래에셋 OR 삼성증권 OR NH투자증권) (해킹 OR 랜섬웨어 OR \"개인정보 유출\" OR \"사이버 공격\" OR \"정보 유출\" OR 침해사고 OR 디도스)"
+hl = "ko"
+gl = "KR"
+every_hours = 2
+focus = "Cyber incidents at major Korean companies (company is the victim), from any outlet Google News indexes in Korea"
+verified = true
+
+[[source]]
+id = "kr-corp-finance-2"
+name = "Korean banks, securities firms, card companies and insurers (cyber) 2"
+country = "KR"
+language = "ko"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(메리츠 OR 롯데카드 OR 삼성카드 OR 토스뱅크 OR 토스페이먼츠 OR 카카오뱅크 OR 삼성생명 OR 삼성화재 OR 한화생명 OR DB손해보험) (해킹 OR 랜섬웨어 OR \"개인정보 유출\" OR \"사이버 공격\" OR \"정보 유출\" OR 침해사고 OR 디도스)"
+hl = "ko"
+gl = "KR"
+every_hours = 2
+focus = "Cyber incidents at major Korean companies (company is the victim), from any outlet Google News indexes in Korea"
+verified = true
+
+[[source]]
+id = "kr-corp-consumer-1"
+name = "Korean retail, e-commerce, food, entertainment and game companies (cyber) 1"
+country = "KR"
+language = "ko"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(롯데 OR 신세계 OR 이마트 OR CJ OR 올리브영 OR GS리테일 OR G마켓 OR SSG닷컴 OR 예스24 OR 하이브) (해킹 OR 랜섬웨어 OR \"개인정보 유출\" OR \"사이버 공격\" OR \"정보 유출\" OR 침해사고 OR 디도스)"
+hl = "ko"
+gl = "KR"
+every_hours = 2
+focus = "Cyber incidents at major Korean companies (company is the victim), from any outlet Google News indexes in Korea"
+verified = true
+
+[[source]]
+id = "kr-corp-consumer-2"
+name = "Korean retail, e-commerce, food, entertainment and game companies (cyber) 2"
+country = "KR"
+language = "ko"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(크래프톤 OR 넥슨 OR 넷마블 OR 엔씨소프트 OR 농심 OR 오리온 OR 아모레퍼시픽) (해킹 OR 랜섬웨어 OR \"개인정보 유출\" OR \"사이버 공격\" OR \"정보 유출\" OR 침해사고 OR 디도스)"
+hl = "ko"
+gl = "KR"
+every_hours = 2
+focus = "Cyber incidents at major Korean companies (company is the victim), from any outlet Google News indexes in Korea"
+verified = true
+
+[[source]]
+id = "kr-corp-bio-defense-it-1"
+name = "Korean pharma, defence, semiconductor-equipment and IT-services companies (cyber) 1"
+country = "KR"
+language = "ko"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(셀트리온 OR 삼성바이오로직스 OR 유한양행 OR 한미약품 OR 종근당 OR 대웅제약 OR 녹십자 OR 한국항공우주산업 OR LIG넥스원 OR 한화에어로스페이스) (해킹 OR 랜섬웨어 OR \"개인정보 유출\" OR \"사이버 공격\" OR \"정보 유출\" OR 침해사고 OR 디도스)"
+hl = "ko"
+gl = "KR"
+every_hours = 2
+focus = "Cyber incidents at major Korean companies (company is the victim), from any outlet Google News indexes in Korea"
+verified = true
+
+[[source]]
+id = "kr-corp-bio-defense-it-2"
+name = "Korean pharma, defence, semiconductor-equipment and IT-services companies (cyber) 2"
+country = "KR"
+language = "ko"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(현대로템 OR 풍산 OR DB하이텍 OR 매그나칩 OR 더존비즈온 OR 한미반도체 OR 효성) (해킹 OR 랜섬웨어 OR \"개인정보 유출\" OR \"사이버 공격\" OR \"정보 유출\" OR 침해사고 OR 디도스)"
+hl = "ko"
+gl = "KR"
+every_hours = 2
+focus = "Cyber incidents at major Korean companies (company is the victim), from any outlet Google News indexes in Korea"
+verified = true

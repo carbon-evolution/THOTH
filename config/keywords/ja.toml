@@ -1,0 +1,17 @@
+# Japanese.
+cyberattack   = ["サイバー攻撃", "不正アクセス", "ハッカー", "APT", "侵入", "DDoS", "標的型攻撃", "サイバー事案", "DDoS攻撃", "サプライチェーン攻撃"]
+ransomware    = ["ランサムウェア", "身代金", "ランサム攻撃"]
+breach        = ["情報漏えい", "情報漏洩", "個人情報漏えい", "流出", "ダークウェブ"]
+vulnerability = ["脆弱性", "CVE", "ゼロデイ", "修正プログラム", "パッチ", "セキュリティ更新", "ゼロデイ脆弱性"]
+malware       = ["マルウェア", "トロイの木馬", "バックドア", "ボットネット", "Emotet"]
+cloud         = ["クラウドセキュリティ", "AWS", "Azure", "設定ミス"]
+identity      = ["認証", "特権アカウント", "PAM", "IAM", "多要素認証", "MFA", "なりすまし"]
+ot            = ["制御システム", "OTセキュリティ", "ICS", "SCADA", "重要インフラ", "PLC", "制御システムセキュリティ"]
+ai            = ["AIセキュリティ", "生成AI", "プロンプトインジェクション", "ディープフェイク", "LLM"]
+network       = ["ファイアウォール", "ゼロトラスト", "ネットワークセキュリティ", "VPN", "サイバーセキュリティ", "情報セキュリティ", "サイバー防衛"]
+regulation    = ["サイバーセキュリティ基本法", "能動的サイバー防御", "ガイドライン", "ISO 27001", "NIS2", "法改正"]
+fraud         = ["フィッシング", "ソーシャルエンジニアリング", "詐欺", "特殊詐欺", "なりすましメール"]
+
+# Terms with an everyday meaning ("loophole", "leak", "fraud"): they still tag a topic,
+# but cannot on their own make a mainstream story count as cyber news.
+_ambiguous = ["流出", "侵入", "認証", "詐欺", "パッチ"]

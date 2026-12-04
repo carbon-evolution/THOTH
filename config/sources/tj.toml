@@ -1,0 +1,35 @@
+# Tajikistan. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country TJ"` before `verified = true`.
+
+[[source]]
+id = "tj-gov"
+name = "Tajikistan cyber (in the news)"
+country = "TJ"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Tajikistan) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and Tajikistan mentions, via news coverage"
+every_hours = 6
+verified = false
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "tj-media"
+name = "Tajikistan media (cyber)"
+country = "TJ"
+language = "ru"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:asiaplustj.info OR site:avesta.tj OR site:khovar.tj) (кибератака OR хакеры OR \"утечка данных\" OR вымогатель OR ransomware)"
+hl = "ru"
+gl = "RU"
+focus = "Asia-Plus, Avesta, Khovar (state news agency)"
+every_hours = 6
+verified = true
+

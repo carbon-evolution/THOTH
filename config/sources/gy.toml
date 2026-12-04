@@ -1,0 +1,35 @@
+# Guyana. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country GY"` before `verified = true`.
+
+[[source]]
+id = "gy-csirt"
+name = "Guyana cyber (in the news)"
+country = "GY"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Guyana) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and Guyana national CIRT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "gy-national-media"
+name = "Guyana national media (cyber)"
+country = "GY"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:stabroeknews.com OR site:kaieteurnewsonline.com OR site:newsroom.gy) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Stabroek News, Kaieteur News, News Room"
+every_hours = 6
+verified = true
+

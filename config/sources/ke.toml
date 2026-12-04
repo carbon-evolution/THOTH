@@ -1,0 +1,50 @@
+# Kenya. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country KE"` before `verified = true`.
+
+[[source]]
+id = "ke-cirt"
+name = "Kenya cyber (in the news)"
+country = "KE"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"KE-CIRT/CC\" OR Kenya OR \"KE-CIRT\") (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-KE"
+gl = "KE"
+focus = "National incidents and KE-CIRT/CC mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "ke-tech-media"
+name = "Kenya tech media (cyber)"
+country = "KE"
+language = "en"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:techweez.com OR site:cio.co.ke) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-KE"
+gl = "KE"
+focus = "Kenya tech news"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "ke-national-media"
+name = "Kenya national media (cyber)"
+country = "KE"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:nation.africa OR site:standardmedia.co.ke OR site:businessdailyafrica.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-KE"
+gl = "KE"
+focus = "National and local news on cyber incidents"
+every_hours = 3
+verified = true
+

@@ -1,0 +1,33 @@
+# Syria. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country SY"` before `verified = true`.
+
+[[source]]
+id = "sy-media"
+name = "Syria media (cyber)"
+country = "SY"
+language = "en"
+priority = 3
+kind = "investigative"
+type = "gnews"
+query = "(site:enabbaladi.net OR site:syriadirect.org) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Enab Baladi and Syria Direct, independent Syrian reporting in English"
+every_hours = 6
+verified = false
+
+[[source]]
+id = "sy-media-ar"
+name = "Syria media (cyber, Arabic)"
+country = "SY"
+language = "ar"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:enabbaladi.net OR site:sana.sy) (\"هجوم سيبراني\" OR اختراق OR \"الأمن السيبراني\" OR قراصنة OR ransomware)"
+hl = "ar"
+gl = "SA"
+focus = "Enab Baladi (independent) and SANA (state-run news agency), Arabic"
+every_hours = 6
+verified = true
+

@@ -1,0 +1,35 @@
+# Belize. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country BZ"` before `verified = true`.
+
+[[source]]
+id = "bz-gov"
+name = "Belize cyber (in the news)"
+country = "BZ"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Belize) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and Belize mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "bz-national-media"
+name = "Belize national media (cyber)"
+country = "BZ"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:amandala.com.bz OR site:breakingbelizenews.com OR site:channel5belize.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Amandala, Breaking Belize News, Channel 5"
+every_hours = 6
+verified = true
+

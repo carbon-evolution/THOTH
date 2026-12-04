@@ -1,0 +1,18 @@
+# Danish (Denmark, Greenland, Faroe Islands). Added 2026-12-03 from the keyword dictionary.
+cyberattack   = ["hackerangreb", "cyberangreb", "DDoS-angreb", "hackere", "APT"]
+ransomware    = ["ransomware", "løsesum", "afpresning", "løsesumsvirus"]
+breach        = ["datalæk", "databrud", "datalækage", "stjålne data", "dark web"]
+vulnerability = ["sikkerhedshul", "zero-day sårbarhed", "sårbarhed", "sikkerhedsopdatering", "CVE"]
+malware       = ["malware", "skadelig software", "trojansk hest", "botnet", "spyware"]
+cloud         = ["cloudsikkerhed", "cloud-sikkerhed"]
+identity      = ["identitetstyveri", "legitimationsoplysninger", "autentificering"]
+ot            = ["kritisk infrastruktur", "industrielle kontrolsystemer", "OT-sikkerhed"]
+ai            = ["AI-sikkerhed", "deepfake"]
+network       = ["cybersikkerhed", "informationssikkerhed", "IT-sikkerhed", "netværkssikkerhed", "firewall"]
+regulation    = ["NIS2", "GDPR", "databeskyttelsesforordningen", "Datatilsynet", "Center for Cybersikkerhed"]
+fraud         = ["phishing", "svindel", "bedrageri", "smishing"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["løsesum", "afpresning", "svindel", "bedrageri", "sårbarhed", "autentificering"]
+# unsure: løsesumsvirus not verified (replace/remove if unsure); regulation list 5 terms.

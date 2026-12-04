@@ -1,0 +1,35 @@
+# Nicaragua. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country NI"` before `verified = true`.
+
+[[source]]
+id = "ni-gov"
+name = "Nicaragua cyber (in the news)"
+country = "NI"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Nicaragua) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "MX"
+focus = "National incidents and Nicaragua mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "ni-national-media"
+name = "Nicaragua national media (cyber)"
+country = "NI"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:confidencial.digital OR site:divergentes.com OR site:laprensani.com) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "MX"
+focus = "Confidencial, Divergentes, La Prensa (exile and independent media)"
+every_hours = 6
+verified = true
+

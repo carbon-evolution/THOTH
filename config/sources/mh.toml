@@ -1,0 +1,35 @@
+# Marshall Islands. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country MH"` before `verified = true`.
+
+[[source]]
+id = "mh-journal"
+enabled = false  # 2026-12-05: replaced by mh-journal-rss (this Google News query found nothing)
+name = "Marshall Islands Journal (cyber)"
+country = "MH"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:marshallislandsjournal.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Marshall Islands news"
+every_hours = 6
+verified = false
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# MH: no source passed the probe (see PACIFIC.md)
+
+[[source]]
+id = "mh-journal-rss"
+name = "Marshall Islands Journal"
+country = "MH"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://marshallislandsjournal.com/feed/"
+filter = true
+every_hours = 6
+focus = "Marshall Islands national weekly, cyber stories by keyword"
+verified = true

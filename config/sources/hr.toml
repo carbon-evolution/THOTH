@@ -1,0 +1,51 @@
+# Croatia. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country HR"` before `verified = true`.
+
+[[source]]
+id = "hr-certhr"
+name = "CERT.hr (CARNET)"
+country = "HR"
+language = "en"
+priority = 2
+kind = "cert"
+type = "gnews"
+site = "cert.hr"
+query = "*"
+hl = "hr"
+gl = "HR"
+focus = "National cyber authority: alerts, guidance, incidents"
+every_hours = 3
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "hr-gn-tech"
+name = "Croatia tech media (cyber)"
+country = "HR"
+language = "hr"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:bug.hr OR site:netokracija.com) (\"kibernetički napad\" OR hakeri OR ransomware OR \"curenje podataka\" OR \"sajber napad\")"
+hl = "hr"
+gl = "HR"
+focus = "Technology outlets: bug.hr, netokracija.com"
+every_hours = 6
+verified = false
+
+[[source]]
+id = "hr-gn-mainstream"
+name = "Croatia national media (cyber)"
+country = "HR"
+language = "hr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:hrt.hr OR site:jutarnji.hr OR site:index.hr) (\"kibernetički napad\" OR hakeri OR ransomware OR \"curenje podataka\" OR \"sajber napad\")"
+hl = "hr"
+gl = "HR"
+focus = "National news outlets: hrt.hr, jutarnji.hr, index.hr"
+every_hours = 6
+verified = false
+

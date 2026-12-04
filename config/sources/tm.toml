@@ -1,0 +1,35 @@
+# Turkmenistan. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country TM"` before `verified = true`.
+
+[[source]]
+id = "tm-gov"
+name = "Turkmenistan cyber (in the news)"
+country = "TM"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Turkmenistan) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and Turkmenistan mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "tm-media"
+name = "Turkmenistan media (cyber)"
+country = "TM"
+language = "ru"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:turkmenportal.com) (кибератака OR хакеры OR \"утечка данных\" OR вымогатель OR ransomware)"
+hl = "ru"
+gl = "RU"
+focus = "Turkmenportal; state information channels only, tightly controlled media environment"
+every_hours = 6
+verified = false
+

@@ -1,0 +1,35 @@
+# Senegal. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country SN"` before `verified = true`.
+
+[[source]]
+id = "sn-cert"
+name = "Senegal cyber (in the news)"
+country = "SN"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"Senegal national CERT\" OR Sénégal OR Senegal) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "SN"
+focus = "National incidents and Senegal national CERT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "sn-national-media"
+name = "Senegal national media (cyber)"
+country = "SN"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:seneweb.com OR site:lesoleil.sn OR site:dakaractu.com OR site:pressafrik.com) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "SN"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+

@@ -1,0 +1,19 @@
+# Polish (Poland). Added 2026-12-03 from the keyword dictionary.
+cyberattack   = ["atak hakerski", "cyberatak", "atak cybernetyczny", "ataki hakerskie", "haker", "cyberszpiegostwo", "atak DDoS", "cyberwojna"]
+ransomware    = ["ransomware", "oprogramowanie ransomware", "oprogramowanie szyfrujące", "okup za dane", "szyfrowanie danych"]
+breach        = ["wyciek danych", "naruszenie danych", "naruszenie ochrony danych", "wyciek haseł", "kradzież danych", "wyciekły dane", "dark web"]
+vulnerability = ["luka w zabezpieczeniach", "luka bezpieczeństwa", "podatność", "zero-day", "łatka bezpieczeństwa", "aktualizacja bezpieczeństwa", "luka krytyczna"]
+malware       = ["złośliwe oprogramowanie", "szkodliwe oprogramowanie", "trojan", "botnet", "backdoor", "tylne drzwi", "malware"]
+cloud         = ["bezpieczeństwo chmury", "bezpieczeństwo w chmurze", "błędna konfiguracja chmury", "AWS", "Azure"]
+identity      = ["kradzież tożsamości", "uwierzytelnianie", "uwierzytelnianie dwuskładnikowe", "wyciek poświadczeń", "skradzione dane logowania", "MFA"]
+ot            = ["infrastruktura krytyczna", "systemy przemysłowe", "SCADA", "ICS", "bezpieczeństwo OT", "sterowniki PLC"]
+ai            = ["deepfake", "prompt injection", "bezpieczeństwo sztucznej inteligencji", "bezpieczeństwo AI"]
+network       = ["cyberbezpieczeństwo", "bezpieczeństwo informatyczne", "ochrona informacji", "bezpieczeństwo sieci", "zapora sieciowa", "zero trust", "cyberobrona", "VPN"]
+regulation    = ["RODO", "UODO", "NIS2", "krajowy system cyberbezpieczeństwa", "ochrona danych osobowych", "Cyber Resilience Act", "DORA"]
+fraud         = ["phishing", "wyłudzenie", "oszustwo internetowe", "smishing", "vishing", "inżynieria społeczna", "fałszywe SMS"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["podatność", "wyłudzenie", "tylne drzwi", "szyfrowanie danych", "okup za dane", "haker", "luka krytyczna"]
+
+# unsure: "oszustwo na" kept as a prefix of "na wnuczka/policjanta" scams; check for noise.

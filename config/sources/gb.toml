@@ -1,0 +1,143 @@
+# United Kingdom.
+
+[[source]]
+id = "gb-ncsc"
+name = "NCSC UK"
+country = "GB"
+language = "en"
+priority = 1
+kind = "gov"
+type = "rss"
+url = "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml"
+focus = "Advisories, guidance, threat reports"
+
+[[source]]
+id = "gb-ico"
+name = "ICO (data protection)"
+country = "GB"
+language = "en"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "ico.org.uk"
+focus = "Breach fines and enforcement"
+
+[[source]]
+id = "gb-register"
+name = "The Register — Security"
+country = "GB"
+language = "en"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://www.theregister.com/security/headlines.atom"
+focus = "Security news"
+
+[[source]]
+id = "gb-computerweekly"
+name = "Computer Weekly (security)"
+country = "GB"
+language = "en"
+priority = 2
+kind = "news"
+type = "gnews"
+site = "computerweekly.com"
+focus = "UK enterprise security"
+
+[[source]]
+id = "gb-bbc"
+name = "BBC News (cyber)"
+country = "GB"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "bbc.co.uk"
+focus = "UK incidents"
+
+# --- Added 2026-12-03 from the source registry ---
+
+[[source]]
+id = "gb-gchq"
+name = "GCHQ"
+country = "GB"
+language = "en"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "gchq.gov.uk"
+query = "*"
+focus = "Public cyber and intelligence releases"
+verified = true
+
+[[source]]
+id = "gb-nca"
+name = "National Crime Agency (cyber)"
+country = "GB"
+language = "en"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "nationalcrimeagency.gov.uk"
+query = "(cybercrime OR cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+focus = "Cybercrime arrests and operations"
+verified = false
+
+[[source]]
+id = "gb-rusi"
+name = "RUSI (cyber)"
+country = "GB"
+language = "en"
+priority = 3
+kind = "research"
+type = "gnews"
+site = "rusi.org"
+query = "(cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+focus = "Defence and cyber policy research"
+every_hours = 2
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "gb-itpro-security"
+name = "ITPro Security"
+country = "GB"
+language = "en"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://www.itpro.com/feeds/tag/security"
+focus = "IT security news"
+verified = true
+
+[[source]]
+id = "gb-national-media"
+name = "United Kingdom national media (cyber)"
+country = "GB"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:theguardian.com OR site:news.sky.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-GB"
+gl = "GB"
+focus = "National news, cyber and data-breach stories"
+every_hours = 2
+verified = true
+
+
+# --- Diaspora outlet covering Iran, added 2026-12-06 (Iran source research) ---
+[[source]]
+id = "gb-iranintl-en"
+name = "Iran International (English)"
+country = "GB"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.iranintl.com/en/feed"
+filter = true
+focus = "London-based diaspora outlet; Iran-linked hacks and state cyber operations (opposition-leaning, label in focus)"
+every_hours = 3
+verified = true

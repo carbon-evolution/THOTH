@@ -1,0 +1,92 @@
+# Chile. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country CL"` before `verified = true`.
+
+[[source]]
+id = "cl-anci"
+name = "Chile cyber (in the news)"
+country = "CL"
+language = "es"
+priority = 2
+kind = "mainstream"
+type = "gnews"
+query = "(Chile OR ANCI OR \"CSIRT de Gobierno\") (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "CL"
+focus = "National incidents and ANCI / CSIRT de Gobierno mentions, via news coverage"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "cl-csirt"
+name = "CSIRT de Gobierno (site)"
+country = "CL"
+language = "es"
+priority = 2
+kind = "cert"
+type = "gnews"
+site = "csirt.gob.cl"
+query = "*"
+focus = "Alerts and vulnerability bulletins"
+every_hours = 3
+verified = false
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "cl-pisapapeles"
+name = "Pisapapeles"
+country = "CL"
+language = "es"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.pisapapeles.net/feed/"
+filter = true
+focus = "Chilean tech news"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "cl-trendtic"
+name = "TrendTIC"
+country = "CL"
+language = "es"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.trendtic.cl/feed/"
+filter = true
+focus = "Chilean IT news"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "cl-tech-media"
+name = "Chile tech media (cyber)"
+country = "CL"
+language = "es"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:chocale.cl) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "CL"
+focus = "Chocale"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "cl-national-media"
+name = "Chile national media (cyber)"
+country = "CL"
+language = "es"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:biobiochile.cl OR site:latercera.com OR site:emol.com) (ciberataque OR ransomware OR hackeo OR hackers OR \"filtración de datos\" OR ciberseguridad)"
+hl = "es-419"
+gl = "CL"
+focus = "BioBioChile, La Tercera, Emol"
+every_hours = 6
+verified = true
+

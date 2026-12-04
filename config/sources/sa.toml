@@ -1,0 +1,127 @@
+# Saudi Arabia. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country SA"` before `verified = true`.
+
+[[source]]
+id = "sa-nca"
+name = "Saudi Arabia cyber (in the news)"
+country = "SA"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"Saudi Arabia\" OR Saudi) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and National Cybersecurity Authority mentions, via news coverage"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "sa-nca-site"
+name = "National Cybersecurity Authority (site)"
+country = "SA"
+language = "en"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "nca.gov.sa"
+query = "*"
+focus = "Controls, alerts, regulations"
+every_hours = 3
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "sa-arabnews"
+name = "Arab News"
+country = "SA"
+language = "en"
+priority = 3
+kind = "mainstream"
+focus = "Saudi and Arab-world national news in English"
+every_hours = 3
+type = "gnews"
+site = "arabnews.com"
+filter = true
+verified = true
+
+[[source]]
+id = "sa-tech-media"
+name = "Saudi tech media (cyber)"
+country = "SA"
+language = "en"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:eyeofriyadh.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Eye of Riyadh, Saudi business and technology news"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "sa-national-media"
+name = "Saudi national media (cyber)"
+country = "SA"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:saudigazette.com.sa) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Saudi Gazette (English); Arab News is covered via RSS"
+every_hours = 3
+enabled = false  # replaced by sa-saudigazette (direct feed), 2026-12-06
+verified = true
+
+[[source]]
+id = "sa-national-media-ar"
+name = "Saudi national media (cyber, Arabic)"
+country = "SA"
+language = "ar"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:alriyadh.com OR site:okaz.com.sa) (\"هجوم سيبراني\" OR اختراق OR \"الأمن السيبراني\" OR قراصنة OR ransomware)"
+hl = "ar"
+gl = "SA"
+focus = "Al Riyadh and Okaz, Arabic-language Saudi dailies"
+every_hours = 3
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# Saudi Arabia proposals (probed 2026-12-06)
+
+# probe: items=50 dated=50 cyber=1 newest=2026-12-05
+[[source]]
+id = "sa-okaz"
+name = "Okaz (عكاظ)"
+country = "SA"
+language = "ar"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.okaz.com.sa/rssFeed/0"
+filter = true
+focus = "Saudi Arabic daily, direct feed (all sections, cyber items filtered); Al Riyadh stays on the gnews source"
+every_hours = 3
+verified = true
+
+# SWITCH proposal (replace gnews site:saudigazette.com.sa in sa-national-media with this direct feed)
+# probe: items=50 dated=50 cyber=1 newest=2026-12-05
+[[source]]
+id = "sa-saudigazette"
+name = "Saudi Gazette"
+country = "SA"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.saudigazette.com.sa/rssFeed/0"
+filter = true
+focus = "Saudi English daily, direct feed"
+every_hours = 3
+verified = true

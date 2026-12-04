@@ -1,0 +1,106 @@
+# Pakistan. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country PK"` before `verified = true`.
+
+[[source]]
+id = "pk-pkcert"
+name = "Pakistan cyber (in the news)"
+country = "PK"
+language = "en"
+priority = 2
+kind = "mainstream"
+type = "gnews"
+query = "(PKCERT OR \"National CERT\" OR Pakistan) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-PK"
+gl = "PK"
+focus = "National incidents and PKCERT / National CERT Pakistan mentions, via news coverage"
+every_hours = 3
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "pk-propakistani"
+name = "ProPakistani"
+country = "PK"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://propakistani.pk/feed/"
+filter = true
+focus = "Pakistani tech media"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "pk-techjuice"
+name = "TechJuice"
+country = "PK"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://techjuice.pk/feed/"
+filter = true
+focus = "Pakistani tech media"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "pk-dawn"
+name = "Dawn"
+country = "PK"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.dawn.com/feeds/home"
+filter = true
+focus = "National daily"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "pk-tribune-tech"
+name = "Express Tribune Technology"
+country = "PK"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://tribune.com.pk/feed/technology"
+filter = true
+focus = "Technology section"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "pk-brecorder"
+name = "Business Recorder (cyber)"
+country = "PK"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:brecorder.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-PK"
+gl = "PK"
+focus = "Business Recorder"
+every_hours = 6
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# probe: items=50 dated=50 cyber=2 newest=2026-12-04
+[[source]]
+id = "pk-express-urdu"
+name = "Express News (Urdu)"
+country = "PK"
+language = "ur"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.express.pk/feed/"
+filter = true
+focus = "Urdu national daily, general feed"
+every_hours = 3
+verified = true

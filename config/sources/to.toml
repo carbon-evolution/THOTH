@@ -1,0 +1,49 @@
+# Tonga. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country TO"` before `verified = true`.
+
+[[source]]
+id = "to-cert"
+name = "Tonga cyber (in the news)"
+country = "TO"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"CERT Tonga\" OR Tonga) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and CERT Tonga mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "to-matangitonga"
+name = "Matangi Tonga"
+country = "TO"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://matangitonga.to/rss.xml"
+filter = true
+focus = "Tonga news"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "to-kaniva"
+name = "Kaniva Tonga (cyber)"
+country = "TO"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:kanivatonga.nz) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Tongan news"
+every_hours = 6
+verified = false
+

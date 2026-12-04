@@ -1,0 +1,35 @@
+# Jamaica. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country JM"` before `verified = true`.
+
+[[source]]
+id = "jm-jacirt"
+name = "Jamaica cyber (in the news)"
+country = "JM"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Jamaica OR JaCIRT) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and JaCIRT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "jm-national-media"
+name = "Jamaica national media (cyber)"
+country = "JM"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:jamaicaobserver.com OR site:jamaica-gleaner.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Jamaica Observer, The Gleaner"
+every_hours = 6
+verified = true
+

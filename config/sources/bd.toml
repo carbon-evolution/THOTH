@@ -1,0 +1,143 @@
+# Bangladesh. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country BD"` before `verified = true`.
+
+[[source]]
+id = "bd-cirt"
+enabled = false  # 2026-12-05: replaced by bd-cirt-advisories and bd-cirt-alerts (this Google News query found nothing)
+name = "BGD e-GOV CIRT"
+country = "BD"
+language = "en"
+priority = 2
+kind = "cert"
+type = "gnews"
+site = "cirt.gov.bd"
+query = "*"
+focus = "National CIRT alerts"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "bd-news"
+name = "Bangladesh cyber (in the news)"
+country = "BD"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Bangladesh OR \"BGD e-GOV CIRT\") (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-BD"
+gl = "BD"
+focus = "National incidents and BGD e-GOV CIRT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "bd-dailystar-tech"
+enabled = false  # 2026-12-05: replaced by nothing: the feed's titles hold nested links and parse empty
+name = "The Daily Star Tech"
+country = "BD"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.thedailystar.net/tech-startup/rss.xml"
+filter = true
+focus = "Tech and startup section"
+every_hours = 6
+verified = false
+
+[[source]]
+id = "bd-tbs"
+name = "The Business Standard"
+country = "BD"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.tbsnews.net/rss.xml"
+filter = true
+focus = "Business daily"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "bd-media-gnews"
+name = "Bangladesh media (cyber)"
+country = "BD"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:dhakatribune.com OR site:techshohor.com OR site:banglatribune.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-BD"
+gl = "BD"
+focus = "Dhaka Tribune, TechShohor, Bangla Tribune"
+every_hours = 6
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# probe: items=6 dated=6 cyber=5 newest=2026-11-23
+[[source]]
+id = "bd-cirt-advisories"
+name = "BGD e-GOV CIRT Advisories"
+country = "BD"
+language = "en"
+priority = 1
+kind = "cert"
+type = "html"
+url = "https://cirt.gov.bd/advisories"
+link_pattern = "^/advisories/[a-z0-9-]+$"
+date_pattern = '(?P<d>\d{2})-(?P<mon>[A-Za-z]{3})-(?P<y>20\d\d)'
+focus = "National CIRT technical advisories (APT campaigns, critical CVEs)"
+every_hours = 6
+verified = true
+
+# probe: items=6 dated=6 cyber=5 newest=2026-10-25
+[[source]]
+id = "bd-cirt-alerts"
+name = "BGD e-GOV CIRT Alerts"
+country = "BD"
+language = "en"
+priority = 1
+kind = "cert"
+type = "html"
+url = "https://cirt.gov.bd/alerts"
+link_pattern = "^/alerts/[a-z0-9-]+$"
+date_pattern = '(?P<d>\d{2})-(?P<mon>[A-Za-z]{3})-(?P<y>20\d\d)'
+focus = "National CIRT alerts and situational awareness notices"
+every_hours = 6
+verified = true
+
+# probe: items=20 dated=20 cyber=4 newest=2026-12-05
+[[source]]
+id = "bd-prothomalo-gnews"
+name = "Prothom Alo (cyber, Bangla)"
+country = "BD"
+language = "bn"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "site:prothomalo.com (সাইবার OR হ্যাকার OR হ্যাক OR র‍্যানসমওয়্যার OR তথ্য ফাঁস OR সাইবার হামলা)"
+hl = "bn"
+gl = "BD"
+focus = "Prothom Alo cyber stories in Bangla"
+every_hours = 6
+verified = true
+
+# probe: items=100 dated=100 cyber=14 newest=2026-12-04
+[[source]]
+id = "bd-bangla-media-gnews"
+name = "Bangla media (cyber)"
+country = "BD"
+language = "bn"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:bd-pratidin.com OR site:kalerkantho.com OR site:jagonews24.com OR site:bangla.bdnews24.com OR site:samakal.com) (সাইবার হামলা OR হ্যাকার OR র‍্যানসমওয়্যার OR তথ্য ফাঁস OR সাইবার নিরাপত্তা)"
+hl = "bn"
+gl = "BD"
+focus = "Bangla-language outlets: Bangladesh Pratidin, Kaler Kantho, Jagonews24, bdnews24 Bangla, Samakal"
+every_hours = 6
+verified = true

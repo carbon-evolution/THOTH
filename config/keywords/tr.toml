@@ -1,0 +1,19 @@
+# Turkish (Turkey, northern Cyprus). Added 2026-12-03 from the keyword dictionary.
+cyberattack   = ["siber saldırı", "siber saldırıs", "siber saldırılar", "hacker saldırısı", "DDoS saldırısı", "DDoS saldırıs", "siber casusluk", "hackleme", "siber savaş", "APT"]
+ransomware    = ["fidye yazılımı", "fidye yazılımın", "fidye virüsü", "ransomware", "fidye saldırısı"]
+breach        = ["veri sızıntısı", "veri ihlali", "kişisel veri ihlali", "veri sızdırıl", "veri çalın", "verilerin sızdırılması", "dark web"]
+vulnerability = ["güvenlik açığı", "güvenlik açıkları", "sıfır gün açığı", "sıfır gün zafiyeti", "zero-day", "zafiyet", "güvenlik yaması", "güvenlik güncellemesi"]
+malware       = ["zararlı yazılım", "kötü amaçlı yazılım", "truva atı", "botnet", "arka kapı", "backdoor", "malware"]
+cloud         = ["bulut güvenliği", "bulut güvenlik", "yanlış yapılandırma", "AWS", "Azure"]
+identity      = ["kimlik hırsızlığı", "kimlik doğrulama", "iki faktörlü doğrulama", "çalınan kimlik bilgileri", "hesap ele geçir", "MFA"]
+ot            = ["kritik altyapı", "endüstriyel kontrol sistem", "SCADA", "ICS", "OT güvenliği", "PLC"]
+ai            = ["deepfake", "derin sahte", "prompt injection", "yapay zekâ güvenliği", "yapay zeka güvenliği"]
+network       = ["siber güvenlik", "bilgi güvenliği", "siber savunma", "ağ güvenliği", "güvenlik duvarı", "sıfır güven", "zero trust", "VPN"]
+regulation    = ["KVKK", "kişisel verilerin korunması", "Siber Güvenlik Kanunu", "Siber Güvenlik Başkanlığı", "USOM", "BTK", "NIS2", "GDPR"]
+fraud         = ["oltalama", "phishing", "dolandırıcılık", "siber dolandırıcı", "sosyal mühendislik", "akıllı telefon dolandırıcı", "smishing", "vishing"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["zafiyet", "dolandırıcılık", "arka kapı", "kritik altyapı", "güvenlik duvarı", "BTK", "kimlik doğrulama", "hesap ele geçir"]
+
+# unsure: "siber saldırıs" and "DDoS saldırıs" are suffixed stems for ASCII-safe matching; "derin sahte" is a rare deepfake rendering.

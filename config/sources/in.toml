@@ -1,0 +1,360 @@
+# India. Sources are verified with `make check ARGS="--country IN"` before `verified = true`.
+
+[[source]]
+id = "in-certin"
+name = "CERT-In"
+country = "IN"
+language = "en"
+priority = 1
+kind = "cert"
+type = "gnews"
+site = "cert-in.org.in"
+query = "*"
+hl = "en-IN"
+gl = "IN"
+focus = "Advisories, 6-hour incident reporting directions"
+verified = true
+
+[[source]]
+id = "in-etciso"
+name = "ETCISO (Economic Times)"
+country = "IN"
+language = "en"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://ciso.economictimes.indiatimes.com/rss/topstories"
+focus = "Indian security industry news"
+verified = true
+
+[[source]]
+id = "in-medianama"
+name = "MediaNama"
+country = "IN"
+language = "en"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://www.medianama.com/feed/"
+filter = true
+focus = "DPDP Act, policy, breaches"
+verified = true
+
+[[source]]
+id = "in-thehindu"
+name = "The Hindu Technology"
+country = "IN"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.thehindu.com/sci-tech/technology/feeder/default.rss"
+focus = "Tech desk, filtered to cyber"
+verified = true
+
+[[source]]
+id = "in-toi"
+name = "Times of India (cyber)"
+country = "IN"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "timesofindia.indiatimes.com"
+hl = "en-IN"
+gl = "IN"
+focus = "Digital arrest, cyber fraud, breaches"
+every_hours = 2
+verified = true
+
+[[source]]
+id = "in-hindi"
+name = "Hindi news (Google News)"
+country = "IN"
+language = "hi"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+focus = "Hindi-language cyber fraud and incidents"
+every_hours = 2
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "in-ettech"
+name = "ET Tech"
+country = "IN"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms"
+filter = true
+focus = "Economic Times technology"
+verified = true
+
+[[source]]
+id = "in-inc42"
+name = "Inc42"
+country = "IN"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://inc42.com/feed/"
+filter = true
+focus = "Indian startup and tech media"
+verified = true
+
+[[source]]
+id = "in-yourstory"
+name = "YourStory"
+country = "IN"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://yourstory.com/feed"
+filter = true
+focus = "Indian startup media"
+verified = true
+
+[[source]]
+id = "in-indianexpress-tech"
+name = "Indian Express Technology"
+country = "IN"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://indianexpress.com/section/technology/feed/"
+filter = true
+focus = "National daily, technology section"
+verified = true
+
+[[source]]
+id = "in-dataquest"
+name = "Dataquest India (cyber)"
+country = "IN"
+language = "en"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:dqindia.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-IN"
+gl = "IN"
+focus = "Dataquest"
+every_hours = 2
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# probe: items=35 dated=35 cyber=4 newest=2026-12-04
+[[source]]
+id = "in-mint"
+name = "Mint Technology"
+country = "IN"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.livemint.com/rss/technology"
+filter = true
+focus = "HT Media business daily, technology section, filtered to cyber"
+verified = true
+
+# probe: items=60 dated=60 cyber=5 newest=2026-12-04
+[[source]]
+id = "in-hbl-infotech"
+name = "The Hindu BusinessLine Info-tech"
+country = "IN"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.thehindubusinessline.com/info-tech/feeder/default.rss"
+filter = true
+focus = "Info-tech desk: CERT-In empanelment, post-quantum, enterprise security"
+verified = true
+
+# probe: items=100 dated=100 cyber=13 newest=2026-12-05
+[[source]]
+id = "in-ht-cyber"
+name = "Hindustan Times (cyber)"
+country = "IN"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:hindustantimes.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR cybersecurity OR malware OR \"digital arrest\")"
+hl = "en-IN"
+gl = "IN"
+focus = "National daily (its own tech RSS has no cyber stories, so gnews)"
+every_hours = 2
+verified = true
+
+# probe: items=100 dated=100 cyber=52 newest=2026-12-05
+[[source]]
+id = "in-hindi-press"
+name = "Hindi dailies (Bhaskar, NBT, Amar Ujala, Jagran)"
+country = "IN"
+language = "hi"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:bhaskar.com OR site:navbharattimes.indiatimes.com OR site:amarujala.com OR site:jagran.com) (साइबर OR हैकर OR डेटा लीक OR रैनसमवेयर OR साइबर ठगी OR डिजिटल अरेस्ट)"
+hl = "hi"
+gl = "IN"
+focus = "Hindi cyber fraud, digital arrest, police busts from the four big Hindi dailies"
+every_hours = 2
+verified = true
+
+[[source]]
+id = "in-medianama-cyber"
+name = "MediaNama: cybersecurity"
+country = "IN"
+language = "en"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://www.medianama.com/tag/cybersecurity/feed/"
+every_hours = 6
+focus = "MediaNama's cybersecurity tag: Indian policy, breaches, CERT-In"
+verified = true
+
+# --- Indian companies by name, added 2026-12-05: Google News searches for watched companies next to cyber words ---
+
+[[source]]
+id = "in-corp-it"
+name = "Indian IT services companies (cyber)"
+country = "IN"
+language = "en"
+priority = 2
+kind = "news"
+type = "gnews"
+query = '("Tata Consultancy" OR TCS OR Infosys OR Wipro OR HCLTech OR "Tech Mahindra" OR LTIMindtree OR "Persistent Systems" OR Mphasis OR Coforge OR Zoho) (cyberattack OR "cyber attack" OR "data breach" OR "data leak" OR ransomware OR hacked OR hackers OR "cyber incident")'
+hl = "en-IN"
+gl = "IN"
+every_hours = 2
+focus = "Cyber incidents at India's largest companies, from any outlet Google News indexes in India"
+verified = true
+
+[[source]]
+id = "in-corp-telecom"
+name = "Indian telecom and conglomerates (cyber)"
+country = "IN"
+language = "en"
+priority = 2
+kind = "news"
+type = "gnews"
+query = '("Reliance Jio" OR "Reliance Industries" OR Jio OR Airtel OR "Vodafone Idea" OR "Tata Communications" OR Adani OR "Tata Motors" OR "Tata Steel" OR "Tata Power" OR Mahindra OR "Larsen and Toubro") (cyberattack OR "cyber attack" OR "data breach" OR "data leak" OR ransomware OR hacked OR hackers OR "cyber incident")'
+hl = "en-IN"
+gl = "IN"
+every_hours = 2
+focus = "Cyber incidents at India's largest companies, from any outlet Google News indexes in India"
+verified = true
+
+[[source]]
+id = "in-corp-finance"
+name = "Indian banks, insurers and payments (cyber)"
+country = "IN"
+language = "en"
+priority = 2
+kind = "news"
+type = "gnews"
+query = '(SBI OR "HDFC Bank" OR ICICI OR "Axis Bank" OR Kotak OR IndusInd OR "Punjab National Bank" OR "Bank of Baroda" OR LIC OR Paytm OR PhonePe OR "Star Health" OR "Bajaj Finance") (cyberattack OR "cyber attack" OR "data breach" OR "data leak" OR ransomware OR hacked OR hackers OR "cyber incident")'
+hl = "en-IN"
+gl = "IN"
+every_hours = 2
+focus = "Cyber incidents at India's largest companies, from any outlet Google News indexes in India"
+verified = true
+
+[[source]]
+id = "in-corp-industry"
+name = "Indian energy, pharma and healthcare companies (cyber)"
+country = "IN"
+language = "en"
+priority = 2
+kind = "news"
+type = "gnews"
+query = '("Indian Oil" OR ONGC OR BPCL OR HPCL OR NTPC OR "Power Grid Corporation" OR POWERGRID OR GAIL OR "Coal India" OR "Sun Pharma" OR Cipla OR "Dr Reddy" OR Lupin OR Zydus OR Biocon OR "Apollo Hospitals" OR AIIMS) (cyberattack OR "cyber attack" OR "data breach" OR "data leak" OR ransomware OR hacked OR hackers OR "cyber incident")'
+hl = "en-IN"
+gl = "IN"
+every_hours = 2
+focus = "Cyber incidents at India's largest companies, from any outlet Google News indexes in India"
+verified = true
+
+[[source]]
+id = "in-corp-consumer"
+name = "Indian auto, consumer and internet companies (cyber)"
+country = "IN"
+language = "en"
+priority = 2
+kind = "news"
+type = "gnews"
+query = '(Maruti OR "Hero MotoCorp" OR "Bajaj Auto" OR "Hindustan Unilever" OR "ITC Limited" OR "Asian Paints" OR Zomato OR Swiggy OR Blinkit OR Godrej OR JSW OR Hindalco OR "Air India" OR DMart) (cyberattack OR "cyber attack" OR "data breach" OR "data leak" OR ransomware OR hacked OR hackers OR "cyber incident")'
+hl = "en-IN"
+gl = "IN"
+every_hours = 2
+focus = "Cyber incidents at India's largest companies, from any outlet Google News indexes in India"
+verified = true
+
+[[source]]
+id = "in-corp-hindi"
+name = "Indian companies in the Hindi press (cyber)"
+country = "IN"
+language = "hi"
+priority = 2
+kind = "news"
+type = "gnews"
+query = '(टीसीएस OR "रिलायंस जियो" OR एयरटेल OR एसबीआई OR एचडीएफसी OR इंफोसिस OR पेटीएम OR अडानी OR "टाटा मोटर्स" OR एलआईसी) ("साइबर हमला" OR "डेटा लीक" OR "डार्क वेब" OR हैकर OR रैनसमवेयर OR "हैक")'
+hl = "hi"
+gl = "IN"
+every_hours = 2
+focus = "Cyber incidents at major Indian companies, Hindi-language coverage"
+verified = true
+
+[[source]]
+id = "in-corp-tata-misc-1"
+name = "Tata units, Reliance Group and mid-caps (cyber) 1"
+country = "IN"
+language = "en"
+priority = 2
+kind = "news"
+type = "gnews"
+query = '("Tata Electronics" OR "Tata Technologies" OR "Tata Capital" OR "Tata Play" OR BigBasket OR "Air India Express" OR "Reliance Infrastructure" OR "Anil Ambani" OR Kudankulam OR Suzlon) (cyberattack OR "data breach" OR "data leak" OR ransomware OR hacked OR "cyber incident")'
+hl = "en-IN"
+gl = "IN"
+every_hours = 2
+focus = "Cyber incidents at Tata units, Reliance Group, state firms and large mid-cap Indian companies"
+verified = true
+
+[[source]]
+id = "in-corp-tata-misc-2"
+name = "Tata units, Reliance Group and mid-caps (cyber) 2"
+country = "IN"
+language = "en"
+priority = 2
+kind = "news"
+type = "gnews"
+query = '(Vedanta OR IRCTC OR "IndiGo Airlines" OR Zerodha OR Upstox OR NPCI OR BSNL OR "Yes Bank" OR "Canara Bank" OR Flipkart) (cyberattack OR "data breach" OR "data leak" OR ransomware OR hacked OR "cyber incident")'
+hl = "en-IN"
+gl = "IN"
+every_hours = 2
+focus = "Cyber incidents at Tata units, Reliance Group, state firms and large mid-cap Indian companies"
+verified = true
+
+[[source]]
+id = "in-corp-tata-misc-3"
+name = "Tata units, Reliance Group and mid-caps (cyber) 3"
+country = "IN"
+language = "en"
+priority = 2
+kind = "news"
+type = "gnews"
+query = '("Hindustan Aeronautics" OR "Bharat Electronics") (cyberattack OR "data breach" OR "data leak" OR ransomware OR hacked OR "cyber incident")'
+hl = "en-IN"
+gl = "IN"
+every_hours = 2
+focus = "Cyber incidents at Tata units, Reliance Group, state firms and large mid-cap Indian companies"
+verified = true

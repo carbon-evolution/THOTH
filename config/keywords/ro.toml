@@ -1,0 +1,17 @@
+# Romanian (Romania, Moldova). Added 2026-12-03 from the keyword dictionary.
+cyberattack   = ["atac cibernetic", "atacuri cibernetice", "atac hacker", "atac DDoS", "DDoS", "spionaj cibernetic", "război cibernetic", "hackeri", "APT"]
+ransomware    = ["ransomware", "virus de tip ransomware", "software de răscumpărare", "răscumpărare în criptomonede", "program de răscumpărare"]
+breach        = ["scurgere de date", "scurgeri de date", "încălcare a securității datelor", "încălcarea securității datelor", "furt de date", "breșă de securitate", "dark web"]
+vulnerability = ["vulnerabilitate", "vulnerabilități", "vulnerabilitate zero-day", "zero-day", "actualizare de securitate", "patch de securitate", "vulnerabilitate critică"]
+malware       = ["software malițios", "program malițios", "programe malițioase", "troian", "botnet", "backdoor", "ușă din spate", "malware"]
+cloud         = ["securitate cloud", "securitatea cloud", "configurare greșită", "AWS", "Azure"]
+identity      = ["furt de identitate", "furt de credențiale", "autentificare cu doi factori", "autentificare multifactor", "credențiale compromise", "MFA"]
+ot            = ["infrastructură critică", "infrastructura critică", "sisteme de control industrial", "SCADA", "ICS", "securitate OT"]
+ai            = ["deepfake", "prompt injection", "securitatea inteligenței artificiale", "securitate AI"]
+network       = ["securitate cibernetică", "securitatea cibernetică", "securitatea informației", "securitatea informațiilor", "apărare cibernetică", "securitatea rețelelor", "firewall", "zero trust", "VPN"]
+regulation    = ["GDPR", "ANSPDCP", "DNSC", "Directoratul Național de Securitate Cibernetică", "protecția datelor personale", "NIS2", "Legea securității cibernetice"]
+fraud         = ["phishing", "fraudă online", "fraudă informatică", "escrocherie online", "inginerie socială", "smishing", "vishing", "înșelătorie online"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["vulnerabilitate", "vulnerabilități", "ușă din spate", "configurare greșită", "fraudă online", "escrocherie online", "înșelătorie online", "hackeri"]

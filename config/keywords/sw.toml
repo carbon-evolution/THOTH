@@ -1,0 +1,19 @@
+# Swahili (Kenya, Tanzania, Uganda; ASCII, exact word forms). Added 2026-12-03 from the keyword dictionary.
+cyberattack   = ["shambulio la mtandao", "mashambulizi ya mtandao", "shambulio la kimtandao", "mashambulizi ya kimtandao", "wadukuzi", "udukuzi", "ujasusi wa mtandaoni"]
+ransomware    = ["programu ya ukombozi", "programu ya fidia", "programu za ukombozi"]
+breach        = ["uvujaji wa data", "uvujaji wa taarifa", "wizi wa data", "wizi wa taarifa", "ukiukaji wa data", "kuvuja kwa data"]
+vulnerability = ["udhaifu wa usalama", "udhaifu wa kiusalama", "mianya ya usalama", "sasisho la usalama", "udhaifu wa siku sifuri"]
+malware       = ["programu hasidi", "programu za kijasusi", "virusi vya kompyuta"]
+cloud         = ["usalama wa wingu"]
+identity      = ["wizi wa utambulisho", "wizi wa nenosiri", "wizi wa nywila", "uthibitishaji wa vipengele viwili"]
+ot            = ["miundombinu muhimu", "mifumo ya udhibiti wa viwanda"]
+ai            = ["akili bandia", "akili mnemba", "usalama wa akili bandia"]
+network       = ["usalama wa mtandao", "usalama wa taarifa", "usalama wa mtandaoni", "usalama wa kidijitali", "ukuta wa moto"]
+regulation    = ["sheria ya ulinzi wa data", "sheria ya ulinzi wa taarifa binafsi", "sheria ya makosa ya mtandao", "sheria ya makosa ya kompyuta na mtandao"]
+fraud         = ["ulaghai wa mtandaoni", "ulaghai wa kimtandao", "utapeli wa mtandaoni", "hadaa ya mtandaoni", "ulaghai wa simu", "ulaghai"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["udukuzi", "ulaghai", "miundombinu muhimu", "akili bandia", "akili mnemba", "virusi vya kompyuta"]
+
+# unsure: ukuta wa moto; hadaa ya mtandaoni; sasisho la usalama; programu ya fidia.

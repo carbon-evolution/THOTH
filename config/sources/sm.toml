@@ -1,0 +1,18 @@
+# San Marino. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country SM"` before `verified = true`.
+
+[[source]]
+id = "sm-media"
+name = "San Marino national media (cyber)"
+country = "SM"
+language = "it"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:sanmarinortv.sm) (\"attacco hacker\" OR ransomware OR \"attacco informatico\" OR \"violazione dei dati\" OR cybersicurezza)"
+hl = "it"
+gl = "IT"
+focus = "National news, cyber and data-breach stories"
+every_hours = 6
+verified = true
+

@@ -1,0 +1,64 @@
+# Ireland. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country IE"` before `verified = true`.
+
+[[source]]
+id = "ie-ncsc"
+name = "NCSC Ireland"
+country = "IE"
+language = "en"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "ncsc.gov.ie"
+query = "*"
+hl = "en-IE"
+gl = "IE"
+focus = "National cyber authority: alerts, guidance, incidents"
+every_hours = 3
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "ie-siliconrepublic"
+name = "Silicon Republic"
+country = "IE"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.siliconrepublic.com/feed"
+filter = true
+focus = "Irish and European tech news"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "ie-techcentral"
+name = "TechCentral.ie"
+country = "IE"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.techcentral.ie/feed/"
+filter = true
+focus = "Irish technology news"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "ie-national-media"
+name = "Ireland national media (cyber)"
+country = "IE"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:rte.ie OR site:irishtimes.com OR site:thejournal.ie) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-IE"
+gl = "IE"
+focus = "National news, cyber and data-breach stories"
+every_hours = 6
+verified = true
+

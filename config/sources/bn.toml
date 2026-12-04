@@ -1,0 +1,68 @@
+# Brunei. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country BN"` before `verified = true`.
+
+[[source]]
+id = "bn-brucert"
+name = "Brunei cyber (in the news)"
+country = "BN"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(BruCERT OR \"Cyber Security Brunei\" OR Brunei) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and BruCERT / Cyber Security Brunei mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "bn-media-gnews"
+name = "Brunei media (cyber)"
+country = "BN"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:borneobulletin.com.bn OR site:thescoop.co OR site:mediapermata.com.bn) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Borneo Bulletin, The Scoop, Media Permata"
+every_hours = 6
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# probe: items=15 dated=15 cyber=6 newest=2026-11-26
+[[source]]
+id = "bn-brucert-site"
+name = "BruCERT alerts and advisories"
+country = "BN"
+language = "en"
+priority = 1
+kind = "cert"
+type = "gnews"
+site = "brucert.org.bn"
+hl = "en-US"
+gl = "BN"
+focus = "Brunei national CERT (CSB) advisories, via Google News site: (direct pages return 403 to THOTH)"
+intel = "government_advisory"
+every_hours = 6
+verified = true
+
+# probe: items=100 dated=100 cyber=9 newest=2026-12-04
+[[source]]
+id = "bn-media-ms"
+name = "Brunei media, Malay (siber)"
+country = "BN"
+language = "ms"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:mediapermata.com.bn OR site:pelitabrunei.gov.bn OR site:rtb.gov.bn) (siber OR penggodam OR \"serangan siber\" OR penipuan OR \"keselamatan siber\" OR perisian)"
+hl = "ms"
+gl = "BN"
+focus = "Media Permata, Pelita Brunei, RTB in Malay"
+every_hours = 6
+verified = true

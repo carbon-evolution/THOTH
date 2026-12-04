@@ -1,0 +1,35 @@
+# Mauritius. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country MU"` before `verified = true`.
+
+[[source]]
+id = "mu-cert"
+name = "Mauritius cyber (in the news)"
+country = "MU"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"CERT-MU\" OR Mauritius OR \"CERT-MU\") (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and CERT-MU mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "mu-national-media"
+name = "Mauritius media (cyber)"
+country = "MU"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:defimedia.info OR site:lexpress.mu OR site:lemauricien.com OR site:businessmag.mu) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+

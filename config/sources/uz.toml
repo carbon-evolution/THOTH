@@ -1,0 +1,49 @@
+# Uzbekistan. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country UZ"` before `verified = true`.
+
+[[source]]
+id = "uz-cert"
+name = "Uzbekistan cyber (in the news)"
+country = "UZ"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Uzbekistan OR UZCERT) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and UZCERT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "uz-spotuz-en"
+name = "Spot.uz (English)"
+country = "UZ"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://spot.uz/en/rss/"
+filter = true
+focus = "Uzbekistan business and technology news, English edition"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "uz-media"
+name = "Uzbekistan media (cyber)"
+country = "UZ"
+language = "ru"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:spot.uz OR site:itpark.uz OR site:gazeta.uz OR site:kun.uz) (кибератака OR хакеры OR \"утечка данных\" OR вымогатель OR ransomware)"
+hl = "ru"
+gl = "RU"
+focus = "Spot.uz, IT Park Uzbekistan, Gazeta.uz, Kun.uz; Russian-language items"
+every_hours = 6
+verified = true
+

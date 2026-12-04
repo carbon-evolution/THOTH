@@ -1,0 +1,18 @@
+# Kosovo. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country XK"` before `verified = true`.
+
+[[source]]
+id = "xk-gn-mainstream"
+name = "Kosovo national media (cyber)"
+country = "XK"
+language = "sq"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:telegrafi.com OR site:kallxo.com OR site:kosovo-online.com OR site:koha.net OR site:gazetaexpress.com) (\"sulm kibernetik\" OR hakerë OR ransomware OR \"rrjedhje të dhënash\" OR \"siguria kibernetike\")"
+hl = "sq"
+gl = "XK"
+focus = "National news outlets: telegrafi.com, kallxo.com, kosovo-online.com, koha.net, gazetaexpress.com"
+every_hours = 6
+verified = false
+

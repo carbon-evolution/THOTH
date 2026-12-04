@@ -1,0 +1,950 @@
+# International / regional aggregators (country = INT).
+
+[[source]]
+id = "int-thn"
+name = "The Hacker News"
+country = "INT"
+language = "en"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://feeds.feedburner.com/TheHackersNews"
+archive = "https://thehackernews.com/feeds/posts/default?orderby=published&max-results=150&start-index={start}"
+focus = "Vulnerabilities, malware, APT"
+
+[[source]]
+id = "int-databreaches"
+name = "DataBreaches.net"
+country = "INT"
+language = "en"
+priority = 2
+kind = "community"
+type = "rss"
+url = "https://databreaches.net/feed/"
+focus = "Breach disclosures worldwide"
+
+[[source]]
+id = "int-ransomwarelive"
+name = "ransomware.live (victim posts)"
+country = "INT"
+language = "en"
+priority = 2
+kind = "community"
+intel = "ransomware_intelligence"
+type = "rss"
+url = "https://www.ransomware.live/rss.xml"
+focus = "Ransomware leak-site victims"
+
+# --- Added 2026-12-03 from the source registry ---
+
+[[source]]
+id = "int-infosecmag"
+name = "Infosecurity Magazine"
+country = "INT"
+language = "en"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://www.infosecurity-magazine.com/rss/news/"
+focus = "Enterprise security, governance, research"
+verified = true
+
+[[source]]
+id = "int-scmedia"
+name = "SC Media"
+country = "INT"
+language = "en"
+priority = 2
+kind = "news"
+focus = "Enterprise security news"
+type = "gnews"
+site = "scworld.com"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "int-helpnet"
+name = "Help Net Security"
+country = "INT"
+language = "en"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://www.helpnetsecurity.com/feed/"
+focus = "News, research, product security"
+verified = true
+
+[[source]]
+id = "int-securityaffairs"
+name = "Security Affairs"
+country = "INT"
+language = "en"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://securityaffairs.com/feed"
+focus = "Threat actors, malware, breaches"
+verified = true
+
+[[source]]
+id = "int-cybernews"
+name = "Cybernews"
+country = "INT"
+language = "en"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://cybernews.com/feed/"
+focus = "Breaches, leaks, investigations"
+verified = true
+
+[[source]]
+id = "int-cluley"
+name = "Graham Cluley"
+country = "INT"
+language = "en"
+priority = 3
+kind = "news"
+type = "rss"
+url = "https://grahamcluley.com/feed/"
+focus = "Commentary on breaches and scams"
+verified = true
+
+[[source]]
+id = "int-sans-isc"
+name = "SANS Internet Storm Center"
+country = "INT"
+language = "en"
+priority = 2
+kind = "community"
+type = "rss"
+url = "https://isc.sans.edu/rssfeed_full.xml"
+focus = "Daily diaries: attack observations, honeypots"
+verified = true
+
+[[source]]
+id = "int-riskybiz"
+name = "Risky Business News"
+country = "INT"
+language = "en"
+priority = 3
+kind = "news"
+type = "rss"
+url = "https://risky.biz/feeds/risky-business-news/"
+focus = "Weekly news analysis"
+verified = true
+
+[[source]]
+id = "int-schneier"
+name = "Schneier on Security"
+country = "INT"
+language = "en"
+priority = 3
+kind = "news"
+type = "rss"
+url = "https://www.schneier.com/feed/atom/"
+focus = "Security policy and cryptography commentary"
+verified = true
+
+[[source]]
+id = "int-cyberdive"
+name = "Cybersecurity Dive"
+country = "INT"
+language = "en"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://www.cybersecuritydive.com/feeds/news/"
+focus = "Enterprise incidents, regulation"
+verified = true
+
+[[source]]
+id = "int-google-tag"
+name = "Google Threat Analysis Group"
+country = "INT"
+language = "en"
+priority = 2
+kind = "vendor"
+intel = "threat_research"
+focus = "State-sponsored activity, zero-days"
+type = "gnews"
+site = "blog.google"
+query = '"Threat Analysis Group" OR "threat intelligence" OR TAG'
+every_hours = 3
+verified = true
+
+[[source]]
+id = "int-gtig"
+name = "Google Threat Intelligence (Mandiant)"
+country = "INT"
+language = "en"
+priority = 2
+kind = "vendor"
+intel = "incident_response"
+focus = "APT campaigns, incident investigations"
+type = "gnews"
+site = "cloud.google.com"
+query = '"Threat Intelligence" OR Mandiant OR GTIG'
+every_hours = 3
+verified = true
+
+[[source]]
+id = "int-msti"
+name = "Microsoft Security Blog"
+country = "INT"
+language = "en"
+priority = 2
+kind = "vendor"
+intel = "threat_research"
+type = "rss"
+url = "https://www.microsoft.com/en-us/security/blog/feed/"
+focus = "Threat actors, exploitation, cloud threats"
+verified = true
+
+[[source]]
+id = "int-talos"
+name = "Cisco Talos"
+country = "INT"
+language = "en"
+priority = 2
+kind = "vendor"
+intel = "threat_research"
+type = "rss"
+url = "https://blog.talosintelligence.com/rss/"
+focus = "Malware analysis, vulnerability research"
+verified = true
+
+[[source]]
+id = "int-unit42"
+name = "Palo Alto Networks Unit 42"
+country = "INT"
+language = "en"
+priority = 2
+kind = "vendor"
+intel = "incident_response"
+type = "rss"
+url = "https://unit42.paloaltonetworks.com/feed/"
+focus = "Ransomware, threat actors, malware"
+verified = true
+
+[[source]]
+id = "int-crowdstrike"
+name = "CrowdStrike Blog"
+country = "INT"
+language = "en"
+priority = 3
+kind = "vendor"
+intel = "threat_research"
+type = "rss"
+url = "https://www.crowdstrike.com/blog/feed/"
+focus = "Adversary intelligence"
+verified = true
+
+[[source]]
+id = "int-sentinellabs"
+name = "SentinelLabs"
+country = "INT"
+language = "en"
+priority = 2
+kind = "vendor"
+intel = "vulnerability_research"
+type = "rss"
+url = "https://www.sentinelone.com/labs/feed/"
+focus = "APT research, reverse engineering"
+verified = true
+
+[[source]]
+id = "int-recordedfuture"
+name = "Recorded Future"
+country = "INT"
+language = "en"
+priority = 3
+kind = "vendor"
+intel = "threat_research"
+type = "rss"
+url = "https://www.recordedfuture.com/feed"
+focus = "Threat intelligence, geopolitics"
+verified = true
+
+[[source]]
+id = "int-shadowserver"
+name = "Shadowserver"
+country = "INT"
+language = "en"
+priority = 2
+kind = "community"
+intel = "internet_observatory"
+focus = "Internet scanning, exposed devices, botnets"
+type = "gnews"
+site = "shadowserver.org"
+query = "*"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "int-spamhaus"
+name = "Spamhaus"
+country = "INT"
+language = "en"
+priority = 2
+kind = "community"
+intel = "internet_observatory"
+type = "gnews"
+site = "spamhaus.org"
+query = "(botnet OR spam OR cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+focus = "Botnets, malicious infrastructure"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "int-greynoise"
+name = "GreyNoise"
+country = "INT"
+language = "en"
+priority = 2
+kind = "vendor"
+intel = "threat_hunting"
+type = "gnews"
+site = "greynoise.io"
+query = "*"
+focus = "Mass exploitation and scanning activity"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "int-abusech"
+name = "abuse.ch"
+country = "INT"
+language = "en"
+priority = 2
+kind = "community"
+intel = "internet_observatory"
+type = "gnews"
+site = "abuse.ch"
+query = "*"
+focus = "Malware, botnet C2, malicious URLs (URLhaus, ThreatFox)"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "int-eff"
+name = "EFF"
+country = "INT"
+language = "en"
+priority = 3
+kind = "research"
+type = "rss"
+url = "https://www.eff.org/rss/updates.xml"
+filter = true
+focus = "Digital rights, privacy, security policy"
+verified = true
+
+[[source]]
+id = "int-accessnow"
+name = "Access Now"
+country = "INT"
+language = "en"
+priority = 3
+kind = "research"
+type = "gnews"
+site = "accessnow.org"
+query = "(spyware OR shutdown OR cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+focus = "Digital rights, spyware, internet shutdowns"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "int-openssf"
+name = "OpenSSF"
+country = "INT"
+language = "en"
+priority = 3
+kind = "community"
+type = "rss"
+url = "https://openssf.org/feed/"
+focus = "Software supply-chain security"
+verified = true
+
+[[source]]
+id = "int-censys"
+name = "Censys"
+country = "INT"
+language = "en"
+priority = 3
+kind = "vendor"
+intel = "internet_observatory"
+type = "gnews"
+site = "censys.com"
+query = "*"
+focus = "Internet exposure research"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "int-interpol"
+name = "INTERPOL"
+country = "INT"
+language = "en"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "interpol.int"
+query = "(cybercrime OR scam OR cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+focus = "Cybercrime operations and arrests worldwide"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "int-atlanticcouncil"
+name = "Atlantic Council (cyber)"
+country = "INT"
+language = "en"
+priority = 3
+kind = "research"
+type = "gnews"
+site = "atlanticcouncil.org"
+query = "(cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+focus = "Cyber statecraft research"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "int-mei"
+name = "Middle East Institute (cyber)"
+country = "INT"
+language = "en"
+priority = 3
+kind = "research"
+type = "gnews"
+site = "mei.edu"
+query = "(cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+focus = "Middle East cyber policy"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "int-thecyberexpress"
+name = "The Cyber Express"
+country = "INT"
+language = "en"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://www.thecyberexpress.com/feed/"
+focus = "Global cyber news outlet"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "int-hackread"
+name = "HackRead"
+country = "INT"
+language = "en"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://hackread.com/feed/"
+focus = "Global cyber news outlet"
+every_hours = 6
+verified = true
+
+# --- Vendor threat intelligence & incident reports, added 2026-12-05 ---
+# `intel` keeps research apart from confirmed breaches; vendor_psirt advisories never make a company incident.
+[[source]]
+id = "int-checkpoint-research"
+name = "Check Point Research"
+country = "INT"
+language = "en"
+priority = 1
+kind = "vendor"
+intel = "threat_research"
+type = "rss"
+url = "https://research.checkpoint.com/feed/"
+focus = "Global attack trends, malware, APT campaigns, weekly threat intelligence"
+verified = true
+
+[[source]]
+id = "int-fortiguard"
+name = "FortiGuard Labs"
+country = "INT"
+language = "en"
+priority = 1
+kind = "vendor"
+intel = "threat_research"
+type = "rss"
+url = "https://feeds.fortinet.com/fortinet/blog/threat-research"
+focus = "Threat research, incident analysis, ATT&CK mappings"
+verified = true
+
+[[source]]
+id = "int-securelist"
+name = "Kaspersky Securelist"
+country = "INT"
+language = "en"
+priority = 1
+kind = "vendor"
+intel = "threat_research"
+type = "rss"
+url = "https://securelist.com/feed/"
+focus = "APT campaigns, malware families, ICS and mobile threats"
+verified = true
+
+[[source]]
+id = "int-dfirreport"
+name = "The DFIR Report"
+country = "INT"
+language = "en"
+priority = 1
+kind = "vendor"
+intel = "incident_response"
+type = "rss"
+url = "https://thedfirreport.com/feed/"
+every_hours = 6
+focus = "Forensic intrusion timelines, tools and ATT&CK techniques"
+verified = true
+
+[[source]]
+id = "int-volexity"
+name = "Volexity"
+country = "INT"
+language = "en"
+priority = 1
+kind = "vendor"
+intel = "incident_response"
+type = "rss"
+url = "https://www.volexity.com/feed/"
+every_hours = 6
+focus = "Espionage, APT, cloud and email compromises"
+verified = true
+
+[[source]]
+id = "int-eset"
+name = "ESET WeLiveSecurity"
+country = "INT"
+language = "en"
+priority = 2
+kind = "vendor"
+intel = "threat_research"
+type = "rss"
+url = "https://www.welivesecurity.com/en/rss/feed/"
+focus = "APT, spyware, malware, targeted attacks"
+verified = true
+
+[[source]]
+id = "int-rapid7"
+name = "Rapid7"
+country = "INT"
+language = "en"
+priority = 2
+kind = "vendor"
+intel = "vulnerability_research"
+type = "rss"
+url = "https://www.rapid7.com/rss.xml"
+filter = true
+focus = "Vulnerability exploitation, ransomware, incident investigations"
+verified = true
+
+[[source]]
+id = "int-arcticwolf"
+name = "Arctic Wolf"
+country = "INT"
+language = "en"
+priority = 2
+kind = "vendor"
+intel = "incident_response"
+type = "rss"
+url = "https://arcticwolf.com/feed/"
+filter = true
+focus = "Incident response, ransomware, MDR investigations"
+verified = true
+
+[[source]]
+id = "int-huntress"
+name = "Huntress"
+country = "INT"
+language = "en"
+priority = 2
+kind = "vendor"
+intel = "threat_hunting"
+type = "rss"
+url = "https://www.huntress.com/blog/rss.xml"
+filter = true
+focus = "Real-world compromises, persistence, malware, ransomware"
+verified = true
+
+[[source]]
+id = "int-elastic-labs"
+name = "Elastic Security Labs"
+country = "INT"
+language = "en"
+priority = 2
+kind = "vendor"
+intel = "threat_hunting"
+type = "rss"
+url = "https://www.elastic.co/security-labs/rss/feed.xml"
+focus = "Malware, endpoint detection, Linux and cloud threats"
+verified = true
+
+[[source]]
+id = "int-cis-msisac"
+name = "CIS / MS-ISAC Advisories"
+country = "INT"
+language = "en"
+priority = 2
+kind = "community"
+intel = "government_advisory"
+type = "rss"
+url = "https://www.cisecurity.org/feed/advisories"
+every_hours = 3
+focus = "Public-sector advisories on vulnerabilities and active threats"
+verified = true
+
+# no RSS feed: Google News site search (keywords from config/keywords/en.toml)
+[[source]]
+id = "int-sophos-xops"
+name = "Sophos X-Ops"
+country = "INT"
+language = "en"
+priority = 1
+kind = "vendor"
+intel = "incident_response"
+type = "gnews"
+site = "sophos.com/en-us/blog"
+every_hours = 3
+focus = "Active Adversary investigations, ransomware, attack timelines"
+verified = true
+
+[[source]]
+id = "int-secureworks"
+name = "Secureworks Counter Threat Unit"
+country = "INT"
+language = "en"
+priority = 3
+kind = "vendor"
+intel = "threat_research"
+type = "gnews"
+site = "secureworks.com"
+every_hours = 6
+focus = "Threat actors, intrusion campaigns, malware"
+verified = true
+
+[[source]]
+id = "int-reliaquest"
+name = "ReliaQuest"
+country = "INT"
+language = "en"
+priority = 2
+kind = "vendor"
+intel = "threat_research"
+type = "gnews"
+site = "reliaquest.com/blog"
+every_hours = 6
+focus = "Threat campaigns, SOC findings, attacker techniques"
+verified = true
+
+[[source]]
+id = "int-withsecure"
+name = "WithSecure (F-Secure)"
+country = "INT"
+language = "en"
+priority = 3
+kind = "vendor"
+intel = "incident_response"
+type = "gnews"
+site = "withsecure.com"
+every_hours = 6
+focus = "Incident response, ransomware, targeted attacks"
+verified = true
+
+[[source]]
+id = "int-trendmicro"
+name = "Trend Micro Research"
+country = "INT"
+language = "en"
+priority = 2
+kind = "vendor"
+intel = "threat_research"
+type = "gnews"
+site = "trendmicro.com/en_us/research"
+every_hours = 3
+focus = "APT, ransomware, IoT, OT and malware"
+verified = true
+
+[[source]]
+id = "int-nccgroup"
+name = "NCC Group Research"
+country = "INT"
+language = "en"
+priority = 3
+kind = "vendor"
+intel = "incident_response"
+type = "gnews"
+site = "nccgroup.com"
+every_hours = 6
+focus = "Incident response, vulnerabilities, ransomware"
+verified = true
+
+[[source]]
+id = "int-coveware"
+name = "Coveware"
+country = "INT"
+language = "en"
+priority = 2
+kind = "vendor"
+intel = "ransomware_intelligence"
+type = "gnews"
+site = "coveware.com"
+every_hours = 6
+focus = "Ransomware negotiations, payment trends, incident statistics"
+verified = true
+
+[[source]]
+id = "int-unit221b"
+name = "Unit 221B"
+country = "INT"
+language = "en"
+priority = 3
+kind = "vendor"
+intel = "incident_response"
+type = "gnews"
+site = "unit221b.com"
+every_hours = 12
+focus = "Incident response and cybercrime investigations"
+verified = true
+
+[[source]]
+id = "int-msspalert"
+name = "MSSP Alert"
+country = "INT"
+language = "en"
+priority = 3
+kind = "news"
+type = "gnews"
+site = "msspalert.com"
+every_hours = 3
+focus = "MSSP incident trends, security industry reports"
+verified = true
+
+# vendor PSIRT: product vulnerabilities and patches (CVE monitoring, patch priority); never a company incident
+[[source]]
+id = "int-cisco-psirt"
+name = "Cisco PSIRT"
+country = "INT"
+language = "en"
+priority = 2
+kind = "vendor"
+intel = "vendor_psirt"
+type = "rss"
+url = "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml"
+every_hours = 3
+focus = "Cisco product security advisories"
+verified = true
+
+[[source]]
+id = "int-msrc"
+name = "Microsoft Security Response Center"
+country = "INT"
+language = "en"
+priority = 3
+kind = "vendor"
+intel = "vendor_psirt"
+type = "rss"
+url = "https://api.msrc.microsoft.com/update-guide/rss"
+every_hours = 3
+focus = "Microsoft security updates, one item per CVE"
+verified = true
+
+[[source]]
+id = "int-paloalto-psirt"
+name = "Palo Alto Networks Security Advisories"
+country = "INT"
+language = "en"
+priority = 2
+kind = "vendor"
+intel = "vendor_psirt"
+type = "rss"
+url = "https://security.paloaltonetworks.com/rss.xml"
+every_hours = 3
+focus = "PAN-OS, Prisma and Cortex advisories"
+verified = true
+
+[[source]]
+id = "int-fortinet-psirt"
+name = "Fortinet PSIRT"
+country = "INT"
+language = "en"
+priority = 2
+kind = "vendor"
+intel = "vendor_psirt"
+type = "rss"
+url = "https://filestore.fortinet.com/fortiguard/rss/ir.xml"
+every_hours = 3
+focus = "FortiOS, FortiGate and other Fortinet advisories"
+verified = true
+
+[[source]]
+id = "int-ivanti-psirt"
+name = "Ivanti Security Advisories"
+country = "INT"
+language = "en"
+priority = 2
+kind = "vendor"
+intel = "vendor_psirt"
+type = "rss"
+url = "https://www.ivanti.com/blog/topics/security-advisory/rss"
+every_hours = 3
+focus = "Ivanti Connect Secure, EPMM and other advisories"
+verified = true
+
+[[source]]
+id = "int-oracle-psirt"
+name = "Oracle Security Alerts"
+country = "INT"
+language = "en"
+priority = 3
+kind = "vendor"
+intel = "vendor_psirt"
+type = "rss"
+url = "https://www.oracle.com/ocom/groups/public/@otn/documents/webcontent/rss-otn-sec.xml"
+every_hours = 6
+focus = "Critical Patch Updates and security alerts"
+verified = true
+
+[[source]]
+id = "int-apple-security"
+name = "Apple Security Releases"
+country = "INT"
+language = "en"
+priority = 2
+kind = "vendor"
+intel = "vendor_psirt"
+type = "html"
+url = "https://support.apple.com/en-us/100100"
+link_pattern = '^https://support\.apple\.com/en-us/1\d{5}$'
+dated_only = true
+every_hours = 6
+focus = "Security content of iOS, macOS and Safari updates"
+verified = true
+
+[[source]]
+id = "int-android-bulletin"
+name = "Android Security Bulletins"
+country = "INT"
+language = "en"
+priority = 3
+kind = "vendor"
+intel = "vendor_psirt"
+type = "html"
+url = "https://source.android.com/docs/security/bulletin/asb-overview"
+link_pattern = '/docs/security/bulletin/20\d\d/20\d\d-\d\d-01$'
+date_pattern = 'bulletin/(?P<y>20\d\d)/\d{4}-(?P<m>\d\d)-(?P<d>\d\d)'
+dated_only = true
+every_hours = 12
+focus = "Monthly Android security bulletins"
+verified = true
+
+# --- From the user's "Cyber News" bookmarks, added 2026-12-05 ---
+[[source]]
+id = "int-projectzero"
+name = "Google Project Zero"
+country = "INT"
+language = "en"
+priority = 1
+kind = "vendor"
+intel = "vulnerability_research"
+type = "rss"
+url = "https://projectzero.google/feed.xml"
+every_hours = 6
+focus = "Zero-day research and exploitation analysis"
+verified = true
+
+[[source]]
+id = "int-malwaremustdie"
+name = "MalwareMustDie!"
+country = "INT"
+language = "en"
+priority = 2
+kind = "community"
+intel = "threat_research"
+type = "rss"
+url = "https://blog.malwaremustdie.org/feeds/posts/default"
+archive = "https://blog.malwaremustdie.org/feeds/posts/default?orderby=published&max-results=150&start-index={start}"
+every_hours = 6
+focus = "Malware research group: Linux and IoT malware, botnets"
+verified = true
+
+[[source]]
+id = "int-cshub"
+name = "Cyber Security Hub"
+country = "INT"
+language = "en"
+priority = 3
+kind = "news"
+type = "rss"
+url = "https://www.cshub.com/rss/articles"
+every_hours = 6
+focus = "Security leadership news, attacks, case studies"
+# Disabled 2026-12-05: all 31 CSHub feeds carry old articles (2023-2025) re-dated 16 Sep 2026 and nothing newer;
+# enabling it would plant a false spike on that date. Re-check the feed dates before turning it back on.
+enabled = false
+verified = true
+
+[[source]]
+id = "int-hashnode"
+name = "Hashnode (security posts)"
+country = "INT"
+language = "en"
+priority = 3
+kind = "community"
+type = "gnews"
+site = "hashnode.dev"
+every_hours = 6
+focus = "Developer blogs on security, found by cyber keywords"
+verified = true
+
+[[source]]
+id = "int-thn-expert"
+name = "The Hacker News: Expert Insights"
+country = "INT"
+language = "en"
+priority = 2
+kind = "news"
+type = "gnews"
+site = "thehackernews.com/expert-insights"
+every_hours = 3
+focus = "Contributor analysis articles (not in the main THN feed; its own feed blocks readers)"
+verified = true
+
+# --- From CFIR (foreigninterference.org) and the outlets it cites, added 2026-12-06 ---
+[[source]]
+id = "int-cfir"
+name = "Center for Foreign Interference Research (CFIR)"
+country = "INT"
+language = "en"
+priority = 3
+kind = "research"
+type = "gnews"
+site = "foreigninterference.org"
+query = 'cyber OR hacking OR espionage OR disinformation OR "influence operation" OR spyware OR ransomware'
+hl = "en"
+gl = "US"
+filter = true
+every_hours = 6
+focus = "Write-ups of state espionage, cyber operations, influence operations and transnational repression, citing BBC Verify, ProPublica, CrowdStrike, Security Affairs etc. Posts are often historic case studies dated today."
+verified = true
+
+[[source]]
+id = "int-theconversation-cyber"
+name = "The Conversation: Cybersecurity"
+country = "INT"
+language = "en"
+priority = 3
+kind = "research"
+type = "rss"
+url = "https://theconversation.com/global/topics/cybersecurity-535/articles.atom"
+filter = false
+every_hours = 6
+focus = "Academic experts explaining breaches, scams, state hacking and cyber policy"
+verified = true

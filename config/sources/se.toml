@@ -1,0 +1,65 @@
+# Sweden. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country SE"` before `verified = true`.
+
+[[source]]
+id = "se-certse"
+name = "CERT-SE / NCSC-SE"
+country = "SE"
+language = "en"
+priority = 2
+kind = "cert"
+type = "gnews"
+site = "cert.se"
+query = "*"
+hl = "sv"
+gl = "SE"
+focus = "National cyber authority: alerts, guidance, incidents"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "se-foi"
+name = "FOI (cyber)"
+country = "SE"
+language = "en"
+priority = 3
+kind = "research"
+type = "gnews"
+site = "foi.se"
+query = "(cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+focus = "Independent research institute"
+every_hours = 6
+verified = false
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "se-tech-media"
+name = "Sweden tech media (cyber)"
+country = "SE"
+language = "sv"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:computersweden.se OR site:nyteknik.se) (cyberattack OR ransomware OR hackare OR dataintrång OR it-attack)"
+hl = "sv"
+gl = "SE"
+focus = "Technology and IT news, security stories"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "se-national-media"
+name = "Sweden national media (cyber)"
+country = "SE"
+language = "sv"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:svt.se OR site:dn.se OR site:svd.se) (cyberattack OR ransomware OR hackare OR dataintrång OR it-attack)"
+hl = "sv"
+gl = "SE"
+focus = "National news, cyber and data-breach stories"
+every_hours = 3
+verified = true
+

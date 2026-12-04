@@ -1,0 +1,18 @@
+# Central African Republic. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country CF"` before `verified = true`.
+
+[[source]]
+id = "cf-national-media"
+name = "Central African Republic media (cyber)"
+country = "CF"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:corbeaunews-centrafrique.org OR site:radiondekeluka.org) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = false
+

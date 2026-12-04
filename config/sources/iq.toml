@@ -1,0 +1,50 @@
+# Iraq. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country IQ"` before `verified = true`.
+
+[[source]]
+id = "iq-ncsc"
+name = "Iraq cyber (in the news)"
+country = "IQ"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Iraq) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and Iraq National Cybersecurity Center mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "iq-media-en"
+name = "Iraq media (cyber)"
+country = "IQ"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:shafaq.com OR site:rudaw.net OR site:ina.iq) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Shafaq News, Rudaw (Kurdistan region), INA (state news agency), English"
+every_hours = 6
+verified = false
+
+[[source]]
+id = "iq-media-ar"
+name = "Iraq media (cyber, Arabic)"
+country = "IQ"
+language = "ar"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:alsumaria.tv OR site:ina.iq OR site:shafaq.com) (\"هجوم سيبراني\" OR اختراق OR \"الأمن السيبراني\" OR قراصنة OR ransomware)"
+hl = "ar"
+gl = "SA"
+focus = "Al-Sumaria, INA (state agency) and Shafaq News, Arabic"
+every_hours = 6
+verified = true
+

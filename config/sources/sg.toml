@@ -1,0 +1,195 @@
+# Singapore.
+
+[[source]]
+id = "sg-csa"
+name = "Cyber Security Agency of Singapore (CSA / SingCERT)"
+country = "SG"
+language = "en"
+priority = 1
+kind = "gov"
+type = "gnews"
+site = "csa.gov.sg"
+focus = "Alerts, advisories, Cyber Trust mark"
+
+[[source]]
+id = "sg-pdpc"
+name = "PDPC (data protection)"
+country = "SG"
+language = "en"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "pdpc.gov.sg"
+focus = "Breach decisions"
+
+[[source]]
+id = "sg-straitstimes"
+name = "The Straits Times (cyber)"
+country = "SG"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "straitstimes.com"
+focus = "National incidents, scams"
+
+[[source]]
+id = "sg-cna"
+name = "CNA Singapore (cyber)"
+country = "SG"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "channelnewsasia.com"
+focus = "Regional incidents"
+
+[[source]]
+id = "sg-zaobao"
+name = "联合早报 Zaobao"
+country = "SG"
+language = "zh-Hans"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "zaobao.com.sg"
+focus = "Chinese-language coverage"
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "sg-mothership"
+name = "Mothership"
+country = "SG"
+language = "en"
+priority = 3
+kind = "mainstream"
+focus = "Singapore online news"
+type = "gnews"
+site = "mothership.sg"
+filter = true
+verified = true
+
+[[source]]
+id = "sg-tech-gnews"
+name = "Singapore tech media (cyber)"
+country = "SG"
+language = "en"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:govinsider.asia OR site:techinasia.com OR site:e27.co) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-SG"
+gl = "SG"
+focus = "GovInsider, Tech in Asia, e27"
+every_hours = 2
+verified = true
+
+
+# --- Local sources, added 2026-12-05 (prefer local outlets) ---
+[[source]]
+id = "sg-cna-tech"
+name = "CNA Technology"
+country = "SG"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6936"
+filter = true
+focus = "CNA tech desk feed, cyber stories by keyword"
+verified = true
+
+# --- Singapore companies by name, added 2026-12-05 (Singapore company audit) ---
+[[source]]
+id = "sg-corp-priority"
+name = "Singapore banks, telcos, airline and platforms (cyber)"
+country = "SG"
+language = "en"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(DBS OR OCBC OR UOB OR Singtel OR StarHub OR M1 OR \"Singapore Airlines\" OR Grab OR Shopee OR \"Sea Limited\") (\"data breach\" OR hack OR hacked OR cyberattack OR ransomware OR \"data leak\")"
+hl = "en-SG"
+gl = "SG"
+every_hours = 2
+focus = "Cyber incidents at major Singapore companies (company is the victim)"
+verified = true
+
+# probe: items=21 dated=21 cyber=13 newest=2026-12-04
+[[source]]
+id = "sg-corp-finance"
+name = "Singapore brokers, insurers, digital banks and fintech (cyber)"
+country = "SG"
+language = "en"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(\"UOB Kay Hian\" OR \"Great Eastern\" OR \"Bank of Singapore\" OR \"Singapore Exchange\" OR Singlife OR \"Income Insurance\" OR \"GXS Bank\" OR MariBank OR \"Trust Bank\" OR MoneySmart) (\"data breach\" OR hack OR hacked OR cyberattack OR ransomware OR \"data leak\")"
+hl = "en-SG"
+gl = "SG"
+every_hours = 2
+focus = "Cyber incidents at Singapore financial firms"
+verified = true
+
+# probe: items=20 dated=20 cyber=11 newest=2026-12-04 (several sample hits are foreign noise via generic words; real: Zero1)
+[[source]]
+id = "sg-corp-digital"
+name = "Singapore MVNOs, e-commerce, gaming and logistics (cyber)"
+country = "SG"
+language = "en"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(Simba OR Zero1 OR MyRepublic OR \"Circles.Life\" OR Razer OR Garena OR Lazada OR Carousell OR PropertyGuru OR \"Ninja Van\") (\"data breach\" OR hack OR hacked OR cyberattack OR ransomware OR \"data leak\")"
+hl = "en-SG"
+gl = "SG"
+every_hours = 2
+focus = "Cyber incidents at Singapore telcos and digital firms"
+verified = true
+
+# probe: items=8 dated=8 cyber=3 newest=2026-12-04 (low volume, real: Rajah & Tann; Fullerton Health/Doctor Anywhere items appear in the priority/digital queries too)
+[[source]]
+id = "sg-corp-health-retail"
+name = "Singapore healthcare, law, retail (cyber)"
+country = "SG"
+language = "en"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(SingHealth OR Synapxe OR \"Raffles Medical\" OR \"Fullerton Health\" OR \"Doctor Anywhere\" OR \"Alliance Medinet\" OR \"Rajah & Tann\" OR FairPrice OR \"Sheng Siong\" OR \"Love Bonito\") (\"data breach\" OR hack OR hacked OR cyberattack OR ransomware OR \"data leak\")"
+hl = "en-SG"
+gl = "SG"
+every_hours = 2
+focus = "Cyber incidents at Singapore healthcare, retail and professional services"
+verified = true
+
+# probe: items=50 dated=50 cyber=4 newest=2026-12-05 (real: Zero1 data incident, Assembly Place breach, phishing-blaster cases). Direct feed; the existing sg-straitstimes uses Google News site: search, this is a candidate to run alongside or replace it.
+[[source]]
+id = "sg-straitstimes-rss"
+name = "The Straits Times (Singapore section feed)"
+country = "SG"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.straitstimes.com/news/singapore/rss.xml"
+filter = true
+every_hours = 2
+focus = "Singapore news desk, cyber stories by keyword"
+verified = true
+
+# probe: items=20 dated=20 cyber=1 newest=2026-12-04 (real: "Are M1, Doctor Anywhere and others doing enough to help users after a data breach?")
+[[source]]
+id = "sg-techgoondu"
+name = "Techgoondu"
+country = "SG"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://techgoondu.com/feed/"
+filter = true
+every_hours = 6
+focus = "Singapore consumer/enterprise tech, local breach commentary"
+verified = true

@@ -1,0 +1,17 @@
+data/
+backups/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.playwright-mcp/
+# local caches and tooling
+.ruff_cache/
+.pytest_cache/
+.venv/
+graphify-out/
+*.dump
+*.log
+# internal notes: not part of the public project
+CLAUDE.md
+docs/architecture-review.md

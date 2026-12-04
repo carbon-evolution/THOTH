@@ -1,0 +1,18 @@
+# Portuguese (Brazil, Portugal, Angola, Mozambique, Cabo Verde). Added 2026-12-03 from the keyword dictionary.
+cyberattack   = ["ataque cibernético", "ciberataque", "ataque hacker", "invasão informática", "hackers", "espionagem cibernética", "DDoS", "APT", "cibercrime", "cibercrimes", "crime cibernético", "crimes cibernéticos", "cibercriminoso", "cibercriminosos"]
+ransomware    = ["ransomware", "sequestro de dados", "pedido de resgate", "resgate"]
+breach        = ["vazamento de dados", "violação de dados", "fuga de dados", "dados vazados", "dados roubados", "dark web"]
+vulnerability = ["vulnerabilidade", "falha de segurança", "dia zero", "zero-day", "atualização de segurança", "CVE"]
+malware       = ["malware", "software malicioso", "programa malicioso", "cavalo de troia", "botnet", "spyware"]
+cloud         = ["segurança na nuvem", "segurança em nuvem", "configuração incorreta"]
+identity      = ["autenticação", "contas privilegiadas", "credenciais", "roubo de identidade", "furto de identidade"]
+ot            = ["infraestrutura crítica", "infraestruturas críticas", "sistemas de controle industrial", "sistemas de controlo industrial", "segurança OT"]
+ai            = ["segurança de IA", "injeção de prompt", "deepfake"]
+network       = ["cibersegurança", "segurança da informação", "segurança informática", "segurança de redes", "confiança zero"]
+regulation    = ["LGPD", "Lei Geral de Proteção de Dados", "ANPD", "RGPD", "NIS2", "Centro Nacional de Cibersegurança"]
+fraud         = ["phishing", "engenharia social", "golpe", "burla", "fraude", "smishing"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["resgate", "golpe", "burla", "fraude", "autenticação", "credenciais", "configuração incorreta", "dia zero"]
+# unsure: BR/PT/lusophone Africa regional terms beyond the dictionary not verified; ai list has only 3 terms.

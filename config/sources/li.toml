@@ -1,0 +1,18 @@
+# Liechtenstein. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country LI"` before `verified = true`.
+
+[[source]]
+id = "li-media"
+name = "Liechtenstein national media (cyber)"
+country = "LI"
+language = "de"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:vaterland.li) (Cyberangriff OR Ransomware OR Hackerangriff OR Datenleck OR Sicherheitslücke)"
+hl = "de"
+gl = "CH"
+focus = "National news, cyber and data-breach stories"
+every_hours = 6
+verified = true
+

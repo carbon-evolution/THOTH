@@ -1,0 +1,53 @@
+# Bahrain. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country BH"` before `verified = true`.
+
+[[source]]
+id = "bh-ncsc"
+name = "Bahrain cyber (in the news)"
+country = "BH"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Bahrain) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and Bahrain National Cyber Security Centre mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "bh-media"
+name = "Bahrain media (cyber)"
+country = "BH"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:tradearabia.com OR site:gdnonline.com OR site:bna.bh) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Trade Arabia (business and IT), Gulf Daily News, Bahrain News Agency (state agency)"
+every_hours = 6
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# Bahrain proposals (probed 2026-12-06)
+
+# probe: items=100 dated=100 cyber=1 newest=2026-12-06 (keyword filter under-counts: sample_all includes NCSC programme launch stories)
+[[source]]
+id = "bh-media-ar"
+name = "Bahrain media (cyber, Arabic)"
+country = "BH"
+language = "ar"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:alayam.com OR site:akhbar-alkhaleej.com OR site:alwasatnews.com OR site:albiladpress.com) (\"هجوم سيبراني\" OR اختراق OR \"الأمن السيبراني\" OR \"برامج الفدية\" OR احتيال OR \"تسريب بيانات\")"
+hl = "ar"
+gl = "BH"
+focus = "Al Ayam, Akhbar Al Khaleej, Al Wasat, Al Bilad (Bahraini Arabic dailies)"
+every_hours = 3
+verified = true

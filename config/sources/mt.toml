@@ -1,0 +1,36 @@
+# Malta. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country MT"` before `verified = true`.
+
+[[source]]
+id = "mt-csirtmalta"
+name = "CSIRTMalta / MITA"
+country = "MT"
+language = "en"
+priority = 2
+kind = "cert"
+type = "gnews"
+site = "mita.gov.mt"
+query = "*"
+hl = "en"
+gl = "MT"
+focus = "National cyber authority: alerts, guidance, incidents"
+every_hours = 3
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "mt-media"
+name = "Malta media (cyber)"
+country = "MT"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:tech.mt OR site:maltatoday.com.mt OR site:timesofmalta.com OR site:tvmnews.mt) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en"
+gl = "US"
+focus = "National news, cyber and data-breach stories"
+every_hours = 6
+verified = true
+

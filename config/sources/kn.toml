@@ -1,0 +1,18 @@
+# Saint Kitts and Nevis. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country KN"` before `verified = true`.
+
+[[source]]
+id = "kn-national-media"
+name = "Saint Kitts and Nevis national media (cyber)"
+country = "KN"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:sknnews.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "SKN News"
+every_hours = 6
+verified = true
+

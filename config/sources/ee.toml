@@ -1,0 +1,51 @@
+# Estonia. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country EE"` before `verified = true`.
+
+[[source]]
+id = "ee-ria"
+name = "RIA / CERT-EE"
+country = "EE"
+language = "en"
+priority = 2
+kind = "cert"
+type = "gnews"
+site = "ria.ee"
+query = "*"
+hl = "et"
+gl = "EE"
+focus = "National cyber authority: alerts, guidance, incidents"
+every_hours = 3
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "ee-gn-tech"
+name = "Estonia tech media (cyber)"
+country = "EE"
+language = "et"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:geenius.ee) (küberrünnak OR häkkerid OR ransomware OR andmeleke OR küberturvalisus)"
+hl = "et"
+gl = "EE"
+focus = "Technology outlets: geenius.ee"
+every_hours = 6
+verified = false
+
+[[source]]
+id = "ee-gn-mainstream"
+name = "Estonia national media (cyber)"
+country = "EE"
+language = "et"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:err.ee OR site:postimees.ee) (küberrünnak OR häkkerid OR ransomware OR andmeleke OR küberturvalisus)"
+hl = "et"
+gl = "EE"
+focus = "National news outlets: err.ee, postimees.ee"
+every_hours = 6
+verified = true
+

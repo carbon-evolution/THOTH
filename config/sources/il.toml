@@ -1,0 +1,150 @@
+# Israel.
+
+[[source]]
+id = "il-incd"
+name = "Israel National Cyber Directorate (מערך הסייבר)"
+country = "IL"
+language = "he"
+priority = 1
+kind = "gov"
+type = "gnews"
+site = "gov.il"
+focus = "National alerts and guidance"
+
+[[source]]
+id = "il-ynet"
+name = "ynet (סייבר)"
+country = "IL"
+language = "he"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "ynet.co.il"
+focus = "National incidents"
+
+[[source]]
+id = "il-calcalist"
+name = "Calcalist / Ctech"
+country = "IL"
+language = "en"
+priority = 2
+kind = "news"
+type = "gnews"
+site = "calcalistech.com"
+focus = "Israeli cyber industry, incidents"
+
+[[source]]
+id = "il-timesofisrael"
+name = "Times of Israel (cyber)"
+country = "IL"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "timesofisrael.com"
+focus = "Iran-linked attacks, incidents"
+
+[[source]]
+id = "il-haaretz"
+name = "Haaretz (cyber)"
+country = "IL"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "haaretz.com"
+focus = "Investigations, spyware"
+
+# --- Added 2026-12-03 from the source registry ---
+
+[[source]]
+id = "il-inss"
+name = "INSS (cyber)"
+country = "IL"
+language = "en"
+priority = 3
+kind = "research"
+type = "gnews"
+site = "inss.org.il"
+query = "(cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+focus = "Strategic and regional cyber analysis"
+every_hours = 2
+verified = true
+
+[[source]]
+id = "il-incd-news"
+name = "Israel National Cyber Directorate (in the news)"
+country = "IL"
+language = "he"
+priority = 2
+kind = "gov"
+type = "gnews"
+query = "(\"מערך הסייבר\" OR \"Israel National Cyber Directorate\" OR \"CERT-IL\") (סייבר OR cyber OR hackers OR ransomware)"
+hl = "he"
+gl = "IL"
+focus = "National incidents and Israel National Cyber Directorate mentions, via news coverage"
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "il-tech-media"
+name = "Israel tech media (cyber)"
+country = "IL"
+language = "en"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:geektime.com OR site:geektime.co.il) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-IL"
+gl = "IL"
+focus = "Geektime (Israeli startup and tech, English and Hebrew editions); CTech/Calcalist already registered"
+every_hours = 2
+verified = false
+
+[[source]]
+id = "il-tech-media-he"
+name = "Israel tech media (cyber, Hebrew)"
+country = "IL"
+language = "he"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:geektime.co.il) (סייבר OR כופרה OR פריצה OR האקרים OR \"דליפת מידע\")"
+hl = "he"
+gl = "IL"
+focus = "Geektime Hebrew edition, cyber coverage"
+every_hours = 2
+verified = true
+
+[[source]]
+id = "il-national-media"
+name = "Israel national media (cyber)"
+country = "IL"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:jpost.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-IL"
+gl = "IL"
+focus = "Jerusalem Post; Haaretz and Times of Israel already registered"
+every_hours = 2
+verified = true
+
+# --- Local sources found by country research, added 2026-12-05 ---
+# probe: items=100 dated=100 cyber=8 newest=2026-12-05
+[[source]]
+id = "il-business-media-he"
+name = "Israel business and national media (cyber, Hebrew)"
+country = "IL"
+language = "he"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:globes.co.il OR site:themarker.com OR site:israelhayom.co.il OR site:maariv.co.il) (סייבר OR כופרה OR פריצה OR האקרים OR \"דליפת מידע\")"
+hl = "he"
+gl = "IL"
+focus = "Globes, TheMarker, Israel Hayom, Maariv: Israeli incidents and the cyber industry, Hebrew"
+every_hours = 2
+verified = true

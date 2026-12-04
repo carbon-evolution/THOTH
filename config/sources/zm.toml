@@ -1,0 +1,35 @@
+# Zambia. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country ZM"` before `verified = true`.
+
+[[source]]
+id = "zm-cirt"
+name = "Zambia cyber (in the news)"
+country = "ZM"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"ZmCIRT\" OR Zambia) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-ZW"
+gl = "ZW"
+focus = "National incidents and ZmCIRT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "zm-national-media"
+name = "Zambia media (cyber)"
+country = "ZM"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:lusakatimes.com OR site:diggers.news OR site:znbc.co.zm) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+

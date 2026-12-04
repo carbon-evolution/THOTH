@@ -1,0 +1,18 @@
+# Saint Lucia. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country LC"` before `verified = true`.
+
+[[source]]
+id = "lc-national-media"
+name = "Saint Lucia national media (cyber)"
+country = "LC"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:stluciatimes.com OR site:thevoiceslu.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "St Lucia Times, The Voice"
+every_hours = 6
+verified = false
+

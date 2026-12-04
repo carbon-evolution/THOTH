@@ -1,0 +1,90 @@
+# Brazil. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country BR"` before `verified = true`.
+
+[[source]]
+id = "br-ctir"
+name = "Brazil cyber (in the news)"
+country = "BR"
+language = "pt"
+priority = 2
+kind = "mainstream"
+type = "gnews"
+query = "(\"CTIR Gov\" OR Brasil OR GSI) (ataque hacker OR ransomware OR \"vazamento de dados\" OR ciberataque OR cibersegurança)"
+hl = "pt-BR"
+gl = "BR"
+focus = "National incidents and CTIR Gov / GSI mentions, via news coverage"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "br-certbr"
+name = "CERT.br"
+country = "BR"
+language = "pt"
+priority = 2
+kind = "cert"
+type = "rss"
+url = "https://www.cert.br/rss/certbr-rss.xml"
+focus = "Brazilian national CERT"
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "br-thehack"
+name = "The Hack"
+country = "BR"
+language = "pt"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://thehack.com.br/feed/"
+focus = "Brazilian cyber specialist"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "br-cyber-specialists"
+name = "Brazil cyber specialist media (cyber)"
+country = "BR"
+language = "pt"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(site:cisoadvisor.com.br OR site:securityreport.com.br) (ciberataque OR ransomware OR hacker OR \"vazamento de dados\" OR cibersegurança)"
+hl = "pt-BR"
+gl = "BR"
+focus = "CISO Advisor, Security Report"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "br-tech-media"
+name = "Brazil tech media (cyber)"
+country = "BR"
+language = "pt"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:canaltech.com.br OR site:tecmundo.com.br) (ciberataque OR ransomware OR hacker OR \"vazamento de dados\" OR cibersegurança)"
+hl = "pt-BR"
+gl = "BR"
+focus = "Canaltech, TecMundo"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "br-national-media"
+name = "Brazil national media (cyber)"
+country = "BR"
+language = "pt"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:g1.globo.com OR site:folha.uol.com.br OR site:uol.com.br OR site:estadao.com.br) (ciberataque OR ransomware OR hacker OR \"vazamento de dados\" OR cibersegurança)"
+hl = "pt-BR"
+gl = "BR"
+focus = "G1, Folha, UOL, Estadao"
+every_hours = 3
+verified = true
+

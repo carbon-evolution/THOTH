@@ -1,0 +1,18 @@
+# Haiti. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country HT"` before `verified = true`.
+
+[[source]]
+id = "ht-national-media"
+name = "Haiti national media (cyber)"
+country = "HT"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:ayibopost.com OR site:lenouvelliste.com OR site:metropolehaiti.com) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "AyiboPost, Le Nouvelliste, Radio Tele Metropole"
+every_hours = 6
+verified = true
+

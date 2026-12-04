@@ -1,0 +1,124 @@
+# France.
+
+[[source]]
+id = "fr-certfr"
+name = "CERT-FR (ANSSI)"
+country = "FR"
+language = "fr"
+priority = 1
+kind = "cert"
+type = "rss"
+url = "https://www.cert.ssi.gouv.fr/feed/"
+focus = "Alerts, advisories, threat reports"
+
+[[source]]
+id = "fr-anssi"
+name = "ANSSI"
+country = "FR"
+language = "fr"
+priority = 1
+kind = "gov"
+type = "gnews"
+site = "cyber.gouv.fr"
+focus = "National policy, NIS2 transposition"
+
+[[source]]
+id = "fr-cnil"
+name = "CNIL"
+country = "FR"
+language = "fr"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "cnil.fr"
+focus = "Data breach sanctions, GDPR"
+
+[[source]]
+id = "fr-cybermalveillance"
+name = "Cybermalveillance.gouv.fr"
+country = "FR"
+language = "fr"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "cybermalveillance.gouv.fr"
+focus = "Consumer and SME threats, scams"
+
+[[source]]
+id = "fr-lemagit"
+name = "LeMagIT"
+country = "FR"
+language = "fr"
+priority = 2
+kind = "news"
+type = "gnews"
+site = "lemagit.fr"
+focus = "Enterprise security, ransomware"
+
+[[source]]
+id = "fr-zataz"
+name = "ZATAZ"
+country = "FR"
+language = "fr"
+priority = 2
+kind = "news"
+type = "gnews"
+site = "zataz.com"
+focus = "Breaches and dark web"
+
+[[source]]
+id = "fr-lemonde"
+name = "Le Monde (Pixels/cyber)"
+country = "FR"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "lemonde.fr"
+focus = "Major incidents"
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "fr-journaldunet"
+name = "Journal du Net"
+country = "FR"
+language = "fr"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.journaldunet.com/rss/"
+filter = true
+focus = "French IT and digital economy news"
+verified = true
+
+[[source]]
+id = "fr-tech-media"
+name = "France tech media (cyber)"
+country = "FR"
+language = "fr"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:usine-digitale.fr) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "Technology and IT news, security stories"
+every_hours = 2
+verified = true
+
+[[source]]
+id = "fr-national-media"
+name = "France national media (cyber)"
+country = "FR"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:lefigaro.fr OR site:france24.com) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "National news, cyber and data-breach stories"
+every_hours = 2
+verified = true
+

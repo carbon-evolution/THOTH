@@ -1,0 +1,17 @@
+# Palau. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country PW"` before `verified = true`.
+
+[[source]]
+id = "pw-islandtimes"
+name = "Island Times"
+country = "PW"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.islandtimes.org/feed/"
+filter = true
+focus = "Palau news"
+every_hours = 6
+verified = true
+

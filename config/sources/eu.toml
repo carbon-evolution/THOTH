@@ -1,0 +1,101 @@
+# European Union — EU agencies and EU-level policy.
+
+[[source]]
+id = "eu-enisa"
+name = "ENISA"
+country = "EU"
+language = "en"
+priority = 1
+kind = "gov"
+type = "gnews"
+site = "enisa.europa.eu"
+focus = "Threat landscape, NIS2, certification"
+
+[[source]]
+id = "eu-certeu"
+name = "CERT-EU"
+country = "EU"
+language = "en"
+priority = 1
+kind = "cert"
+type = "gnews"
+site = "cert.europa.eu"
+focus = "Advisories for EU institutions"
+
+[[source]]
+id = "eu-commission"
+name = "European Commission (cyber policy)"
+country = "EU"
+language = "en"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "digital-strategy.ec.europa.eu"
+focus = "Cyber Resilience Act, NIS2, Cybersecurity Act"
+
+[[source]]
+id = "eu-euractiv"
+name = "Euractiv (tech/cyber)"
+country = "EU"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+site = "euractiv.com"
+focus = "EU cyber policy news"
+
+# --- Added 2026-12-03 from the source registry ---
+
+[[source]]
+id = "eu-certeu-rss"
+name = "CERT-EU advisories"
+country = "EU"
+language = "en"
+priority = 1
+kind = "cert"
+type = "rss"
+url = "https://cert.europa.eu/publications/security-advisories-rss"
+focus = "Security advisories (direct feed)"
+verified = true
+
+[[source]]
+id = "eu-europol"
+name = "Europol EC3"
+country = "EU"
+language = "en"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "europol.europa.eu"
+query = "(cybercrime OR cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+focus = "Cybercrime operations, IOCTA"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "eu-eccc"
+name = "European Cybersecurity Competence Centre"
+country = "EU"
+language = "en"
+priority = 3
+kind = "gov"
+type = "gnews"
+site = "cybersecurity-centre.europa.eu"
+query = "*"
+focus = "Research and innovation funding"
+every_hours = 6
+verified = false
+
+[[source]]
+id = "eu-eda"
+name = "European Defence Agency (cyber)"
+country = "EU"
+language = "en"
+priority = 3
+kind = "gov"
+type = "gnews"
+site = "eda.europa.eu"
+query = "(cyber OR cybersecurity OR \"cyber defence\")"
+focus = "Defence cybersecurity"
+every_hours = 6
+verified = true

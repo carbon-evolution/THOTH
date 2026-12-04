@@ -1,0 +1,49 @@
+# Laos. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country LA"` before `verified = true`.
+
+[[source]]
+id = "la-laocert"
+name = "Laos cyber (in the news)"
+country = "LA"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(LaoCERT OR Laos) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and LaoCERT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "la-laotiantimes"
+name = "The Laotian Times"
+country = "LA"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://laotiantimes.com/feed/"
+filter = true
+focus = "Lao English-language news"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "la-media-gnews"
+name = "Laos media (cyber)"
+country = "LA"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:vientianetimes.org.la OR site:kpl.gov.la) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Vientiane Times, KPL"
+every_hours = 6
+verified = true
+

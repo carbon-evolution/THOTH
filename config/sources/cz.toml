@@ -1,0 +1,81 @@
+# Czech Republic. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country CZ"` before `verified = true`.
+
+[[source]]
+id = "cz-nukib"
+name = "NÚKIB"
+country = "CZ"
+language = "en"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "nukib.gov.cz"
+query = "*"
+hl = "cs"
+gl = "CZ"
+focus = "National cyber authority: alerts, guidance, incidents"
+every_hours = 3
+verified = true
+
+[[source]]
+id = "cz-csirtcz"
+name = "CSIRT.CZ (CZ.NIC)"
+country = "CZ"
+language = "en"
+priority = 2
+kind = "cert"
+type = "gnews"
+site = "csirt.cz"
+query = "*"
+hl = "cs"
+gl = "CZ"
+focus = "National cyber authority: alerts, guidance, incidents"
+every_hours = 3
+verified = false
+
+[[source]]
+id = "cz-cesnet"
+name = "CESNET CSIRT"
+country = "CZ"
+language = "en"
+priority = 3
+kind = "research"
+type = "gnews"
+site = "cesnet.cz"
+query = "(cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+focus = "Independent research institute"
+every_hours = 6
+verified = false
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "cz-gn-tech"
+name = "Czechia tech media (cyber)"
+country = "CZ"
+language = "cs"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:root.cz OR site:lupa.cz) (\"kybernetický útok\" OR ransomware OR hackeři OR \"únik dat\" OR kyberbezpečnost)"
+hl = "cs"
+gl = "CZ"
+focus = "Technology outlets: root.cz, lupa.cz"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "cz-gn-mainstream"
+name = "Czechia national media (cyber)"
+country = "CZ"
+language = "cs"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:ct24.ceskatelevize.cz OR site:seznamzpravy.cz OR site:idnes.cz) (\"kybernetický útok\" OR ransomware OR hackeři OR \"únik dat\" OR kyberbezpečnost)"
+hl = "cs"
+gl = "CZ"
+focus = "National news outlets: ct24.ceskatelevize.cz, seznamzpravy.cz, idnes.cz"
+every_hours = 6
+verified = true
+

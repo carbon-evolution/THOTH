@@ -1,0 +1,51 @@
+# Romania. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country RO"` before `verified = true`.
+
+[[source]]
+id = "ro-dnsc"
+name = "DNSC Romania"
+country = "RO"
+language = "en"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "dnsc.ro"
+query = "*"
+hl = "ro"
+gl = "RO"
+focus = "National cyber authority: alerts, guidance, incidents"
+every_hours = 3
+verified = false
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "ro-gn-tech"
+name = "Romania tech media (cyber)"
+country = "RO"
+language = "ro"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:go4it.ro) (\"atac cibernetic\" OR hackeri OR ransomware OR \"scurgere de date\" OR \"securitate cibernetică\")"
+hl = "ro"
+gl = "RO"
+focus = "Technology outlets: go4it.ro"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "ro-gn-mainstream"
+name = "Romania national media (cyber)"
+country = "RO"
+language = "ro"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:digi24.ro OR site:hotnews.ro OR site:adevarul.ro) (\"atac cibernetic\" OR hackeri OR ransomware OR \"scurgere de date\" OR \"securitate cibernetică\")"
+hl = "ro"
+gl = "RO"
+focus = "National news outlets: digi24.ro, hotnews.ro, adevarul.ro"
+every_hours = 6
+verified = true
+

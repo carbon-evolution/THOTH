@@ -1,0 +1,168 @@
+# Australia. Sources are verified with `make check ARGS="--country AU"` before `verified = true`.
+
+[[source]]
+id = "au-acsc"
+name = "ASD's ACSC (cyber.gov.au)"
+country = "AU"
+language = "en"
+priority = 1
+kind = "gov"
+type = "gnews"
+site = "cyber.gov.au"
+query = "*"
+hl = "en-AU"
+gl = "AU"
+focus = "Alerts, advisories, Essential Eight"
+verified = true
+
+[[source]]
+id = "au-oaic"
+name = "OAIC (privacy regulator)"
+country = "AU"
+language = "en"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "oaic.gov.au"
+hl = "en-AU"
+gl = "AU"
+focus = "Notifiable Data Breaches, enforcement"
+verified = true
+
+[[source]]
+id = "au-itnews"
+name = "iTnews Security"
+country = "AU"
+language = "en"
+priority = 2
+kind = "news"
+type = "rss"
+url = "https://www.itnews.com.au/RSS/rss.ashx?type=Category&ID=Security"
+filter = true
+focus = "Australian enterprise security news"
+verified = true
+
+[[source]]
+id = "au-cyberdaily"
+name = "Cyber Daily"
+country = "AU"
+language = "en"
+priority = 2
+kind = "news"
+type = "gnews"
+site = "cyberdaily.au"
+query = "*"
+hl = "en-AU"
+gl = "AU"
+focus = "Australian cyber news"
+verified = true
+
+[[source]]
+id = "au-innovationaus"
+name = "InnovationAus"
+country = "AU"
+language = "en"
+priority = 2
+kind = "news"
+type = "gnews"
+site = "innovationaus.com"
+hl = "en-AU"
+gl = "AU"
+focus = "Cyber policy, SOCI Act, government"
+verified = true
+
+[[source]]
+id = "au-abc"
+name = "ABC News (Just In)"
+country = "AU"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.abc.net.au/news/feed/2942460/rss.xml"
+focus = "National news, filtered to cyber"
+verified = true
+
+# --- Added 2026-12-03 from the source registry ---
+
+[[source]]
+id = "au-acsc-rss"
+name = "ACSC alerts and advisories"
+country = "AU"
+language = "en"
+priority = 1
+kind = "gov"
+type = "rss"
+url = "https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/feed"
+focus = "Alerts and advisories (direct feed)"
+enabled = false   # check failed 2026-12-03: TimeoutError: The read operation timed out
+verified = false
+
+[[source]]
+id = "au-auscert"
+name = "AusCERT"
+country = "AU"
+language = "en"
+priority = 2
+kind = "cert"
+type = "gnews"
+site = "auscert.org.au"
+query = "*"
+focus = "Security bulletins, member alerts"
+verified = true
+
+[[source]]
+id = "au-asd"
+name = "Australian Signals Directorate"
+country = "AU"
+language = "en"
+priority = 2
+kind = "gov"
+type = "gnews"
+site = "asd.gov.au"
+query = "*"
+focus = "ASD releases, cyber threat report"
+verified = false
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "au-itwire"
+name = "ITWire"
+country = "AU"
+language = "en"
+priority = 3
+kind = "tech"
+type = "rss"
+url = "https://www.itwire.com/feed"
+filter = true
+focus = "Australian IT news"
+verified = true
+
+[[source]]
+id = "au-guardian"
+name = "Guardian Australia"
+country = "AU"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "rss"
+url = "https://www.theguardian.com/australia-news/rss"
+filter = true
+focus = "Australia news"
+verified = true
+
+# --- From CFIR (foreigninterference.org) and the outlets it cites, added 2026-12-06 ---
+[[source]]
+id = "au-aspi-strategist"
+name = "ASPI The Strategist"
+country = "AU"
+language = "en"
+priority = 3
+kind = "research"
+type = "rss"
+url = "https://www.aspistrategist.org.au/feed/"
+filter = true
+every_hours = 6
+focus = "Australian Strategic Policy Institute: cyber, critical infrastructure, foreign interference, Indo-Pacific tech policy"
+verified = true

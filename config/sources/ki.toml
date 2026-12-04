@@ -1,0 +1,35 @@
+# Kiribati. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country KI"` before `verified = true`.
+
+[[source]]
+id = "ki-gov"
+name = "Kiribati cyber (in the news)"
+country = "KI"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Kiribati) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and Kiribati mentions, via news coverage"
+every_hours = 6
+verified = false
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "ki-independent"
+name = "Kiribati Independent (cyber)"
+country = "KI"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:kiribatiindependent.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Kiribati news"
+every_hours = 6
+verified = false
+

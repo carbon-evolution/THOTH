@@ -1,0 +1,16 @@
+# Malay (Bahasa Melayu): Malaysia. The first two terms of each attack topic build Google News queries.
+cyberattack   = ["serangan siber", "penggodam", "digodam", "godam", "pencerobohan siber", "serangan DDoS", "penggodaman", "jenayah siber", "penjenayah siber"]
+ransomware    = ["perisian tebusan", "ransomware", "wang tebusan"]
+breach        = ["kebocoran data", "ketirisan data", "data peribadi bocor", "bocor", "web gelap", "pencerobohan data"]
+vulnerability = ["kelemahan keselamatan", "kerentanan", "tampalan keselamatan", "kemas kini keselamatan", "kerentanan sifar hari"]
+malware       = ["perisian hasad", "malware", "APK palsu", "aplikasi palsu", "trojan"]
+cloud         = ["keselamatan awan", "pengkomputeran awan"]
+identity      = ["pengesahan dua faktor", "pengesahan", "pengambilalihan akaun", "kata laluan"]
+ot            = ["infrastruktur maklumat kritikal", "prasarana kritikal", "sistem kawalan industri"]
+ai            = ["deepfake", "kecerdasan buatan", "AI generatif"]
+network       = ["keselamatan siber", "tembok api", "firewall", "keselamatan maklumat", "pertahanan siber"]
+regulation    = ["Akta Keselamatan Siber", "Akta Perlindungan Data Peribadi", "PDPA", "NACSA", "garis panduan"]
+fraud         = ["penipuan dalam talian", "penipuan siber", "pancingan data", "scam", "sindiket penipuan", "penipuan", "akaun keldai"]
+
+# Everyday words: they tag a topic but cannot on their own make a mainstream story cyber news.
+_ambiguous = ["bocor", "godam", "pengesahan", "kata laluan", "penipuan", "garis panduan", "kecerdasan buatan", "wang tebusan", "aplikasi palsu"]

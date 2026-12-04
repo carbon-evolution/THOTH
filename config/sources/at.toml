@@ -1,0 +1,47 @@
+# Austria. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country AT"` before `verified = true`.
+
+[[source]]
+id = "at-certat"
+name = "CERT.at"
+country = "AT"
+language = "de"
+priority = 2
+kind = "cert"
+type = "rss"
+url = "https://cert.at/cert-at.de.all.rss_2.0.xml"
+focus = "National CERT advisories and warnings"
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "at-tech-media"
+name = "Austria tech media (cyber)"
+country = "AT"
+language = "de"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:futurezone.at OR site:computerwelt.at) (Cyberangriff OR Ransomware OR Hackerangriff OR Datenleck OR Sicherheitslücke)"
+hl = "de"
+gl = "AT"
+focus = "Technology and IT news, security stories"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "at-national-media"
+name = "Austria national media (cyber)"
+country = "AT"
+language = "de"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:orf.at OR site:derstandard.at OR site:diepresse.com) (Cyberangriff OR Ransomware OR Hackerangriff OR Datenleck OR Sicherheitslücke)"
+hl = "de"
+gl = "AT"
+focus = "National news, cyber and data-breach stories"
+every_hours = 6
+verified = true
+

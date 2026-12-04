@@ -1,0 +1,50 @@
+# Mozambique. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country MZ"` before `verified = true`.
+
+[[source]]
+id = "mz-csirt"
+name = "Mozambique cyber (in the news)"
+country = "MZ"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"MZ CSIRT\" OR Moçambique OR Mozambique) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and MZ CSIRT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "mz-club"
+name = "Club of Mozambique (cyber)"
+country = "MZ"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:clubofmozambique.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "mz-national-media"
+name = "Mozambique media PT (cyber)"
+country = "MZ"
+language = "pt"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:cartamz.com OR site:opais.co.mz) (ciberataque OR ransomware OR hacker OR \"vazamento de dados\" OR cibersegurança)"
+hl = "pt-PT"
+gl = "PT"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+

@@ -1,0 +1,50 @@
+# Georgia. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country GE"` before `verified = true`.
+
+[[source]]
+id = "ge-cert"
+name = "Georgia cyber (in the news)"
+country = "GE"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Georgia Tbilisi OR \"Georgian government\") (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and CERT.GOV.GE / DEA mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "ge-gn-tech"
+name = "Georgia tech media (cyber)"
+country = "GE"
+language = "ka"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:marketer.ge OR site:commersant.ge) (კიბერშეტევა OR ჰაკერები OR ransomware OR cyberattack OR hackers)"
+hl = "ka"
+gl = "GE"
+focus = "Technology outlets: marketer.ge, commersant.ge"
+every_hours = 6
+verified = false
+
+[[source]]
+id = "ge-gn-mainstream"
+name = "Georgia national media (cyber)"
+country = "GE"
+language = "ka"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:civil.ge OR site:netgazeti.ge) (კიბერშეტევა OR ჰაკერები OR ransomware OR cyberattack OR hackers)"
+hl = "ka"
+gl = "GE"
+focus = "National news outlets: civil.ge, netgazeti.ge"
+every_hours = 6
+verified = false
+

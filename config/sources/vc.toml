@@ -1,0 +1,18 @@
+# Saint Vincent and the Grenadines. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country VC"` before `verified = true`.
+
+[[source]]
+id = "vc-national-media"
+name = "Saint Vincent and the Grenadines national media (cyber)"
+country = "VC"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:searchlight.vc OR site:iwnsvg.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Searchlight, iWitness News"
+every_hours = 6
+verified = false
+

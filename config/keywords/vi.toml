@@ -1,0 +1,15 @@
+# Vietnamese.
+cyberattack   = ["tấn công mạng", "tin tặc", "hacker", "xâm nhập trái phép", "tấn công DDoS", "APT", "tội phạm mạng"]
+ransomware    = ["mã độc tống tiền", "ransomware", "tống tiền"]
+breach        = ["lộ lọt dữ liệu", "rò rỉ dữ liệu", "lộ dữ liệu", "đánh cắp dữ liệu", "rao bán dữ liệu", "rò rỉ thông tin cá nhân"]
+vulnerability = ["lỗ hổng bảo mật", "lỗ hổng", "bản vá", "CVE", "lỗ hổng zero-day"]
+malware       = ["mã độc", "phần mềm độc hại", "botnet", "trojan"]
+cloud         = ["bảo mật đám mây", "điện toán đám mây"]
+identity      = ["xác thực đa yếu tố", "xác thực", "chiếm đoạt tài khoản", "mật khẩu"]
+ot            = ["hệ thống điều khiển công nghiệp", "hạ tầng trọng yếu", "hệ thống thông tin quan trọng", "SCADA"]
+ai            = ["deepfake", "AI tạo sinh", "trí tuệ nhân tạo"]
+network       = ["an ninh mạng", "an toàn thông tin", "tường lửa", "bảo mật thông tin"]
+regulation    = ["Luật An ninh mạng", "Luật Bảo vệ dữ liệu cá nhân", "Nghị định 13", "hướng dẫn"]
+fraud         = ["lừa đảo trực tuyến", "lừa đảo qua mạng", "lừa đảo", "giả mạo", "chiếm đoạt tài sản"]
+
+_ambiguous = ["lỗ hổng", "tống tiền", "xác thực", "mật khẩu", "lừa đảo", "giả mạo", "chiếm đoạt tài sản", "trí tuệ nhân tạo", "hướng dẫn"]

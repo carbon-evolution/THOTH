@@ -1,0 +1,15 @@
+# Indonesian (Bahasa Indonesia).
+cyberattack   = ["serangan siber", "peretas", "peretasan", "diretas", "hacker", "serangan DDoS", "serangan rantai pasok", "kejahatan siber", "penjahat siber"]
+ransomware    = ["ransomware", "tebusan", "Brain Cipher"]
+breach        = ["kebocoran data", "data bocor", "kebocoran", "bocor", "dijual di dark web", "pencurian data"]
+vulnerability = ["celah keamanan", "kerentanan", "pembaruan keamanan", "tambalan keamanan", "kerentanan zero-day"]
+malware       = ["malware", "perangkat lunak berbahaya", "file APK", "virus komputer", "trojan"]
+cloud         = ["keamanan cloud", "komputasi awan", "PDN"]
+identity      = ["autentikasi dua faktor", "autentikasi", "pengambilalihan akun", "kata sandi"]
+ot            = ["infrastruktur informasi vital", "infrastruktur kritis", "sistem kendali industri"]
+ai            = ["deepfake", "kecerdasan buatan", "AI generatif"]
+network       = ["keamanan siber", "firewall", "zero trust", "keamanan informasi", "pertahanan siber"]
+regulation    = ["UU PDP", "Pelindungan Data Pribadi", "UU ITE", "BSSN", "Komdigi", "pedoman"]
+fraud         = ["penipuan online", "penipuan daring", "phishing", "rekayasa sosial", "penipuan", "judi online"]
+
+_ambiguous = ["bocor", "kebocoran", "tebusan", "autentikasi", "kata sandi", "penipuan", "pedoman", "kecerdasan buatan", "judi online", "PDN"]

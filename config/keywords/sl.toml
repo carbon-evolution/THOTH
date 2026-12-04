@@ -1,0 +1,19 @@
+# Slovenian (Slovenia). Added 2026-12-03 from the keyword dictionary.
+cyberattack   = ["kibernetski napad", "kibernetski napadi", "kibernetskega napada", "hekerski napad", "napad DDoS", "DDoS", "kibernetska vohunjenje", "kibernetska vojna", "hekerji", "APT"]
+ransomware    = ["ransomware", "izsiljevalski program", "izsiljevalska programska oprema", "izsiljevalski virus", "izsiljevalsko programje"]
+breach        = ["uhajanje podatkov", "kraja podatkov", "vdor v podatke", "kršitev varstva osebnih podatkov", "puščanje podatkov", "temni splet", "dark web"]
+vulnerability = ["varnostna ranljivost", "ranljivost", "ranljivosti", "zero-day", "varnostna luknja", "varnostna posodobitev", "kritična ranljivost"]
+malware       = ["zlonamerna programska oprema", "zlonamerna koda", "zlonamerni program", "trojanski konj", "botnet", "backdoor", "stranska vrata", "malware"]
+cloud         = ["varnost v oblaku", "varnost oblaka", "napačna konfiguracija", "AWS", "Azure"]
+identity      = ["kraja identitete", "kraja osebnih podatkov", "dvofaktorska avtentikacija", "dvostopenjsko preverjanje", "ukradeni dostopni podatki", "MFA"]
+ot            = ["kritična infrastruktura", "industrijski nadzorni sistemi", "SCADA", "ICS", "OT varnost", "kritične infrastrukture"]
+ai            = ["deepfake", "prompt injection", "varnost umetne inteligence", "globoki ponaredki"]
+network       = ["kibernetska varnost", "informacijska varnost", "kibernetska obramba", "omrežna varnost", "požarni zid", "firewall", "zero trust", "VPN"]
+regulation    = ["GDPR", "Informacijski pooblaščenec", "varstvo osebnih podatkov", "NIS2", "zakon o informacijski varnosti", "SI-CERT"]
+fraud         = ["phishing", "spletna prevara", "telefonska prevara", "socialni inženiring", "smishing", "vishing", "goljufija"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["ranljivost", "ranljivosti", "požarni zid", "stranska vrata", "goljufija", "spletna prevara", "hekerji"]
+
+# unsure: "kibernetska vohunjenje" grammar; "globoki ponaredki" deepfake rendering; "ribarjenje" also means fishing.

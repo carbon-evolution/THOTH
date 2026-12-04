@@ -1,0 +1,33 @@
+# North Macedonia. Local media added 2026-12-03 from the country catalogue.
+# Sources are verified with `make check ARGS="--country MK"` before `verified = true`.
+
+[[source]]
+id = "mk-gn-tech"
+name = "North Macedonia tech media (cyber)"
+country = "MK"
+language = "mk"
+priority = 3
+kind = "tech"
+type = "gnews"
+query = "(site:it.mk) (\"кибернетички напад\" OR хакери OR ransomware OR \"истекување на податоци\")"
+hl = "mk"
+gl = "MK"
+focus = "Technology outlets: it.mk"
+every_hours = 6
+verified = false
+
+[[source]]
+id = "mk-gn-mainstream"
+name = "North Macedonia national media (cyber)"
+country = "MK"
+language = "mk"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:sdk.mk OR site:telma.com.mk) (\"кибернетички напад\" OR хакери OR ransomware OR \"истекување на податоци\")"
+hl = "mk"
+gl = "MK"
+focus = "National news outlets: sdk.mk, telma.com.mk"
+every_hours = 6
+verified = false
+

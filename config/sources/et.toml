@@ -1,0 +1,35 @@
+# Ethiopia. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country ET"` before `verified = true`.
+
+[[source]]
+id = "et-insa"
+name = "Ethiopia cyber (in the news)"
+country = "ET"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"INSA\" OR Ethiopia) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and INSA / ETHIO-CERT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "et-national-media"
+name = "Ethiopia media (cyber)"
+country = "ET"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:addisstandard.com OR site:capitalethiopia.com OR site:thereporterethiopia.com) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-ET"
+gl = "ET"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+

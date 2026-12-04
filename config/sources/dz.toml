@@ -1,0 +1,50 @@
+# Algeria. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country DZ"` before `verified = true`.
+
+[[source]]
+id = "dz-cert"
+name = "Algeria cyber (in the news)"
+country = "DZ"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(\"DZ-CERT\" OR Algérie OR Algeria) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "National incidents and DZ-CERT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "dz-national-media"
+name = "Algeria national media FR (cyber)"
+country = "DZ"
+language = "fr"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:tsa-algerie.com OR site:elwatan-dz.com OR site:algerie360.com) (cyberattaque OR rançongiciel OR ransomware OR piratage OR \"fuite de données\" OR cybersécurité)"
+hl = "fr"
+gl = "FR"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+
+[[source]]
+id = "dz-echorouk"
+name = "Echorouk (cyber)"
+country = "DZ"
+language = "ar"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:echoroukonline.com) (\"هجوم سيبراني\" OR اختراق OR \"الأمن السيبراني\" OR قراصنة OR ransomware)"
+hl = "ar"
+gl = "EG"
+focus = "National and local news on cyber incidents"
+every_hours = 6
+verified = true
+

@@ -1,0 +1,35 @@
+# Kyrgyzstan. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country KG"` before `verified = true`.
+
+[[source]]
+id = "kg-cert"
+name = "Kyrgyzstan cyber (in the news)"
+country = "KG"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Kyrgyzstan) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and Kyrgyzstan national CERT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "kg-media"
+name = "Kyrgyzstan media (cyber)"
+country = "KG"
+language = "ru"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:akchabar.kg OR site:kaktus.media OR site:kabar.kg) (кибератака OR хакеры OR \"утечка данных\" OR вымогатель OR ransomware)"
+hl = "ru"
+gl = "RU"
+focus = "Akchabar (IT and business), Kaktus.media, Kabar (state news agency)"
+every_hours = 6
+verified = true
+

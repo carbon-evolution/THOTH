@@ -1,0 +1,35 @@
+# Maldives. Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country MV"` before `verified = true`.
+
+[[source]]
+id = "mv-cert"
+name = "Maldives cyber (in the news)"
+country = "MV"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(Maldives) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "National incidents and Maldives national CERT mentions, via news coverage"
+every_hours = 6
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "mv-media-gnews"
+name = "Maldives media (cyber)"
+country = "MV"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:edition.mv OR site:sun.mv OR site:mihaaru.com OR site:psmnews.mv) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "The Edition, Sun Online, Mihaaru, PSM News"
+every_hours = 6
+verified = true
+

@@ -1,0 +1,48 @@
+# Asia-Pacific (regional). Added 2026-12-03 from the source registry.
+# Sources are verified with `make check ARGS="--country XP"` before `verified = true`.
+
+[[source]]
+id = "xp-apcert"
+name = "APCERT (in the news)"
+country = "XP"
+language = "en"
+priority = 3
+kind = "cert"
+type = "gnews"
+query = "(APCERT OR \"Asia Pacific Computer Emergency Response Team\") (cyber OR CERT OR drill OR incident)"
+hl = "en-US"
+gl = "US"
+focus = "APCERT drills, annual reports, member alerts"
+every_hours = 6
+verified = false
+
+[[source]]
+id = "xp-apnic"
+name = "APNIC Blog (security)"
+country = "XP"
+language = "en"
+priority = 3
+kind = "community"
+type = "rss"
+url = "https://blog.apnic.net/feed/"
+filter = true
+focus = "Internet infrastructure security in APAC"
+verified = true
+
+# --- Local media, added 2026-12-03 (country catalogue) ---
+
+[[source]]
+id = "xp-pina"
+name = "Pacific Islands News Association (cyber)"
+country = "XP"
+language = "en"
+priority = 3
+kind = "mainstream"
+type = "gnews"
+query = "(site:pina.com.fj) (cyberattack OR ransomware OR \"data breach\" OR hackers OR hacked OR cybersecurity OR malware)"
+hl = "en-US"
+gl = "US"
+focus = "Pacific regional media group"
+every_hours = 6
+verified = true
+

@@ -1,0 +1,17 @@
+# Italian (Italy, Switzerland). Added 2026-12-03 from the keyword dictionary.
+cyberattack   = ["attacco hacker", "attacco informatico", "attacco DDoS", "cyberattacco", "cyberattacchi", "spionaggio informatico", "hacker", "APT", "criminalità informatica", "crimine informatico", "cybercriminali", "cybercrimine"]
+ransomware    = ["ransomware", "richiesta di riscatto", "riscatto", "estorsione"]
+breach        = ["violazione dei dati", "fuga di dati", "furto di dati", "dati rubati", "dark web"]
+vulnerability = ["vulnerabilità", "falla di sicurezza", "vulnerabilità zero-day", "zero-day", "aggiornamento di sicurezza", "CVE"]
+malware       = ["malware", "software malevolo", "trojan", "botnet", "virus informatico", "spyware"]
+cloud         = ["sicurezza del cloud", "sicurezza cloud", "configurazione errata"]
+identity      = ["autenticazione", "furto di identità", "credenziali", "account privilegiati"]
+ot            = ["infrastrutture critiche", "infrastruttura critica", "sistemi di controllo industriale", "sicurezza OT"]
+ai            = ["sicurezza dell'IA", "iniezione di prompt", "deepfake"]
+network       = ["cybersicurezza", "sicurezza informatica", "sicurezza delle informazioni", "sicurezza della rete", "ACN"]
+regulation    = ["NIS2", "GDPR", "Garante per la privacy", "Agenzia per la cybersicurezza nazionale", "protezione dei dati", "perimetro di sicurezza nazionale cibernetica"]
+fraud         = ["phishing", "ingegneria sociale", "truffa", "frode informatica", "smishing", "truffa online"]
+
+# Terms with an everyday meaning: they still tag a topic but cannot on their own make a
+# mainstream story count as cyber news.
+_ambiguous = ["riscatto", "estorsione", "truffa", "credenziali", "autenticazione", "protezione dei dati", "configurazione errata"]
