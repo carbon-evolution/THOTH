@@ -1,6 +1,6 @@
 # English (US, UK, Singapore, Israel, Malaysia, Philippines, India, Australia, international). Extended 2026-12-03 from the keyword dictionary.
 cyberattack   = ["cyberattack", "cyber attack", "cyber-attack", "hackers", "hacked", "APT", "intrusion", "DDoS", "state-sponsored", "nation-state", "threat actor", "espionage", "hacking", "cyber warfare", "IOC", "TTP", "MITRE ATT&CK", "C2", "command and control", "supply-chain attack", "software supply chain", "dependency confusion", "typosquatting", "cybercrime", "cybercrimes", "cyber crime", "cyber-crime", "cybercriminal", "cybercriminals"]
-ransomware    = ["ransomware", "ransom", "extortion", "LockBit", "Akira", "Qilin", "BlackCat", "Cl0p"]
+ransomware    = ["ransomware", "ransom", "extortion", "LockBit", "Akira", "Qilin", "BlackCat", "Cl0p", "published a new victim", "leak site"]
 breach        = ["data breach", "breach", "data leak", "leaked", "exposed data", "dark web", "stolen data", "third-party breach"]
 vulnerability = ["vulnerability", "vulnerabilities", "CVE", "zero-day", "0-day", "patch", "exploited", "KEV", "RCE", "remote code execution", "CVSS", "NVD", "LPE", "SQL injection", "XSS", "SSRF", "security flaw"]
 malware       = ["malware", "trojan", "backdoor", "botnet", "infostealer", "spyware", "wiper", "loader", "QakBot", "Emotet", "rootkit", "RAT"]

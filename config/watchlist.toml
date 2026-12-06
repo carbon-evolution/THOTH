@@ -12670,7 +12670,8 @@ id = "ae-landmark-group"
 name = "Landmark Group"
 country = "AE"
 sector = "Retail"
-aliases = ["Landmark Group", "Shukran loyalty", "Shukran rewards", "مجموعة لاندمارك"]
+aliases = ["Landmark Group", "Shukran loyalty", "Shukran rewards", "Shukran members", "Shukran data", "Shukran breach",
+           "Shukran programme", "Shukran program", "Shukran app", "مجموعة لاندمارك"]
 
 [[entity]]
 id = "ae-investbank"

@@ -1,6 +1,6 @@
 [project]
 name = "cybernews"
-version = "0.2.0"
+version = "1.0.0"
 description = "THOTH, Threat Horizon Observation & Tracking Hub: multilingual cybersecurity news collector, database and dashboard"
 requires-python = ">=3.11"
 dependencies = [

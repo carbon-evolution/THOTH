@@ -428,6 +428,12 @@ GAP = timedelta(days=4)  # reports further apart than this start a new incident
 MAX_INCIDENTS = 40  # cards; the 3D view draws the first INC_LANES (app.js) of them
 CONFIRMED = re.compile(r"證實|证实|確認|确认|首度回應|回應|回应|聲明|声明|発表|認め|확인|confirm|acknowledg|xác nhận|confirmó|"
                        r"confirma|bestätigt|επιβεβαιώνει|potwierdz|подтверд", re.I)
+# A listed company disclosing its own incident (often relayed from a stock-exchange notice by one business outlet):
+# one report is enough to list it, at "reported" confidence.
+DISCLOSED = re.compile(r"\breports?\b|disclos|announc|notif|confirm|acknowledg|says|said|"
+                       r"يعلن|تعلن|أعلن|يكشف|تكشف|إفصاح|أفصح|تؤكد|يؤكد|açıkla|duyurdu|doğruladı|"
+                       r"מודיע|הודיע|发布公告|公告|發布重訊|重訊|適時開示|공시", re.I)
+LEAK_SITE = "ransomware_intelligence"  # source intel of leak-site trackers (ransomware.live)
 CLAIMED = re.compile(r"聲稱|声称|宣稱|宣称|揚言|嗆|暗網|暗网|claim|threat|dark web|leak site|主張|주장|tuyên bố|reivindic", re.I)
 
 
@@ -450,6 +456,8 @@ def _confidence(rows: list[dict]) -> tuple[str, str]:
         return "confirmed", "Company confirmed (per press reports)"
     if len(outlets) >= 3 and press:
         return "corroborated", f"Corroborated by {len(outlets)} outlets incl. security press"
+    if any(r["source_intel"] == LEAK_SITE for r in rows):
+        return "claimed", "Posted on a ransomware leak site, not confirmed yet"
     if any(CLAIMED.search(r["title"]) for r in rows):
         return "claimed", "Attacker claim, not confirmed yet"
     return "reported", "Single or few reports"
@@ -504,7 +512,14 @@ def watch(c, p: dict) -> dict:
             if level != "filing" and not any(about_attack(r) for r in g):
                 continue  # fraud-awareness, patch news, CERT advisories or a passing mention are not an incident there
             named = eid.startswith("filer:") or eid in _matcher().find(g[0]["title"])
-            if len(outlets) < 2 and not (level in ("filing", "official") and named):
+            # one report is enough for a leak-site post naming the company, or a listed company disclosing its own
+            # incident (e.g. Argaam relaying a Tadawul notice)
+            single = any(about_attack(r) and VICTIM.search(r["title"]) and
+                         (r["source_intel"] == LEAK_SITE or (ents[eid].get("ticker") and DISCLOSED.search(r["title"])))
+                         for r in g)
+            if single and level == "reported" and len(outlets) < 2:
+                why = "Single report: listed company disclosed it"
+            if len(outlets) < 2 and not (level in ("filing", "official") and named) and not single:
                 continue  # one passing mention (e.g. a CERT daily digest) is not an incident yet
             # one entry per outlet, best first: lower tier, then English, then score
             home = ents[eid].get("country")  # prefer the company's local outlets: they break and follow the story first
@@ -522,7 +537,7 @@ def watch(c, p: dict) -> dict:
                                 "about_attack": about_attack(r)})
             if level not in ("filing", "official") and not any(x["about_attack"] and VICTIM.search(x["title"]) for x in sources):
                 continue  # commentary or defence stories that name the company: nothing happened to it
-            if level not in ("filing", "official") and sum(x["about_attack"] for x in sources) < 2:
+            if level not in ("filing", "official") and sum(x["about_attack"] for x in sources) < 2 and not single:
                 continue  # press only: at least two outlets must report an attack (not a product story naming the company)
             # headline: a report about the attack itself (not a patch advisory that names the company), from a
             # trusted source, naming the company early in the title

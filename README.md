@@ -15,19 +15,151 @@ about the same company into incidents, so you can see a breach spreading across 
 
 It runs entirely on your own machine as a Docker Compose stack. It needs no cloud account, and API keys are optional.
 
-## What it shows
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.13-3776AB.svg">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-API-009688.svg">
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-17-336791.svg">
+  <img alt="Redis" src="https://img.shields.io/badge/Redis-7-DC382D.svg">
+  <img alt="Docker Compose" src="https://img.shields.io/badge/Docker-Compose-2496ED.svg">
+  <img alt="Languages" src="https://img.shields.io/badge/languages-49-8A2BE2.svg">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green.svg"></a>
+  <a href="https://github.com/carbon-evolution/THOTH/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/carbon-evolution/THOTH/actions/workflows/ci.yml/badge.svg"></a>
+</p>
 
-| Section | What it answers |
+### What makes THOTH different?
+
+- **🌍 Local-language first:** sources are read in their own language (Korean, Japanese, Arabic, Hindi, Persian,
+  Portuguese and 43 more), so a breach shows up when the local press breaks it, not days later in English.
+- **🏢 Company incidents, not just headlines:** reports that name the same watched company are grouped into one
+  incident, ranked by how trustworthy the best source is (stock-exchange filing → CERT → security press → national media).
+- **🩹 Patch-first CVE view:** CVEs in the news are ranked by exploitation (CISA KEV), ransomware use and CVSS, and
+  mapped to the vendor and the vendor's home country.
+- **🔒 Private by design:** it runs on your own machine. No cloud account, no tracking, no third-party scripts or CDNs.
+  API keys are optional.
+
+## 📸 Dashboard tour
+
+Every section reacts to the filters at the top: **time window** (24 h, 7 d, 30 d, 90 d), **region tabs** (World, APAC,
+Europe, Americas, Middle East, Africa, International), **country**, **topic**, **source type**, **intelligence
+category**, **priority**, **severity** and a **free-text search** that works in any language. The filters are kept in
+the URL, so you can bookmark or share a view.
+
+### 1. Header, filters, KPIs and the 3D globe
+
+![THOTH overview: region tabs, filter bar, KPI tiles, country list and the 3D threat globe](docs/screenshots/overview.png)
+
+* **KPI tiles:** total articles in the window (with the change against the previous window and a sparkline),
+  **critical** stories (exploited CVEs, CVSS 9+ or score 11+), **high-priority** stories, **exploited CVEs in the
+  news** (listed in CISA KEV), how many **countries** are reporting, and **source health** (healthy feeds out of all
+  enabled feeds).
+* **Countries:** every country ranked by stories, with a red badge for its critical count. Click a country to filter
+  the whole dashboard to it.
+* **Global threat picture:** a 3D globe you can drag. Countries glow by volume, and arcs join countries that report the
+  same CVE or the same story. The dials underneath split the window into medium, high and critical stories.
+
+**Use it to:** see at a glance where the cyber news is coming from today and how much of it matters.
+
+### 2. Watchlist incidents
+
+![Watchlist incidents in 3D: one lane per company, beads for each report on a time axis](docs/screenshots/watchlist.png)
+
+The **3D view** draws one lane per incident at a watched company (about 2,000 companies in `config/watchlist.toml`,
+from Taiwan, Japan, Korea and the rest of APAC to Europe, the Americas and the Middle East). Every report is a bead on
+a time axis that starts at the first report, coloured by source tier: official or filing, security press, tech
+media, national media. You can see how fast a breach spread and who broke it. Click a company to open its card on the
+right: headline, number of reports, outlets, languages and countries, the outlets grouped by tier, and the topics.
+
+![Watchlist incidents as cards, filtered to the Middle East](docs/screenshots/watchlist-cards.png)
+
+The **Cards view** (here filtered to the Middle East) lists every incident with its **confidence badge**:
+
+| Badge | Meaning |
 |---|---|
-| **KPIs** | How many stories, how many critical, which exploited CVEs are in the news, how healthy the sources are |
-| **Countries + 3D globe** | Where the news is coming from. Click any country to filter the whole dashboard to it |
-| **Watchlist incidents (3D)** | Which watched companies are under attack, how fast the story spread, how confirmed it is (stock-exchange filing → CERT → press → national media) |
-| **CVEs in the news (3D)** | Which vulnerabilities to patch first (exploited → CVSS 9+ → 7+), who makes the product and where the vendor is based |
-| **Topics, keywords, timeline** | What kind of threats are trending (ransomware, breaches, fraud, OT…) and in which language |
-| **News feed** | Every story with source, language, topics, CVEs and a translate link |
-| **Source health** | Which feeds are working, failing or quiet, by region, type or intelligence category |
+| ✓✓ Filing / official | The company filed it with a stock exchange or regulator (Taiwan MOPS, US SEC 8-K, Korea DART), or a CERT or government reported it |
+| ✓ Company confirmed | The company confirmed it, per press reports |
+| ≈ Corroborated | Three or more outlets, including security press |
+| ? Claimed | An attacker claim: a ransomware leak-site post or a "hackers claim" story, not confirmed yet |
+| · Reported | Few reports so far, or a single report of a listed company disclosing an incident |
 
-> A section-by-section tour with screenshots will be added here.
+"Also in …'s news" lists foreign companies whose incidents the selected region's media covered, so local coverage of
+a foreign breach does not look like a local incident.
+
+**Use it to:** know which customers, suppliers or peers are under attack, and how sure you can be.
+
+### 3. CVEs in the news
+
+![CVEs in the news: 3D rings by severity, vendor-country wedges and a patch-first list](docs/screenshots/cves.png)
+
+* **Tiles:** CVEs exploited in the wild, used by ransomware, critical but not yet exploited, new in the last 48 hours,
+  and all CVEs mentioned in the news.
+* **Vendor based in:** chips filter by the vendor's home country (or open source).
+* **3D view:** the inner ring holds CVEs exploited in the wild (CISA KEV), then CVSS 9+, then CVSS 7–8.9. Pin height is
+  severity, size is the number of news stories, and wedges are vendor countries. A pulse means exploited; a double
+  pulse means ransomware.
+* **Patch first:** the ranked to-do list: CVE, CVSS, vendor and product, exploited/ransomware flags, the CISA due date
+  and how many stories mention it. Switch to **List** for a sortable table.
+
+**Use it to:** decide what to patch first and which vendors are in trouble this week.
+
+### 4. Signal stream
+
+![Signal stream: stories per 12-hour bucket above the axis, critical and high-priority stories below](docs/screenshots/signal-stream.png)
+
+Story volume over time in 12-hour buckets. All stories rise above the axis; high-priority (orange) and critical (red)
+stories hang below it, so a spike of noise is easy to tell from a spike of real trouble.
+
+**Use it to:** spot the moment something big broke.
+
+### 5. Topic spectrum
+
+![Topic spectrum: a 3D terrain of topics by day with peak pins, and a strip of every story](docs/screenshots/topic-spectrum.png)
+
+A terrain of topic × day: height is stories, and a pin marks each topic's peak day, its stories per day and how many
+were critical. The strip underneath has one line per story, sized by topic share (red = critical, orange = high).
+Click a topic to filter.
+
+The 12 topics: cyberattacks, data breaches, vulnerabilities, ransomware, malware, fraud & phishing, OT/ICS, identity,
+cloud, AI security, regulation & standards, and network security.
+
+### 6. Topic momentum
+
+![Topic momentum: stories per day for each topic, with yesterday's change](docs/screenshots/topic-momentum.png)
+
+Stories per day for each topic, with yesterday's count and the change against the day before on the right. Hover a
+line to focus it, click to filter.
+
+**Use it to:** see which threat type is accelerating (for example a fraud wave or a ransomware campaign).
+
+### 7. Threat flow
+
+![Threat flow: the top countries on the left flowing into the topics they report on the right](docs/screenshots/threat-flow.png)
+
+The top reporting countries (with their critical and high-priority share and average score) flow into the topics they
+report. Line width is the number of stories.
+
+**Use it to:** compare countries' threat profiles, for example breach-heavy Korea against vulnerability-heavy Taiwan.
+
+### 8. Trending keywords and source health
+
+![Trending keywords in many languages, and source health by region](docs/screenshots/keywords-health.png)
+
+* **Trending keywords:** the most frequent matched terms in every language, with the change against the previous
+  window. Click one to search for it.
+* **Source health:** every feed as a cell, grouped **by region**, **by type** or **by intelligence category**: healthy,
+  OK but quiet, empty, backing off, or failing. **Needs attention** lists the failing feeds with the error and when they
+  last worked.
+
+**Use it to:** trust the numbers. If a region's feeds are failing, its silence means nothing.
+
+### 9. News feed
+
+![The activity feed: every story with priority, country, source kind, topics and a translate link](docs/screenshots/news-feed.png)
+
+Every story in the window, **newest** or **most important** first. Each one shows its priority, country, source kind,
+publisher, topics, any CVEs, a **Details** link and a **Translate** link for non-English headlines. Similar stories
+from other outlets are folded into "+N similar".
+
+**Use it to:** read the actual reports behind any number on the page.
 
 ## Requirements
 
@@ -47,24 +179,50 @@ is far lower (around 400 MB in total). The optional monitoring profile (Promethe
 The dashboard runs in any current browser (Chrome, Edge, Firefox, Safari). The 3D views use the HTML canvas, with no
 WebGL or plugins.
 
-## Install
+## Install on your own computer
+
+**1. Install Docker.**
+
+* **macOS:** install [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or OrbStack or Colima) and start
+  it. `git` and `make` come with the Xcode command-line tools: `xcode-select --install`.
+* **Linux:** install Docker Engine with the Compose plugin
+  ([guide](https://docs.docker.com/engine/install/)), then `sudo apt install git make` (or your distribution's
+  equivalent). Add yourself to the `docker` group so you don't need `sudo`.
+* **Windows:** see [Windows](#windows) below.
+
+Check it works: `docker compose version` should print v2 or later.
+
+**2. Download THOTH and start it.**
 
 ```bash
-git clone https://github.com/<your-account>/THOTH.git
+git clone https://github.com/carbon-evolution/THOTH.git
 cd THOTH
 make env      # once: creates .env with a random database password
-make up       # builds the image and starts everything
+make up       # builds the image and starts everything (first build: a few minutes)
 ```
 
-Open **http://127.0.0.1:8787**. The first collection starts right away and takes 10 to 40 minutes to go through every
+You can also download the source archive of the [latest release](https://github.com/carbon-evolution/THOTH/releases/latest)
+instead of cloning.
+
+**3. Open the dashboard.**
+
+Open **http://127.0.0.1:8787**. The dashboard is only reachable from your own computer. The first collection starts right away and takes 10 to 40 minutes to go through every
 source. After that, THOTH collects at the top of every hour.
 
-Check the stack:
+**4. Check the stack.**
 
 ```bash
 make ps       # every service should be "healthy"
 make logs     # follow the logs (S=collector to filter)
 make stats    # 7-day summary in the terminal
+```
+
+**5. Stop, update or remove it.**
+
+```bash
+make down                      # stop (your data is kept)
+git pull && make up            # update to the latest version
+make clean                     # stop and delete all data (asks first)
 ```
 
 ### Fill in history (optional)
@@ -100,7 +258,7 @@ Everything is in `.env` (created by `make env`) and in plain TOML files under `c
 | Sources (RSS, Google News, CERT sites) | `config/sources/<country>.toml` | 700+ |
 | Intelligence category of a source (`intel`: incident_response, threat_research, ransomware_intelligence, vulnerability_research, vendor_psirt, threat_hunting, government_advisory, company_filing, internet_observatory) | the source's `intel` field | officials and filings get one automatically |
 | Topic keywords, 49 languages | `config/keywords/<lang>.toml` | |
-| Watched companies and their aliases | `config/watchlist.toml` | about 430 companies |
+| Watched companies and their aliases | `config/watchlist.toml` | about 2,000 companies |
 | CVE vendors and their home countries | `config/vendors.toml` | |
 | Retention, rate limits, user agent | `config/settings.toml` | 365 days |
 
@@ -164,5 +322,10 @@ caching, and backs off from sources that fail. Respect each source's terms of us
 
 ## Contributing
 
-Issues and pull requests are welcome, especially new local-language sources and keyword improvements. Run
-`make validate` and `make test` before opening a pull request.
+Issues and pull requests are welcome, especially new local-language sources and keyword improvements. See
+[CONTRIBUTING.md](CONTRIBUTING.md). Run `make validate` and `make test` before opening a pull request. To report a
+security issue, see [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE) © 2026 carbon-evolution. News headlines and snippets shown by the dashboard belong to their publishers.

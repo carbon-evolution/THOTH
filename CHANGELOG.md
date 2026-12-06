@@ -1,0 +1,20 @@
+# Changelog
+
+## v1.0.0 — 2026-12-06
+
+First public release.
+
+* **Collection:** 900+ sources in 190+ countries (RSS, Google News, CERT and government pages, CISA KEV, NVD), read in
+  their local language, collected hourly with per-host rate limits and back-off. 90-day history backfill from
+  Google News.
+* **Classification:** 12 topics in 49 languages, priority score and severity, CVE extraction with NVD scores and KEV
+  exploitation, CVE → vendor → home country.
+* **Watchlist incidents:** about 2,000 companies with aliases in local scripts; reports grouped into incidents with
+  a confidence level (stock-exchange filing → CERT → security press → national media). Company filings from Taiwan
+  MOPS, US SEC 8-K and Korea OpenDART. Ransomware leak-site posts are shown as attacker claims, and a single report of
+  a listed company disclosing an incident is enough to list it.
+* **Dashboard:** region tabs and filters kept in the URL, KPI tiles, 3D globe, incident lanes and cards, 3D CVE rings
+  with a patch-first list, signal stream, topic spectrum and momentum, threat flow, trending keywords, source health
+  and the news feed. Plain JavaScript and canvas, no CDN, strict CSP.
+* **Operations:** Docker Compose stack (PostgreSQL 17, Redis 7, FastAPI, collector, nginx), backups, optional
+  Prometheus/Grafana and Caddy HTTPS profiles, CI with unit and end-to-end tests.

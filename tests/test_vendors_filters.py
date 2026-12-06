@@ -219,3 +219,19 @@ def test_operating_must_be_known_codes(tmp_path, monkeypatch):
     errors: list[str] = []
     assert config.load_watchlist(errors)[0]["operating"] == []
     assert any("operating" in e for e in errors)
+
+
+def test_leak_site_posts_and_listed_company_disclosures():
+    from cybernews.classify import EntityMatcher
+    from cybernews.collector import make_classifier
+    from cybernews.config import load
+    from cybernews.insights import DISCLOSED, VICTIM, watchlist
+    clf = make_classifier(load())
+    post = "🏴‍☠️ Soulgroup has just published a new victim : Turkish Airlines Business Class Services"
+    assert "ransomware" in clf.classify(post).categories
+    assert VICTIM.search(post)
+    assert DISCLOSED.search("Fakeeh Care reports hospital cybersecurity breach")
+    assert not DISCLOSED.search("Fakeeh Care opens new hospital wing")
+    m = EntityMatcher(watchlist())
+    assert "ae-landmark-group" in m.find("Shukran members’ personal data accessed in data breach, but card details safe")
+    assert "ae-landmark-group" not in m.find("Shukran! Thank you for reading")
