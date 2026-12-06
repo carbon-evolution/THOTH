@@ -25,7 +25,10 @@ jobs:
       - name: Start stack
         run: docker compose up -d --build --wait --wait-timeout 180
       - name: Collect a small sample (KEV + one feed)
-        run: docker compose run --rm --no-deps collector python -m cybernews collect --only us-cisa-kev,us-krebs
+        run: |
+          # the collector service starts a full collection on boot and holds the run lock: stop it first
+          docker compose stop collector
+          docker compose run --rm --no-deps collector python -m cybernews collect --only us-cisa-kev,us-krebs
       - name: Smoke test
         run: ./scripts/smoke.sh
       - name: Logs on failure
