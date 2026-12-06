@@ -2,7 +2,7 @@
 
 * `run()`        one collection: sources -> classify -> store -> NVD enrichment -> rescore.
 * `scheduler()`  long-running loop for the collector container. Runs are aligned to the
-                 wall clock (every COLLECT_INTERVAL_MINUTES, default 60 = top of each hour)
+                 wall clock (every COLLECT_INTERVAL_MINUTES, default 1440 = daily at 00:00 UTC)
                  plus a random 0..COLLECT_JITTER_SECONDS offset. The loop checks the clock
                  every 15 s, so a run missed while the Mac slept happens on wake.
 Only one run at a time: a PostgreSQL advisory lock held on a dedicated connection, which
@@ -53,7 +53,10 @@ def backoff_until(now: datetime, consecutive_failures: int, interval_minutes: in
     if consecutive_failures < 3:
         return None
     wait = timedelta(minutes=interval_minutes) * 2 ** (consecutive_failures - 2)
-    return now + min(wait, BACKOFF_CAP)
+    cap = BACKOFF_CAP
+    if timedelta(minutes=interval_minutes) >= BACKOFF_CAP:
+        cap -= timedelta(hours=1)  # daily runs: be due again by the next run, which may start a little earlier
+    return now + min(wait, cap)
 
 
 # ---------- building blocks ----------
@@ -72,7 +75,7 @@ def make_entities(cfg: Config) -> EntityMatcher:
 
 
 def interval_minutes() -> int:
-    return max(5, int(os.environ.get("COLLECT_INTERVAL_MINUTES", 60)))
+    return max(5, int(os.environ.get("COLLECT_INTERVAL_MINUTES", 1440)))
 
 
 def _fetch_one(source: Source, http: cache.HttpCache, cfg: Config):
@@ -162,10 +165,11 @@ def _store(c, source: Source, items: list[dict], clf: Classifier, ents: EntityMa
     return new, kept
 
 
-def is_due(source, now: datetime) -> bool:
-    """True when this hour is the source's slot; the slot is spread over the cycle by a hash of the id."""
+def is_due(source, now: datetime, every_minutes: int = 60) -> bool:
+    """True when this hour is the source's slot; the slot is spread over the cycle by a hash of the id.
+    When collection runs no more often than the source's cycle (e.g. daily), every run is its slot."""
     n = max(1, source.every_hours)
-    return n == 1 or (int(now.timestamp() // 3600) % n) == zlib.crc32(source.id.encode()) % n
+    return n == 1 or n * 60 <= every_minutes or (int(now.timestamp() // 3600) % n) == zlib.crc32(source.id.encode()) % n
 
 
 def run(cfg: Config, only: list[str] | None = None, countries: list[str] | None = None,
@@ -185,7 +189,7 @@ def run(cfg: Config, only: list[str] | None = None, countries: list[str] | None 
     if countries:
         sources = [s for s in sources if s.country in countries]
     if not (force or only):  # low-volume sources: only in their own hour of each `every_hours` cycle
-        sources = [s for s in sources if is_due(s, now)]
+        sources = [s for s in sources if is_due(s, now, every)]
 
     totals = {"run_id": str(run_id), "sources": len(sources), "ok": 0, "failed": 0, "skipped": 0,
               "not_modified": 0, "seen": 0, "new": 0, "cves_enriched": 0}

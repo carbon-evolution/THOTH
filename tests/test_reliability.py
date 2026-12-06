@@ -24,6 +24,7 @@ def test_source_backoff_is_exponential_and_capped():
     assert backoff_until(now, 3, 60) == now + timedelta(hours=2)
     assert backoff_until(now, 4, 60) == now + timedelta(hours=4)
     assert backoff_until(now, 20, 60) == now + timedelta(hours=24)  # cap
+    assert backoff_until(now, 3, 1440) == now + timedelta(hours=23)  # daily: retried at the next day's run
 
 
 def test_retry_delay_honours_retry_after_and_jitters():
@@ -82,6 +83,8 @@ def test_every_hours_runs_once_per_cycle():
     day = [datetime(2026, 12, 3, h, 5, tzinfo=UTC) for h in range(24)]
     assert all(is_due(hourly, t) for t in day)
     assert sum(is_due(six, t) for t in day) == 4       # every 6 h, at a fixed slot
+    midnight = datetime(2026, 12, 3, 0, 1, tzinfo=UTC)
+    assert is_due(six, midnight, 1440) and is_due(hourly, midnight, 1440)  # daily runs fetch every source
 
 
 def test_every_source_country_has_a_name_and_region():

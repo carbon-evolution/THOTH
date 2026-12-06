@@ -207,7 +207,8 @@ instead of cloning.
 **3. Open the dashboard.**
 
 Open **http://127.0.0.1:8787**. The dashboard is only reachable from your own computer. The first collection starts right away and takes 10 to 40 minutes to go through every
-source. After that, THOTH collects at the top of every hour.
+source. After that, THOTH collects **once a day at 00:00 UTC** (08:00 in Taipei). Set
+`COLLECT_INTERVAL_MINUTES=60` in `.env` to collect every hour instead.
 
 **4. Check the stack.**
 
@@ -237,7 +238,7 @@ make backfill ARGS="--days 90 --country DE,JP" # just some countries
 
 `--only tw-twse-mops` backfills Taiwan listed/OTC cyber filings from MOPS day by day (one request per day, 3 s apart, all boards at once; `--days 365` takes about 20 minutes).
 
-The backfill is polite: it waits while the hourly collection runs, keeps at least 4 seconds between Google News
+The backfill is polite: it waits while the daily collection runs, keeps at least 4 seconds between Google News
 requests, and can be re-run safely, because duplicates are skipped.
 
 ### Windows
@@ -252,7 +253,7 @@ Everything is in `.env` (created by `make env`) and in plain TOML files under `c
 | Setting | Where | Default |
 |---|---|---|
 | Dashboard port (bound to 127.0.0.1 only) | `.env` → `WEB_PORT` | `8787` |
-| Collection interval | `.env` → `COLLECT_INTERVAL_MINUTES` | `60` |
+| Collection interval (1440 = daily at 00:00 UTC, 60 = hourly) | `.env` → `COLLECT_INTERVAL_MINUTES` | `1440` |
 | NVD API key (optional: CVE scores load 10× faster) | `.env` → `NVD_API_KEY` | empty |
 | Korea DART key (optional: Korean company incident filings) | `.env` → `DART_API_KEY` | empty |
 | Sources (RSS, Google News, CERT sites) | `config/sources/<country>.toml` | 700+ |
@@ -296,7 +297,7 @@ its own. `make monitoring` adds Prometheus and Grafana on http://127.0.0.1:3001.
 
 ```
 sources (RSS · Google News · CERT pages · KEV · NVD · stock-exchange filings)
-        │ hourly, rate-limited per host, cached in Redis
+        │ daily (or hourly), rate-limited per host, cached in Redis
         ▼
 collector ─ classify (49-language keywords) ─ score ─ CVE → vendor → country ─ watchlist match
         │

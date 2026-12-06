@@ -18,7 +18,7 @@ Deepest coverage is still APAC (TW, JP, KR, SG, MY, ID, PH, VN, TH, IN, AU) with
 Keyword languages (49): af, am, ar, az, bg, bn, cs, da, de, el, en, es, fa, fi, fr, ha, he, hi, hu, id, it, ja, kk, ko, ms, ne, nl, no, pl, pt, ro, ru, si, sl, sr, sv, sw, ta, th, tl, tr, uk, ur, uz, vi, yo, zh-Hans, zh-Hant, zu. The dictionaries map onto the 12 topics: general cybersecurity → network, data breach → breach, phishing and online fraud → fraud, APT, espionage and DDoS → cyberattack, critical infrastructure → ot, privacy law → regulation. en.toml also carries the global English terms used in every language (CVSS, XSS, SSRF, C2, EDR, SIEM, Modbus, PQC, SBOM, malware families).
 
 Runs as a Docker Compose stack: PostgreSQL (data) · Redis (cache) · collector · FastAPI · nginx.
-Collection runs **hourly**. Optional profiles add Prometheus/Grafana monitoring and Caddy HTTPS
+Collection runs **daily at 00:00 UTC** (`COLLECT_INTERVAL_MINUTES=1440`; set 60 for hourly). Optional profiles add Prometheus/Grafana monitoring and Caddy HTTPS
 for a server.
 
 ```bash
@@ -34,7 +34,7 @@ make logs S=collector
 ```
                          ┌─────────────── egress network ────────────────┐
                          │                                               ▼
-  config/sources/*.toml ─┤  collector (hourly at :00 + jitter) ──► news sites, CERTs, Google News, NVD
+  config/sources/*.toml ─┤  collector (daily at 00:00 UTC + jitter) ──► news sites, CERTs, Google News, NVD
   config/keywords/*.toml │      │   │
                          │      │   └──► redis: HTTP body cache (TTL + ETag/304), per-host pacing,
                          │      │              run lock, heartbeat, data-version counter
@@ -52,7 +52,7 @@ make logs S=collector
 | `postgres` | postgres:17-alpine | Database, volume `pgdata` | `pg_isready` |
 | `redis` | redis:7-alpine | Cache only: no persistence, `volatile-lru`, 512 MB | `redis-cli ping` |
 | `migrate` | app image | One-shot: applies `migrations/*.sql`, syncs sources | exits 0 |
-| `collector` | app image | `cybernews scheduler`: hourly at the top of the hour (+0–120 s jitter), NVD enrichment, daily prune | Redis heartbeat < 3 min old |
+| `collector` | app image | `cybernews scheduler`: daily at 00:00 UTC (+0–120 s jitter; `COLLECT_INTERVAL_MINUTES`), NVD enrichment, daily prune | Redis heartbeat < 3 min old |
 | `api` | app image | FastAPI on :8000 (internal) | `/healthz` |
 | `web` | nginx-unprivileged | Dashboard + reverse proxy, the only published port (127.0.0.1) | `/nginx-health` |
 
@@ -131,7 +131,7 @@ sure are we?" in one card per incident, instead of 30 separate headlines in 9 la
 
 1. **Primary source first: the company's own filing.**
    * Taiwan: listed (TWSE) and OTC (TPEx) companies must file a material-information notice (重大訊息) for a major
-     cyber incident. `tw-twse-mops` and `tw-tpex-mops` (type `mops`) read the exchanges' OpenAPI every hour and keep only
+     cyber incident. `tw-twse-mops` and `tw-tpex-mops` (type `mops`) read the exchanges' OpenAPI on every collection run and keep only
      cyber filings.
    * US: since December 2023, Form 8-K Item 1.05 (material cybersecurity incident); many companies file updates under
      Item 8.01. `us-sec-8k-cyber` and `us-sec-8k-item105` (type `edgar`) use the EDGAR full-text search (no key; the
@@ -210,6 +210,9 @@ fixed hour of every six, chosen from a hash of its id. Google News allows about 
 so the registry is tuned to about 200 Google News requests an hour, roughly 13 minutes of each run.
 Taiwan and official sources stay hourly. Background media in core countries runs every 2 h, official
 sites elsewhere every 3 h, and small-market media every 6 h.
+With the default daily schedule (`COLLECT_INTERVAL_MINUTES=1440`) every source is fetched on every run, because a
+source is always due when the collection interval is at least its `every_hours`. A full daily run takes about 40
+minutes, most of it in Google News.
 
 `config/` is baked into the image, so after editing it run `make up` (rebuild) and then
 `make check ARGS="<id>"` or `make check ARGS="--country MY,TH"`. `make up` also clears the
@@ -303,7 +306,7 @@ News sources can be backfilled: `make backfill ARGS="--days 90"` re-runs each Go
 (`after:`/`before:`, 30 days each, split in two when a window returns a full page) and stores the results through the
 same classify/score/watchlist path as a normal collection. Inserts dedupe on URL, so it is safe to re-run.
 
-* It waits while the hourly collection runs (it only peeks at the run lock, so the scheduler never skips a cycle) and
+* It waits while the scheduled collection runs (it only peeks at the run lock, so the scheduler never skips a cycle) and
   shares the cross-process Google News rate limit (`--delay`, 6 s by default, never under 4).
 * It does not update source health, and does not cache fetched pages in Redis.
 * `--country DE` or `--only de-spiegel,de-golem` narrows it. RSS-only sources (e.g. heise, CERT-Bund) are not

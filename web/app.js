@@ -144,7 +144,8 @@ async function renderKpis() {
     if (t.jump) el.addEventListener("click", () => $(t.jump).scrollIntoView({ behavior: "smooth", block: "center" }));
   });
   const live = $("#live"), age = o.last_run ? (Date.now() - new Date(o.last_run)) / 36e5 : null;
-  live.className = "live " + (age === null ? "" : age < 2 ? "ok" : "stale");
+  const due = (o.interval_minutes || 60) / 60 + 1;  // one collection interval plus an hour of slack
+  live.className = "live " + (age === null ? "" : age < due ? "ok" : "stale");
   $("#last-run").textContent = o.last_run ? `Live · last collection ${timeAgo(o.last_run)}` : "No collection yet";
 }
 

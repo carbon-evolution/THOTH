@@ -5,6 +5,7 @@ days, country, region, category, kind, language, priority, source, q, cve.
 """
 from __future__ import annotations
 
+import os
 import re
 from datetime import timedelta
 from functools import lru_cache
@@ -218,7 +219,8 @@ def overview(c, p: dict) -> dict:
            FROM sources""").fetchone()
     last = c.execute("SELECT max(finished_at) AS t FROM collection_runs").fetchone()["t"]
     return {**cur, "previous": prev, "kev_cves_in_news": kev_news, "sources_total": src["total"],
-            "sources_enabled": src["enabled"], "sources_healthy": src["healthy"], "last_run": last}
+            "sources_enabled": src["enabled"], "sources_healthy": src["healthy"], "last_run": last,
+            "interval_minutes": max(5, int(os.environ.get("COLLECT_INTERVAL_MINUTES", 1440)))}
 
 
 def timeline(c, p: dict) -> dict:

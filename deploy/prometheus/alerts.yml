@@ -2,10 +2,10 @@ groups:
   - name: cybernews
     rules:
       - alert: CollectionStale
-        expr: time() - cybernews_last_collection_timestamp_seconds > 3 * 3600
+        expr: time() - cybernews_last_collection_timestamp_seconds > 27 * 3600
         for: 10m
         labels: { severity: warning }
-        annotations: { summary: "No finished collection run for over 3 hours" }
+        annotations: { summary: "No finished collection run for over 27 hours (daily schedule)" }
       - alert: ManySourcesFailing
         expr: count(cybernews_source_up == 0) > 10
         for: 30m
