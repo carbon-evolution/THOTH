@@ -1,7 +1,10 @@
 # Contributing to THOTH
 
 Thanks for helping. The most useful contributions are **new local-language sources**, **better keywords** and
-**watchlist companies**, because they extend what THOTH can see.
+**watchlist companies**, because they extend what THOTH can see. THOTH started with a focus on **APAC**, so sources,
+keywords and companies for **Europe, the Americas, Africa and the Middle East** are especially welcome. If you'd rather
+not edit TOML, open an issue with a list of sources (name, URL, language) or companies (name, local-script name,
+ticker, country) and we'll add them.
 
 ## Setup
 

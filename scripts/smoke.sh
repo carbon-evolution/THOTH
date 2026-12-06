@@ -17,5 +17,7 @@ for p in /readyz /api/meta "/api/overview?days=7" "/api/articles?days=7&limit=5"
          "/api/sources" "/api/runs" "/api/articles?q=ransomware" "/api/articles?region=APAC&sort=score"; do
   check "$p"
 done
-curl -fsS "$base/" | grep -q "THOTH" && echo "ok   / (dashboard)" || { echo "FAIL /"; fail=1; }
+# read the whole page first: `curl | grep -q` fails under pipefail when grep exits before curl has written everything
+page=$(curl -fsS "$base/" || true)
+[[ "$page" == *THOTH* ]] && echo "ok   / (dashboard)" || { echo "FAIL /"; fail=1; }
 exit $fail

@@ -37,6 +37,41 @@ It runs entirely on your own machine as a Docker Compose stack. It needs no clou
 - **🔒 Private by design:** it runs on your own machine. No cloud account, no tracking, no third-party scripts or CDNs.
   API keys are optional.
 
+## 🌏 Coverage today: built for APAC, open to every region
+
+THOTH was built first for the **Asia-Pacific region**, and that is where its coverage is deepest. Other regions work,
+but with fewer sources and far fewer watched companies:
+
+| Region | Sources | Watched companies |
+|---|---:|---:|
+| **APAC** (Taiwan, Japan, Korea, Southeast Asia, India, Australia/NZ…) | **321** | **1,263** |
+| Europe | 167 | 148 |
+| Americas | 119 | 50 |
+| Africa | 110 | 54 |
+| Middle East | 98 | 476 |
+| International (security press, CERTs, leak-site trackers) | 68 | – |
+
+Outside APAC the source lists are thinner, and outside APAC and the Middle East so is the watchlist. That is where help is most valuable.
+
+### 🤝 Help make it stronger for your region
+
+If you know the cybersecurity news in your country, please contribute. Each of these is a small TOML change, and no
+coding is needed:
+
+* **Reliable sources:** national CERTs and government agencies, regulators, stock-exchange disclosure feeds, and
+  trustworthy local security, tech and national news outlets (RSS feeds or Google News queries in the local language).
+  Add them to `config/sources/<country>.toml` and test them with `make check ARGS="<source-id>"`.
+* **Keywords in your language:** the words local media really use for ransomware, data breach, phishing and so on, in
+  `config/keywords/<lang>.toml`. Native speakers catch false matches that machine translation misses.
+* **Company names:** major listed companies, banks, telcos, hospitals, utilities, airlines and government suppliers in
+  your country, with their local-script names, tickers and common short names, in `config/watchlist.toml`.
+* **Other details:** company-filing sources (like Taiwan MOPS, SEC EDGAR or Korea DART for other exchanges), vendor
+  names for CVE mapping in `config/vendors.toml`, and corrections when THOTH tags a story wrongly.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the format and checks, or
+[open an issue](https://github.com/carbon-evolution/THOTH/issues) with a list of sources or companies if you'd rather
+not edit the files yourself.
+
 ## 📸 Dashboard tour
 
 Every section reacts to the filters at the top: **time window** (24 h, 7 d, 30 d, 90 d), **region tabs** (World, APAC,
@@ -323,7 +358,8 @@ caching, and backs off from sources that fail. Respect each source's terms of us
 
 ## Contributing
 
-Issues and pull requests are welcome, especially new local-language sources and keyword improvements. See
+Issues and pull requests are welcome, especially **sources, keywords and companies for regions outside APAC** (see
+[Coverage today](#-coverage-today-built-for-apac-open-to-every-region)). See
 [CONTRIBUTING.md](CONTRIBUTING.md). Run `make validate` and `make test` before opening a pull request. To report a
 security issue, see [SECURITY.md](SECURITY.md).
 
