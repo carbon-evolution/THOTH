@@ -328,27 +328,85 @@ its own. `make monitoring` adds Prometheus and Grafana on http://127.0.0.1:3001.
 | `make clean` | Stop and **delete all data** (asks first) |
 | `make help` | List every target |
 
-## How it works
+## Architecture: how it works
+
+THOTH is one Docker Compose stack of six small services. The collector writes and the API reads; the database and the
+cache never touch the internet, and only the collector is allowed out.
 
 ```
-sources (RSS · Google News · CERT pages · KEV · NVD · stock-exchange filings)
-        │ daily (or hourly), rate-limited per host, cached in Redis
-        ▼
-collector ─ classify (49-language keywords) ─ score ─ CVE → vendor → country ─ watchlist match
-        │
-        ▼
-PostgreSQL ──► FastAPI (cached 5 min) ──► nginx ──► dashboard (plain JS + canvas, no CDN)
+                    ┌──────────────── internet (egress network: collector only) ─────────────────┐
+                    │  883 sources: RSS · Google News (local language) · CERT/government pages ·  │
+                    │  CISA KEV · NVD · stock-exchange filings (TWSE/TPEx MOPS, SEC EDGAR, DART)  │
+                    └──────────────────────────────────▲──────────────────────────────────────────┘
+                                                       │ polite: per-host pacing, ETag/304, back-off
+  config/*.toml ──► collector (Python) ──fetch──────────┘
+  (sources, 49     │ classify → score → CVE → vendor → country → watchlist match
+   keyword files,  ▼
+   watchlist,    PostgreSQL 17 ◄──── migrate (one-shot SQL migrations)
+   vendors)        │  (internal network, no host port)        Redis 7: HTTP cache, host pacing,
+                   ▼                                          run lock, heartbeat, API cache
+               api (FastAPI, read-only) ──► nginx (static dashboard + API proxy, micro-cache)
+                                                 │  127.0.0.1:8787 only
+                                                 ▼
+                                             browser (plain JS + canvas)
 ```
 
-* **Stack:** PostgreSQL 17, Redis 7, Python 3 (FastAPI and a collector), nginx. No external front-end libraries and no
-  CDN: the page loads nothing from third parties (strict Content-Security-Policy).
-* **Incidents:** reports that name the same watched company within a few days form one incident. Its confidence comes
-  from the best source: a stock-exchange filing (Taiwan MOPS, US SEC 8-K, Korea DART), then a CERT or government
-  source, then the security press, then national media.
-* **CVEs:** scores come from NVD, exploitation from the CISA KEV list. The vendor comes from KEV, the NVD CPE data,
-  the description or the headline, in that order, and is mapped to the vendor's home country.
+### Backend design
 
-More detail (architecture, caching, adding sources, operations) is in [docs/REFERENCE.md](docs/REFERENCE.md).
+| Service | What it does |
+|---|---|
+| **collector** (`cybernews/collector.py`) | Runs on a wall-clock schedule (daily at 00:00 UTC by default). Fetches sources in a thread pool with one fetcher per type (`cybernews/fetchers/`: RSS, Google News, HTML, KEV, MOPS, EDGAR, DART). Every item is classified, scored, linked to CVEs, vendors and watched companies, then stored. Google News runs last because it is one rate-limited host. A Postgres advisory lock keeps it to one run at a time |
+| **PostgreSQL 17** | `sources`, `articles` (headline, snippet, link, topics, keywords, CVEs, entities, score, severity; never full text), `kev`, `cve_meta`, `fetch_log`, `collection_runs`. GIN indexes on the arrays and a `pg_trgm` index for substring search in any script. Schema changes are numbered SQL files in `migrations/` |
+| **Redis 7** | Cache only, no persistence: raw HTTP bodies with ETag/Last-Modified, per-host pacing (2 s, Google News 4 s), the run lock heartbeat, and API responses keyed by a data version that every collection bumps |
+| **api** (`cybernews/api.py`, `insights.py`) | FastAPI, GET only. Each dashboard panel has one endpoint (`/api/overview`, `/countries`, `/watch`, `/cves`, `/pulse`, `/keywords`, `/sources`, `/articles` …) that turns the shared filters into one SQL query. Responses are cached in Redis for 5–60 minutes |
+| **web** (nginx) | Serves the static dashboard and proxies `/api` with a 30-second micro-cache and stale-while-revalidate. Sends a strict Content-Security-Policy. The only published port, bound to `127.0.0.1` |
+| **migrate** | Applies migrations and syncs the source list from `config/`, then exits |
+
+**Classification** (`cybernews/classify.py`) is rule-based and multilingual. Each of the 49 keyword files maps local
+words onto the same 12 topics. English terms match as whole words, short acronyms (KEV, RCE) are case-sensitive, and
+terms in other scripts match as substrings, because Chinese, Japanese and Thai don't separate words with spaces. A
+score from 0 to 15 combines topic weights, source priority and kind, CISA KEV hits and CVSS.
+
+**Incidents** (`insights.watch`) group the reports that name the same watched company within four days. Each incident
+gets a confidence level from its best source (filing → official → confirmed → corroborated → claimed → reported) and is
+dropped when nothing actually happened to the company: a flaw in a vendor's own product, a CISO appointment, a fraud
+warning, or one passing mention.
+
+**CVEs** are extracted from every story, scored from NVD, flagged from CISA KEV, and mapped to a vendor (from KEV, the
+NVD CPE slug, the description or the headline, in that order) and the vendor's home country (`config/vendors.toml`).
+
+**Reliability:** per-request retries with jittered back-off (honouring `Retry-After`), a circuit breaker per source,
+a catch-up run after the computer wakes from sleep, health checks on every container, and Prometheus metrics.
+App containers run as non-root on a read-only filesystem with all Linux capabilities dropped.
+
+### Frontend design
+
+The dashboard (`web/`) is **one static page with no build step and no framework**: `index.html`, `styles.css`,
+`app.js` (state, filters, API calls, panels) and `viz3d.js` (the 3D scenes). It loads nothing from third parties: no
+CDN, no fonts, no analytics.
+
+* **State in the URL.** Every filter (time window, region, country, topic, source type, intelligence category,
+  priority, severity, search) lives in the query string, so any view can be bookmarked or shared, and the back button
+  works.
+* **One request per panel.** Each panel calls its own endpoint with the same filters. Identical requests within 60
+  seconds are answered from memory, concurrent duplicates share one fetch, and responses to an outdated filter are
+  discarded.
+* **3D without WebGL.** The globe, incident lanes, CVE rings, topic terrain and signal stream are drawn on a 2D canvas
+  with a small hand-written projection. That keeps the page light, works in every browser and needs no GPU.
+* **Built for reading.** Each visual answers one question, and every number links to the stories behind it. Click a
+  country, topic, keyword, CVE or company to filter the whole page.
+* **Considerate.** Light and dark themes, `prefers-reduced-motion` stops the animations, canvases pause when scrolled
+  out of view, and asset URLs carry a version tag so an open tab picks up new code.
+
+### Why this stack
+
+The stack is boring on purpose. Collection is limited by politeness (4 seconds between Google News requests), not by
+CPU, so a faster language would not make it faster. The whole stack uses about 400 MB of memory, and cached API
+answers take about 13 ms. Go for the collector, or a framework like Next.js for the page, would add a second toolchain
+and a build step for no visible gain. The service boundaries (JSON API, Postgres schema, Redis keys) are
+language-neutral, so either half can be replaced later without touching the other.
+
+More detail (caching layers, adding sources, operations, the incident rules) is in [docs/REFERENCE.md](docs/REFERENCE.md).
 
 ## Data and etiquette
 
