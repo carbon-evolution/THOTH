@@ -26,7 +26,7 @@ from datetime import datetime, timedelta, timezone
 import psycopg
 
 from . import cache, db, nvd
-from .classify import Classifier, EntityMatcher, canonical_url, severity, story_key
+from .classify import ActorMatcher, Classifier, EntityMatcher, canonical_url, severity, story_key
 from .config import Config, Source
 from .fetchers import FETCHERS, feed, gnews, kev, mops
 
@@ -71,7 +71,10 @@ def make_classifier(cfg: Config) -> Classifier:
 
 
 def make_entities(cfg: Config) -> EntityMatcher:
-    return EntityMatcher(cfg.watchlist)
+    """Watched companies, with the ransomware groups (actors.toml) matcher riding along as .actors."""
+    m = EntityMatcher(cfg.watchlist)
+    m.actors = ActorMatcher(cfg.actors)
+    return m
 
 
 def interval_minutes() -> int:
@@ -125,8 +128,10 @@ def _rescore(c, clf: Classifier, cfg: Config, where: str = "TRUE", args=(), drop
         if not src:
             continue
         s, sev = _score_row(clf, m, src, kev_set, cvss)
-        c.execute("UPDATE articles SET categories=%s, keywords=%s, cves=%s, score=%s, severity=%s, entities=%s WHERE id=%s",
-                  (list(m.categories), m.keywords, m.cves, s, sev, ents.find(row["title"], row["summary"] or ""), row["id"]))
+        c.execute("UPDATE articles SET categories=%s, keywords=%s, cves=%s, score=%s, severity=%s, entities=%s, actors=%s "
+                  "WHERE id=%s",
+                  (list(m.categories), m.keywords, m.cves, s, sev, ents.find(row["title"], row["summary"] or ""),
+                   ents.actors.find(row["title"], row["summary"] or "", m.categories), row["id"]))
     c.commit()
     return stats
 
@@ -159,8 +164,9 @@ def _store(c, source: Source, items: list[dict], clf: Classifier, ents: EntityMa
             "categories": list(m.categories), "keywords": m.keywords, "cves": m.cves,
             "score": s, "severity": sev, "published_at": pub,
             "entities": ents.find(it["title"], it["summary"]),
+            "actors": ents.actors.find(it["title"], it["summary"], m.categories),
         }
-        if db.insert_article(c, row):
+        if db.insert_article(c, row, upgrade_int=source.type == "ransomwarelive"):
             new += 1
     return new, kept
 

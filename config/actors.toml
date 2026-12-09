@@ -1,0 +1,327 @@
+# Ransomware groups (threat actors) THOTH tags in articles (articles.actors, /api/actors, the Group filter).
+#
+#   id       stable id (lowercase, hyphens)
+#   name     display name
+#   aliases  names in the news, with the keyword rules: ASCII aliases match whole words (2–5 uppercase letters
+#            case-sensitively), non-ASCII aliases as substrings
+#   slugs    the group's names on ransomware.live (leak-site posts: "<slug> has just published a new victim")
+#   context  true = an alias is also an ordinary word or product (Play, Akira, Everest, Eclipse, Osiris…): it counts
+#            only in a ransomware story (ransomware category, or ransom / leak site / extortion / 勒索 / ランサム…)
+#   note     why it is here
+#
+# Selection 2026-12-09 (issue #15): every group with leak-site claims in 3+ APAC countries or 4+ APAC claims in the
+# last 90 days (ransomware.live API), plus the groups in the user's 9 Nov–9 Dec 2026 global list.
+# A leak-site post is a claim, not a confirmed breach: the dashboard keeps claims and confirmed incidents apart.
+
+# ---------- Most active in APAC (90 days to 2026-12-09) ----------
+[[actor]]
+id = "thegentlemen"
+name = "The Gentlemen"
+aliases = ["The Gentlemen", "Gentlemen ransomware", "Storm-2697"]
+slugs = ["thegentlemen"]
+context = true
+note = "Most widespread in APAC: 49 claims in 13 countries (TW 8, AU 9, IN 7, TH 6); Stadtwerke Achim (DE)"
+
+[[actor]]
+id = "qilin"
+name = "Qilin"
+aliases = ["Qilin", "Agenda ransomware", "麒麟勒索", "麒麟駭客", "麒麟黑客"]
+slugs = ["qilin"]
+context = true
+note = "43 APAC claims (AU 14, JP 9, PH 5); Ipsos, Noble Capital Markets. Context: 麒麟 / Kirin is also Huawei's chip"
+
+[[actor]]
+id = "n0n"
+name = "N0n"
+aliases = ["N0n"]
+slugs = ["n0n"]
+note = "38 APAC claims in 12 countries (KR 14, ID 7); Ramcar Group (PH), TransUnion, Unigen claims"
+
+[[actor]]
+id = "orova"
+name = "Orova"
+aliases = ["Orova"]
+slugs = ["orova"]
+note = "22 APAC claims (SG 6, IN 6, MY 4)"
+
+[[actor]]
+id = "incransom"
+name = "INC Ransom"
+aliases = ["INC Ransom", "Incransom", "INC ransomware"]
+slugs = ["incransom"]
+note = "22 APAC claims in 10 countries; Chambourcy (FR), Kalahari Management"
+
+[[actor]]
+id = "pixelleaks"
+name = "PixelLeaks"
+aliases = ["PixelLeaks", "Pixel Leaks"]
+slugs = ["pixelleaks"]
+note = "15 APAC claims (IN 7, CN, HK, VN); financial advisory firm claims (US)"
+
+[[actor]]
+id = "lockbit"
+name = "LockBit"
+aliases = ["LockBit", "Lockbit5", "LockBit 5.0", "ロックビット", "락빗"]
+slugs = ["lockbit5", "lockbit3", "lockbit"]
+note = "LockBit 5.0: 14 APAC claims in 8 countries (TW: Cypress Technology, 2026-12-07)"
+
+[[actor]]
+id = "safepay"
+name = "SafePay"
+aliases = ["SafePay"]
+slugs = ["safepay"]
+context = true
+note = "14 APAC claims (PH 3, TW 3). Context: also a payment product name"
+
+[[actor]]
+id = "hyflock"
+name = "HYFLOCK"
+aliases = ["HYFLOCK", "Hyflock"]
+slugs = ["hyflock"]
+note = "11 APAC claims in 7 countries"
+
+[[actor]]
+id = "auditteam"
+name = "AuditTeam"
+aliases = ["AuditTeam"]
+slugs = ["auditteam"]
+note = "11 APAC claims in 7 countries"
+
+[[actor]]
+id = "metaencryptor"
+name = "Metaencryptor"
+aliases = ["Metaencryptor", "MetaEncryptor"]
+slugs = ["metaencryptor"]
+note = "11 APAC claims (KR 7, JP, ID)"
+
+[[actor]]
+id = "krybit"
+name = "Krybit"
+aliases = ["Krybit"]
+slugs = ["krybit"]
+note = "10 APAC claims (SG, HK, MY, AU)"
+
+[[actor]]
+id = "everest"
+name = "Everest"
+aliases = ["Everest ransomware", "Everest group", "Everest"]
+slugs = ["everest"]
+context = true
+note = "9 APAC claims (JP 5)"
+
+[[actor]]
+id = "eclipse"
+name = "Eclipse"
+aliases = ["Eclipse ransomware", "Eclipse"]
+slugs = ["eclipse"]
+context = true
+note = "9 APAC claims (SG 3). Context: also the Eclipse IDE"
+
+[[actor]]
+id = "vexy"
+name = "Vexy"
+aliases = ["Vexy ransomware", "Vexy"]
+slugs = ["vexyransomware", "vexy"]
+note = "8 APAC claims in 6 countries"
+
+[[actor]]
+id = "lamashtu"
+name = "Lamashtu"
+aliases = ["Lamashtu"]
+slugs = ["lamashtu"]
+note = "8 APAC claims (TH 3)"
+
+[[actor]]
+id = "climax"
+name = "Climax Inc"
+aliases = ["Climax Inc"]
+slugs = ["climaxinc"]
+context = true
+note = "11 APAC claims in 7 countries"
+
+[[actor]]
+id = "medusalocker"
+name = "MedusaLocker"
+aliases = ["MedusaLocker"]
+slugs = ["medusalocker"]
+note = "6 APAC claims (BD, CN, IN, MY)"
+
+[[actor]]
+id = "obsoft"
+name = "OBSOFT"
+aliases = ["OBSOFT"]
+slugs = ["obsoft"]
+note = "5 claims, all Korea"
+
+[[actor]]
+id = "nightspire"
+name = "NightSpire"
+aliases = ["NightSpire", "Night Spire"]
+slugs = ["nightspire"]
+note = "4 APAC claims (HK, TH, TW, VN)"
+
+[[actor]]
+id = "osiris"
+name = "Osiris"
+aliases = ["Osiris ransomware", "Osiris"]
+slugs = ["osiris"]
+context = true
+note = "Kang Chiao International School, Linkou (TW, 2026-11-21)"
+
+[[actor]]
+id = "dragonforce"
+name = "DragonForce"
+aliases = ["DragonForce", "Dragon Force"]
+slugs = ["dragonforce"]
+context = true
+note = "TH, TW claims"
+
+[[actor]]
+id = "crypto24"
+name = "Crypto24"
+aliases = ["Crypto24"]
+slugs = ["crypto24"]
+note = "MY, PH, PK claims"
+
+[[actor]]
+id = "ransomhouse"
+name = "RansomHouse"
+aliases = ["RansomHouse"]
+slugs = ["ransomhouse"]
+note = "CN, ID, IN claims"
+
+[[actor]]
+id = "nitrogen"
+name = "Nitrogen"
+aliases = ["Nitrogen ransomware", "Nitrogen"]
+slugs = ["nitrogen"]
+context = true
+note = "Foxconn (TW, 2026-05)"
+
+# ---------- In the 9 Nov–9 Dec 2026 global list ----------
+[[actor]]
+id = "akira"
+name = "Akira"
+aliases = ["Akira ransomware", "Akira"]
+slugs = ["akira"]
+context = true
+note = "Erowa (CH). Context: Akira is a common Japanese name"
+
+[[actor]]
+id = "rhysida"
+name = "Rhysida"
+aliases = ["Rhysida"]
+slugs = ["rhysida"]
+note = "City of Clarkesville, Garcia Law, Gibson Hill; MY, PH, TH, VN claims"
+
+[[actor]]
+id = "braincipher"
+name = "Brain Cipher"
+aliases = ["Brain Cipher", "BrainCipher"]
+slugs = ["braincipher"]
+note = "Canadian and US victims (WCB Nova Scotia, Cambridge Memorial Hospital); AU, MY, SG claims"
+
+[[actor]]
+id = "vortex"
+name = "Vortex"
+aliases = ["Vortex ransomware", "Vortex"]
+slugs = ["vortex"]
+context = true
+note = "Tolmar Pharmaceuticals, Freudenberg Medical"
+
+[[actor]]
+id = "whitearmor"
+name = "WhiteArmor"
+aliases = ["WhiteArmor", "White Armor"]
+slugs = ["whitearmor"]
+note = "JELD-WEN claim; Foxconn (TW, 2026-11-30)"
+
+[[actor]]
+id = "scarlettgroup"
+name = "ScarlettGroup"
+aliases = ["ScarlettGroup", "Scarlett Group"]
+slugs = ["scarlettgroup"]
+note = "CHU de Bordeaux (FR); IN, MY claims"
+
+[[actor]]
+id = "interlock"
+name = "Interlock"
+aliases = ["Interlock ransomware", "Interlock"]
+slugs = ["interlock"]
+context = true
+note = "American Center for Law and Justice"
+
+[[actor]]
+id = "blackeris"
+name = "BLACK-ERIS"
+aliases = ["BLACK-ERIS", "Black Eris", "BlackEris"]
+slugs = ["blackeris"]
+note = "Saudi healthcare provider claim (dmf.med.sa)"
+
+[[actor]]
+id = "play"
+name = "Play"
+aliases = ["Play ransomware", "Playcrypt", "PlayCrypt"]
+slugs = ["play"]
+note = "BLS Enterprises, SCK Contractors; AU, HK, MN, NZ claims. Bare 'Play' is never an alias (Google Play)"
+
+[[actor]]
+id = "payoutsking"
+name = "Payouts King"
+aliases = ["Payouts King", "PayoutsKing"]
+slugs = ["payoutsking"]
+note = "Proliance Surgeons, Anning Johnson (attribution provisional)"
+
+[[actor]]
+id = "anubis"
+name = "Anubis"
+aliases = ["Anubis ransomware", "Anubis"]
+slugs = ["anubis"]
+context = true
+note = "VHV Company"
+
+[[actor]]
+id = "inception"
+name = "Inception"
+aliases = ["Inception ransomware", "Inception"]
+slugs = ["inception"]
+context = true
+note = "Roche claim"
+
+[[actor]]
+id = "redwire"
+name = "Redwire"
+aliases = ["Redwire ransomware", "Redwire"]
+slugs = ["redwire"]
+context = true
+note = "Ochsner Health claim. Context: also Redwire Space"
+
+[[actor]]
+id = "emperador"
+name = "Emperador"
+aliases = ["Emperador ransomware", "Emperador"]
+slugs = ["emperador"]
+context = true
+note = "SkyNet Italia; IN, MY claims. Context: also a Philippine brandy brand"
+
+[[actor]]
+id = "silentransomgroup"
+name = "Silent Ransom Group"
+aliases = ["Silent Ransom Group", "Silentransomgroup", "Luna Moth"]
+slugs = ["silentransomgroup"]
+note = "Shook, Hardy & Bacon (listed as 'LeakedData' elsewhere)"
+
+# ---------- Added after the first APAC collection (untracked groups with APAC claims) ----------
+[[actor]]
+id = "m3rx"
+name = "M3rx"
+aliases = ["M3rx"]
+slugs = ["m3rx"]
+note = "28 claims in 30 days; AU, PK, TH victims"
+
+[[actor]]
+id = "aoqin"
+name = "Aoqin"
+aliases = ["Aoqin"]
+slugs = ["aoqin"]
+note = "CN, PK, VN victims (Ningbo Gaofa, Nhôm An Lập Phát)"

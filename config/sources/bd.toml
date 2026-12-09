@@ -141,3 +141,16 @@ gl = "BD"
 focus = "Bangla-language outlets: Bangladesh Pratidin, Kaler Kantho, Jagonews24, bdnews24 Bangla, Samakal"
 every_hours = 6
 verified = true
+
+# ---------- Ransomware leak-site claims against organisations here (issue #15) ----------
+[[source]]
+id = "bd-ransomwarelive"
+name = "ransomware.live leak-site claims (BD)"
+country = "BD"
+language = "en"
+priority = 2
+kind = "community"
+intel = "ransomware_intelligence"
+type = "ransomwarelive"
+url = "https://api.ransomware.live/v2/countryvictims/BD"
+focus = "Ransomware groups claiming victims in this country (unverified until confirmed)"

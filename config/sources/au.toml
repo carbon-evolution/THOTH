@@ -166,3 +166,16 @@ filter = true
 every_hours = 6
 focus = "Australian Strategic Policy Institute: cyber, critical infrastructure, foreign interference, Indo-Pacific tech policy"
 verified = true
+
+# ---------- Ransomware leak-site claims against organisations here (issue #15) ----------
+[[source]]
+id = "au-ransomwarelive"
+name = "ransomware.live leak-site claims (AU)"
+country = "AU"
+language = "en"
+priority = 2
+kind = "community"
+intel = "ransomware_intelligence"
+type = "ransomwarelive"
+url = "https://api.ransomware.live/v2/countryvictims/AU"
+focus = "Ransomware groups claiming victims in this country (unverified until confirmed)"

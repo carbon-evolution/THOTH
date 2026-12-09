@@ -657,3 +657,16 @@ gl = "TW"
 every_hours = 2
 focus = "Cyber incidents at Taiwanese industrial, pharma and consumer companies"
 verified = true
+
+# ---------- Ransomware leak-site claims against organisations here (issue #15) ----------
+[[source]]
+id = "tw-ransomwarelive"
+name = "ransomware.live leak-site claims (TW)"
+country = "TW"
+language = "en"
+priority = 2
+kind = "community"
+intel = "ransomware_intelligence"
+type = "ransomwarelive"
+url = "https://api.ransomware.live/v2/countryvictims/TW"
+focus = "Ransomware groups claiming victims in this country (unverified until confirmed)"

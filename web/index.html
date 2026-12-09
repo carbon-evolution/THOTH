@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="img/thoth-64.png">
 <link rel="apple-touch-icon" href="img/thoth-192.png">
 <meta name="description" content="THOTH: Threat Horizon Observation &amp; Tracking Hub. Global threat monitoring from local-language cyber news, CERT alerts and company filings.">
-<link rel="stylesheet" href="styles.css?v=20261209d">
+<link rel="stylesheet" href="styles.css?v=20261209e">
 </head>
 <body>
 <div class="viz-root">
@@ -47,6 +47,7 @@
   <select id="f-country" aria-label="Country"><option value="">All countries</option></select>
   <input id="f-company" list="companies" placeholder="Company: TSMC, 台積電, Synology…" aria-label="Company" autocomplete="off" spellcheck="false">
   <datalist id="companies"></datalist>
+  <select id="f-actor" aria-label="Ransomware group"><option value="">All ransomware groups</option></select>
   <select id="f-category" aria-label="Topic"><option value="">All topics</option></select>
   <select id="f-kind" aria-label="Source type">
     <option value="">All source types</option>
@@ -123,6 +124,14 @@
     </div>
   </div>
   <div id="watch" class="watch" hidden></div>
+</section>
+
+<section class="panel groups-panel" id="groups-panel">
+  <header><h2 class="eyebrow">Ransomware groups</h2>
+    <span class="hint">Leak-site claims are the group's word, not a confirmed breach · victims' countries and latest claims · click a group to follow it</span></header>
+  <div id="groups-kpi" class="groups-kpi"></div>
+  <div id="groups" class="groups"></div>
+  <p id="groups-unlisted" class="muted groups-unlisted" hidden></p>
 </section>
 
 <section class="panel cve-panel" id="cve-panel">
@@ -223,7 +232,7 @@
 </dialog>
 <div id="tip" class="tip" role="tooltip" hidden></div>
 </div>
-<script src="viz3d.js?v=20261209d"></script>
-<script src="app.js?v=20261209d"></script>
+<script src="viz3d.js?v=20261209e"></script>
+<script src="app.js?v=20261209e"></script>
 </body>
 </html>

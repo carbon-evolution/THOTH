@@ -16493,3 +16493,39 @@ name = "YS-infoware (亞璿資訊)"
 country = "TW"
 sector = "Enterprise software"
 aliases = ["YS-infoware", "亞璿資訊"]
+
+
+# ---------- Ransomware victims, APAC, 9 Nov–9 Dec 2026 (issue #15). Kang Chiao (kang-chiao-school) and Foxconn
+# were already watched. "claim only" = a leak-site post, no company statement or press report yet.
+[[entity]]
+id = "sanko-techno"
+name = "SANKO TECHNO (サンコーテクノ)"
+country = "JP"
+ticker = "3435"
+sector = "Construction fasteners & anchors"
+aliases = ["サンコーテクノ", "SANKO TECHNO", "Sanko Techno"]
+note = "Ransomware at an overseas subsidiary, TDnet notices (final report 2026-11-10)"
+
+[[entity]]
+id = "koka-city"
+name = "Koka City (甲賀市)"
+country = "JP"
+sector = "Local government"
+aliases = ["甲賀市", "Koka City"]
+note = "Ransomware stopped its outdoor PA broadcast system (Security NEXT, 2026-12-07)"
+
+[[entity]]
+id = "eicoh"
+name = "EiCOh"
+country = "JP"
+sector = "Unknown"
+aliases = ["EiCOh", "eicoh.com"]
+note = "Claim only: The Gentlemen leak site, 2026-11-11 (eicoh.com). Legal entity not confirmed"
+
+[[entity]]
+id = "ramcar"
+name = "Ramcar Group"
+country = "PH"
+sector = "Automotive batteries & distribution"
+aliases = ["Ramcar Group", "Ramcar"]
+note = "Claim only: N0n leak site, posted 2026-11-18 (Ramcar Group of Companies)"

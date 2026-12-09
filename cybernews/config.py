@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config"
 
-VALID_TYPES = {"rss", "html", "gnews", "kev", "mops", "edgar", "dart"}  # mops/edgar/dart: company incident filings
+VALID_TYPES = {"rss", "html", "gnews", "kev", "mops", "edgar", "dart", "ransomwarelive"}  # mops/edgar/dart: company incident filings
 # gov = government agency, cert = national CERT/CSIRT, research = university / independent institute,
 # vendor = security-company research, community = threat-intel community, news = cyber-specialist press,
 # tech = technology / IT media, investigative = investigative / digital-rights media, mainstream = national media
@@ -114,6 +114,7 @@ class Config:
     keywords: dict[str, dict[str, list[str]]]  # lang -> category -> terms
     sources: list[Source] = field(default_factory=list)
     watchlist: list[dict] = field(default_factory=list)  # companies to follow (config/watchlist.toml)
+    actors: list[dict] = field(default_factory=list)  # ransomware groups (config/actors.toml)
 
     def path(self, rel: str) -> Path:
         return ROOT / rel
@@ -211,6 +212,40 @@ def load_watchlist(errors: list[str] | None = None) -> list[dict]:
     return out
 
 
+def actor_key(name: str) -> str:
+    """'The Gentlemen', 'thegentlemen' and 'TheGentlemen' are one leak-site name."""
+    return re.sub(r"[^0-9a-z]", "", (name or "").casefold())
+
+
+def load_actors(errors: list[str] | None = None) -> list[dict]:
+    """Ransomware groups: id, name, aliases (keyword rules), ransomware.live slugs, context (alias is also a word)."""
+    errors = errors if errors is not None else []
+    path = CONFIG / "actors.toml"
+    if not path.exists():
+        return []
+    out, seen, slugs = [], set(), {}
+    for a in _read(path).get("actor", []):
+        aid = a.get("id", "")
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", aid) or aid in seen:
+            errors.append(f"actors.toml: bad or duplicate id {aid!r}")
+            continue
+        aliases = [x for x in a.get("aliases", []) if isinstance(x, str) and x.strip()]
+        if not a.get("name") or not aliases:
+            errors.append(f"actors.toml: {aid}: name and aliases are required")
+            continue
+        unknown = set(a) - {"id", "name", "aliases", "slugs", "context", "note"}
+        if unknown:
+            errors.append(f"actors.toml: {aid}: unknown fields {sorted(unknown)}")
+        keys = {actor_key(x) for x in [*a.get("slugs", []), a["name"]] if actor_key(x)}
+        for k in keys:
+            if slugs.setdefault(k, aid) != aid:
+                errors.append(f"actors.toml: {aid}: leak-site name {k!r} is already {slugs[k]}")
+        seen.add(aid)
+        out.append({"id": aid, "name": a["name"], "aliases": aliases, "slugs": sorted(keys),
+                    "context": bool(a.get("context", False)), "note": a.get("note", "")})
+    return out
+
+
 def load(errors: list[str] | None = None) -> Config:
     settings = _read(CONFIG / "settings.toml")
     cats = [Category(**c) for c in _read(CONFIG / "categories.toml")["category"]]
@@ -219,4 +254,4 @@ def load(errors: list[str] | None = None) -> Config:
         keywords[f.stem] = {k: list(v) for k, v in _read(f).items() if isinstance(v, list)}
         # `_ambiguous` is kept under its own key; the classifier treats it specially.
     return Config(settings=settings, categories=cats, keywords=keywords,
-                  sources=load_sources(errors), watchlist=load_watchlist(errors))
+                  sources=load_sources(errors), watchlist=load_watchlist(errors), actors=load_actors(errors))

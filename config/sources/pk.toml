@@ -104,3 +104,16 @@ filter = true
 focus = "Urdu national daily, general feed"
 every_hours = 3
 verified = true
+
+# ---------- Ransomware leak-site claims against organisations here (issue #15) ----------
+[[source]]
+id = "pk-ransomwarelive"
+name = "ransomware.live leak-site claims (PK)"
+country = "PK"
+language = "en"
+priority = 2
+kind = "community"
+intel = "ransomware_intelligence"
+type = "ransomwarelive"
+url = "https://api.ransomware.live/v2/countryvictims/PK"
+focus = "Ransomware groups claiming victims in this country (unverified until confirmed)"

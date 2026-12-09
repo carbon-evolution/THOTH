@@ -273,3 +273,16 @@ verified = true
 # focus = "Cyber incidents at major Vietnamese companies (company is the victim), from any outlet Google News indexes in Vietnam"
 # verified = false
 
+
+# ---------- Ransomware leak-site claims against organisations here (issue #15) ----------
+[[source]]
+id = "vn-ransomwarelive"
+name = "ransomware.live leak-site claims (VN)"
+country = "VN"
+language = "en"
+priority = 2
+kind = "community"
+intel = "ransomware_intelligence"
+type = "ransomwarelive"
+url = "https://api.ransomware.live/v2/countryvictims/VN"
+focus = "Ransomware groups claiming victims in this country (unverified until confirmed)"

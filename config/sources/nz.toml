@@ -124,3 +124,16 @@ type = "rss"
 url = "https://securitybrief.co.nz/rss"
 focus = "NZ/APAC security trade news (same newsroom as SecurityBrief AU and Asia)"
 verified = true
+
+# ---------- Ransomware leak-site claims against organisations here (issue #15) ----------
+[[source]]
+id = "nz-ransomwarelive"
+name = "ransomware.live leak-site claims (NZ)"
+country = "NZ"
+language = "en"
+priority = 2
+kind = "community"
+intel = "ransomware_intelligence"
+type = "ransomwarelive"
+url = "https://api.ransomware.live/v2/countryvictims/NZ"
+focus = "Ransomware groups claiming victims in this country (unverified until confirmed)"

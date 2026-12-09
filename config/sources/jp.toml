@@ -457,3 +457,16 @@ url = "http://feeds.feedburner.com/tm-security-blog"
 filter = true
 every_hours = 6
 verified = true
+
+# ---------- Ransomware leak-site claims against organisations here (issue #15) ----------
+[[source]]
+id = "jp-ransomwarelive"
+name = "ransomware.live leak-site claims (JP)"
+country = "JP"
+language = "en"
+priority = 2
+kind = "community"
+intel = "ransomware_intelligence"
+type = "ransomwarelive"
+url = "https://api.ransomware.live/v2/countryvictims/JP"
+focus = "Ransomware groups claiming victims in this country (unverified until confirmed)"

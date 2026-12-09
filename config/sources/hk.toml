@@ -181,3 +181,16 @@ filter = true
 focus = "PCPD, police cyber unit, government breach statements"
 every_hours = 2
 verified = true
+
+# ---------- Ransomware leak-site claims against organisations here (issue #15) ----------
+[[source]]
+id = "hk-ransomwarelive"
+name = "ransomware.live leak-site claims (HK)"
+country = "HK"
+language = "en"
+priority = 2
+kind = "community"
+intel = "ransomware_intelligence"
+type = "ransomwarelive"
+url = "https://api.ransomware.live/v2/countryvictims/HK"
+focus = "Ransomware groups claiming victims in this country (unverified until confirmed)"

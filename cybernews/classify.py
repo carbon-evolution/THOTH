@@ -155,12 +155,54 @@ class EntityMatcher:
         self.exclude = {e["id"]: [norm(x) for x in e.get("exclude", [])] for e in entities if e.get("exclude")}
 
     def find(self, title: str, summary: str = "") -> list[str]:
+        if LEAK_POST.match(title or ""):
+            # a leak-site post: the victim is named in the headline; the snippet is the group's own text, which names
+            # the victim's clients and partners (JKS Architects' post names Toyota)
+            summary = ""
         text = f"{title}\n{summary}"
         hit = {eid for eid, _ in self.index.matches(text)}
         if hit & self.exclude.keys():
             low = norm(text)
             hit = {eid for eid in hit if not any(x in low for x in self.exclude.get(eid, ()))}
         return [eid for eid in self.order if eid in hit]  # watchlist order, as before
+
+
+# A leak-site post names its group first: the ransomware.live RSS ("🏴‍☠️ Qilin has just published a new victim : X")
+# and the ransomwarelive fetcher ("Qilin ransomware group claims X on its leak site").
+LEAK_POST = re.compile(r"^\W*(.+?) (?:has just published a new victim|ransomware group claims)\b", re.I)
+# A ransomware story, for group names that are also ordinary words (Play, Akira, Everest, 麒麟)
+RANSOM_CONTEXT = re.compile(
+    r"ransom|勒索|贖金|赎金|ランサム|身代金|랜섬|leak.?site|extort|恐嚇|恐吓|暗網|暗网|ダークウェブ|다크웹|dark ?web|"
+    r"threat (?:actor|group)|hack(?:er|ing) group|cybercrim|\bgang\b|駭客組織|黑客組織|黑客组织|ハッカー集団|해킹 ?조직|해커 ?조직|"
+    r"tebusan|chuộc|เรียกค่าไถ่|फिरौती|rançon|erpress|rescate|resgate|new victim", re.I)
+
+
+class ActorMatcher:
+    """Finds ransomware groups (config/actors.toml) in a headline + snippet. A leak-site post is about its own group
+    only (the victim's name may contain another group's name: 'Eclipse Foundation' posted by Qilin)."""
+
+    def __init__(self, actors: list[dict]):
+        from .config import actor_key
+        self.key = actor_key
+        self.order = [a["id"] for a in actors]
+        self.index = AliasIndex([(a["id"], x) for a in actors for x in a["aliases"]])
+        self.context = {a["id"] for a in actors if a["context"]}
+        self.by_slug = {k: a["id"] for a in actors for k in a["slugs"]}
+
+    def leak_group(self, title: str) -> str | None:
+        """The group of a leak-site post title, as an actor id (None: not a post, or a group not in actors.toml)."""
+        m = LEAK_POST.match(title or "")
+        return self.by_slug.get(self.key(m.group(1))) if m else None
+
+    def find(self, title: str, summary: str = "", categories=()) -> list[str]:
+        if LEAK_POST.match(title or ""):
+            g = self.leak_group(title)
+            return [g] if g else []
+        text = f"{title}\n{summary}"
+        hit = {aid for aid, _ in self.index.matches(text)}
+        if hit & self.context and not ("ransomware" in categories or RANSOM_CONTEXT.search(text)):
+            hit -= self.context
+        return [aid for aid in self.order if aid in hit]
 
 
 def severity(score: float, kev_hits: int = 0, max_cvss: float | None = None) -> str:
