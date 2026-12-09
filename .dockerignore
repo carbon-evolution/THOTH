@@ -10,3 +10,4 @@ backups/
 .playwright-mcp
 *.md
 !README.md
+.hypothesis/

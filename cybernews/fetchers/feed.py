@@ -22,7 +22,7 @@ def clean(text: str | None, limit: int = 600) -> str:
         return ""
     text = htmllib.unescape(TAG_RE.sub(" ", htmllib.unescape(text)))
     text = WS_RE.sub(" ", text).strip()
-    return text[:limit]
+    return text[:limit].rstrip()
 
 
 def parse_date(value: str | None) -> datetime | None:
@@ -47,7 +47,11 @@ def parse_date(value: str | None) -> datetime | None:
                 return None
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
-    return min(dt.astimezone(timezone.utc), datetime.now(timezone.utc))
+    try:
+        dt = dt.astimezone(timezone.utc)
+    except OverflowError:  # "0001-01-01T00:00:00+01:00" (CMS placeholder) is before year 1 in UTC
+        return None
+    return min(dt, datetime.now(timezone.utc))
 
 
 CLOSING = (b"</rss>", b"</feed>", b"</rdf:RDF>", b"</RDF>")
@@ -58,11 +62,15 @@ def _root(body: bytes) -> ET.Element:
     try:
         return ET.fromstring(body)
     except ET.ParseError:
-        # Some CMSs append warnings or tracking HTML after the feed: cut at the closing tag.
-        end = max(body.rfind(t) + len(t) if body.rfind(t) >= 0 else -1 for t in CLOSING)
-        if end <= 0:
-            raise
-        return ET.fromstring(body[:end])
+        # Some CMSs append warnings or tracking HTML after the feed: cut at the closing tag. The junk may itself
+        # contain another feed's closing tag (an RSS body followed by "</feed>"), so try each cut, last first.
+        ends = sorted({body.rfind(t) + len(t) for t in CLOSING if body.rfind(t) >= 0}, reverse=True)
+        for end in ends:
+            try:
+                return ET.fromstring(body[:end])
+            except ET.ParseError:
+                continue
+        raise
 
 
 def parse(body: bytes) -> list[dict]:

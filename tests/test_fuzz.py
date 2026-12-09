@@ -1,0 +1,139 @@
+"""Property-based fuzz tests (Hypothesis) for code that parses untrusted input.
+
+Feed bodies, titles and URLs all come from third-party servers. These properties check that the parsers never fail
+in a way their callers don't expect, on arbitrary input, not just the hand-picked samples in the other tests.
+The run is derandomized (fixed seed) and bounded, so CI is deterministic and fast.
+"""
+import re
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from xml.sax.saxutils import escape
+
+from hypothesis import HealthCheck, example, given, settings
+from hypothesis import strategies as st
+
+from cybernews.classify import canonical_url, norm, story_key
+from cybernews.fetchers.feed import clean, parse, parse_date
+
+settings.register_profile(
+    "ci", derandomize=True, max_examples=150, deadline=None, suppress_health_check=[HealthCheck.too_slow]
+)
+settings.load_profile("ci")
+
+ITEM_KEYS = {"url", "title", "summary", "published", "publisher"}
+
+# Characters XML 1.0 can carry (no control characters, lone surrogates or U+FFFE/U+FFFF).
+XML_CHARS = st.characters(blacklist_categories=("Cs", "Cc"), blacklist_characters="￾￿")
+xml_text = st.text(alphabet=XML_CHARS, max_size=80)
+
+# Fixed UTC offsets: a date at the edge of the calendar (year 1, year 9999) with an offset leaves the
+# datetime range when converted to UTC.
+offsets = st.timedeltas(min_value=timedelta(hours=-23, minutes=-59), max_value=timedelta(hours=23, minutes=59))
+edge_dates = st.tuples(st.sampled_from([datetime.min, datetime.max]), offsets).map(
+    lambda p: p[0].replace(tzinfo=timezone(p[1])).isoformat()
+)
+date_like = st.one_of(
+    st.datetimes(timezones=st.none() | st.timezones()).map(lambda d: d.isoformat()),
+    st.datetimes(timezones=st.just(timezone.utc)).map(lambda d: d.strftime("%a, %d %b %Y %H:%M:%S %z")),
+    st.from_regex(r"\A\d{1,2}/\d{1,2}/\d{1,5} \d{1,2}:\d{2}(:\d{2})?( [AP]M)?\Z"),
+    edge_dates,
+)
+
+
+def check_items(items):
+    assert isinstance(items, list)
+    for it in items:
+        assert set(it) == ITEM_KEYS
+        assert it["url"] and it["title"]
+        assert len(it["title"]) <= 300 and len(it["summary"]) <= 600 and len(it["publisher"]) <= 120
+        p = it["published"]
+        assert p is None or (p.utcoffset() == timedelta(0) and p <= datetime.now(timezone.utc))
+
+
+def parse_or_parse_error(body: bytes):
+    """parse() may reject a body only with ET.ParseError, which the collector reports as a source error."""
+    try:
+        items = parse(body)
+    except ET.ParseError:
+        return None
+    check_items(items)
+    return items
+
+
+@given(st.binary(max_size=2048))
+def test_parse_arbitrary_bytes(body):
+    parse_or_parse_error(body)
+
+
+@given(st.sampled_from([b"<rss><channel>", b"<?xml version='1.0'?><feed>", b"\xef\xbb\xbf<rss>"]), st.binary(max_size=512))
+def test_parse_garbage_after_a_feed_prefix(head, tail):
+    parse_or_parse_error(head + tail)
+
+
+@given(
+    st.lists(st.tuples(xml_text, xml_text, xml_text, st.one_of(date_like, xml_text)), max_size=5),
+    st.sampled_from(["rss", "atom"]),
+    st.binary(max_size=64),
+)
+@example([("t", "a", "", "0001-01-01T00:00:00+01:00")], "rss", b"")  # #35: one bad date used to fail the feed
+@example([("t", "a", "", "")], "rss", b"</feed>")  # junk holding another feed's closing tag used to fail the feed
+def test_well_formed_feeds_keep_every_titled_item(entries, flavour, trailer):
+    """Random text in every field of an RSS or Atom feed, plus junk after the closing tag (some CMSs append it)."""
+    parts = []
+    for title, link, summary, date in entries:
+        t, s, d = escape(title), escape(summary), escape(date)
+        if flavour == "rss":
+            parts.append(f"<item><title>{t}</title><link>https://x.test/{escape(link)}</link>"
+                         f"<description>{s}</description><pubDate>{d}</pubDate></item>")
+        else:
+            href = escape(f"https://x.test/{link}", {'"': "&quot;"})
+            parts.append(f'<entry><title>{t}</title><link href="{href}"/>'
+                         f"<summary>{s}</summary><updated>{d}</updated></entry>")
+    if flavour == "rss":
+        doc = "<rss><channel>" + "".join(parts) + "</channel></rss>"
+    else:
+        doc = '<feed xmlns="http://www.w3.org/2005/Atom">' + "".join(parts) + "</feed>"
+    items = parse_or_parse_error(doc.encode() + b"\n" + trailer)
+    assert items is not None, "a well-formed feed must parse"
+    assert len(items) == sum(1 for title, *_ in entries if clean(title, 300))
+
+
+@given(st.one_of(st.text(max_size=40), date_like))
+@example("0001-01-01T00:00:00+01:00")  # #35: converting to UTC used to raise OverflowError
+@example("9999-12-31T23:59:59-05:00")
+def test_parse_date_is_none_or_utc_not_in_future(value):
+    dt = parse_date(value)
+    assert dt is None or (dt.utcoffset() == timedelta(0) and dt <= datetime.now(timezone.utc))
+
+
+@given(st.text(max_size=300), st.integers(min_value=0, max_value=700))
+@example("0000000\r0", 8)  # a cut at whitespace used to leave a trailing space
+def test_clean_strips_tags_and_respects_limit(text, limit):
+    out = clean(text, limit)
+    assert len(out) <= limit
+    assert out == out.strip() and "  " not in out
+
+
+@given(st.text(max_size=200))
+def test_norm_is_idempotent(text):
+    assert norm(norm(text)) == norm(text)
+
+
+@given(st.text(max_size=200))
+def test_story_key_ignores_case_punctuation_and_spacing(title):
+    key = story_key(title)
+    assert re.fullmatch(r"[0-9a-f]{16}", key)
+    assert story_key(f"  {title.upper()} !?") == story_key(title.upper())
+    assert story_key(" - ".join(title.split())) == story_key(title)
+
+
+@given(
+    st.text(max_size=200),
+    st.sampled_from(["utm_source", "utm_campaign", "fbclid", "gclid", "ref", "cmpid"]),
+    st.text(alphabet="abcXYZ019-_.", max_size=12),
+)
+def test_canonical_url_is_idempotent_and_drops_tracking(url, param, value):
+    once = canonical_url(url)
+    assert canonical_url(once) == once
+    assert "#" not in once
+    assert canonical_url(f"https://x.test/a?{param}={value}") == "https://x.test/a"

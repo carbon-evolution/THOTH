@@ -39,6 +39,8 @@ that hide inside common words (for example 台電 inside 一台電腦). Then `ma
 * Schema changes go in a new `migrations/NNNN_name.sql`; never edit an applied migration.
 * If you change `web/styles.css`, `web/app.js` or `web/viz3d.js`, bump the `?v=` tag in `web/index.html`.
 * Store only headline, snippet and link: never full article text.
+* Parsers of untrusted input (`cybernews/fetchers/feed.py`, `classify.story_key` / `canonical_url`) have Hypothesis
+  properties in `tests/test_fuzz.py`. When one finds a crash, fix the parser and pin the case with `@example`.
 
 ## Before opening a pull request
 
