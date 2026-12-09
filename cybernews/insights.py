@@ -427,7 +427,10 @@ def _vendor_entities() -> frozenset:
 
 
 GAP = timedelta(days=4)  # reports further apart than this start a new incident
-MAX_INCIDENTS = 40  # cards; the 3D view draws the first INC_LANES (app.js) of them
+# The Cards view lists every card; the 3D view draws the first INC_LANES (app.js). The cap only guards the payload:
+# a newest-first cap of 40 once hid a confirmed 37-outlet breach (TSMC, Nov 2026) at rank 95.
+MAX_INCIDENTS = 1000
+LEVEL_RANK = {"filing": 0, "official": 1, "confirmed": 2, "corroborated": 3, "claimed": 4, "reported": 5}
 CONFIRMED = re.compile(r"證實|证实|確認|确认|首度回應|回應|回应|聲明|声明|発表|認め|확인|confirm|acknowledg|xác nhận|confirmó|"
                        r"confirma|bestätigt|επιβεβαιώνει|potwierdz|подтверд", re.I)
 # A listed company disclosing its own incident (often relayed from a stock-exchange notice by one business outlet):
@@ -463,6 +466,27 @@ def _confidence(rows: list[dict]) -> tuple[str, str]:
     if any(CLAIMED.search(r["title"]) for r in rows):
         return "claimed", "Attacker claim, not confirmed yet"
     return "reported", "Single or few reports"
+
+
+def _significance(i: dict) -> tuple:
+    """Biggest first: confidence level, then how many outlets and reports, then the most recent."""
+    return LEVEL_RANK[i["level"]], -i["outlets"], -i["reports"], -i["last_seen"].timestamp()
+
+
+def one_card_per_company(incidents: list[dict]) -> list[dict]:
+    """One card per company, led by its most significant incident in the range (a confirmed breach, not a later
+    roundup that names the company); its other incidents are listed on the card, newest first. Cards are ranked
+    by the significance of their lead incident."""
+    cards: dict[str, dict] = {}
+    for inc in sorted(incidents, key=_significance):
+        card = cards.setdefault(inc["entity"]["id"], {**inc, "others": []})
+        if card["first_seen"] != inc["first_seen"]:
+            card["others"].append({"first_seen": inc["first_seen"], "last_seen": inc["last_seen"],
+                                   "reports": inc["reports"], "level": inc["level"], "headline": inc["headline"],
+                                   "headline_url": inc["headline_url"]})
+    for card in cards.values():
+        card["others"].sort(key=lambda o: o["first_seen"], reverse=True)
+    return list(cards.values())
 
 
 def watch(c, p: dict) -> dict:
@@ -643,17 +667,7 @@ def watch(c, p: dict) -> dict:
         for d in info:
             d["in_reports"] = d["cve"] in own
         inc["cves"] = sorted(info, key=lambda d: (not d.get("kev"), -(d.get("cvss") or 0)))[:8]
-    rank = {"filing": 0, "official": 1, "confirmed": 2, "corroborated": 3, "claimed": 4, "reported": 5}
-    incidents.sort(key=lambda i: (-i["last_seen"].timestamp() // 86400, rank[i["level"]], -i["reports"]))
-    # one card per company: its newest incident; the company's earlier, separate incidents are listed on that card
-    latest: dict[str, dict] = {}
-    for inc in incidents:
-        first = latest.setdefault(inc["entity"]["id"], {**inc, "earlier": []})
-        if first["first_seen"] != inc["first_seen"]:
-            first["earlier"].append({"first_seen": inc["first_seen"], "last_seen": inc["last_seen"],
-                                     "reports": inc["reports"], "level": inc["level"], "headline": inc["headline"],
-                                     "headline_url": inc["headline_url"]})
-    incidents = list(latest.values())
+    incidents = one_card_per_company(incidents)
     return {"watched": len(watchlist()), "days": days, "total": len(incidents), "incidents": incidents[:MAX_INCIDENTS],
             "covered": covered[:10],
             "watched_here": sum(1 for e in watchlist() if in_place(e, _list(p.get("country") or ""),
