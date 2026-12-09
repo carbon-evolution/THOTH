@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import os
 import re
+import unicodedata
 from datetime import timedelta
 from functools import lru_cache
 
@@ -398,13 +399,27 @@ CORE_TOPICS = {"breach", "ransomware", "cyberattack", "malware"}
 TIER = {"gov": 0, "cert": 0, "news": 1, "research": 1, "vendor": 1, "community": 1, "tech": 2, "investigative": 2,
         "mainstream": 3}
 TIER_LABEL = ["Official", "Security press & research", "Tech & investigative media", "National media"]
-FILING_TYPES = {"mops": "the Taiwan stock exchange", "edgar": "the US SEC", "dart": "Korea's FSS (DART)"}
+FILING_TYPES = {"mops": "the Taiwan stock exchange", "edgar": "the US SEC", "dart": "Korea's FSS (DART)",
+                "tdnet": "the Tokyo Stock Exchange (TDnet)"}
+# Japanese timely disclosures arrive as Nikkei 会社情報DIGITAL headlines (via Google News), e.g.
+# "ニトリホールディングス[9843]：当社システムへの不正アクセスによる…お知らせ 2026年11月9日(適時開示)". An incident
+# notice (not a product launch or an earnings note) is the company's own filing.
+TDNET = re.compile(r"^(?P<name>[^\[\]：:]{2,40})\[(?P<code>[0-9][0-9A-Z]{3})\]：.*適時開示")
+TDNET_INCIDENT = re.compile(r"不正アクセス|サイバー攻撃|ランサムウェア|漏え?い|漏洩|流出|情報セキュリティ(?:インシデント|事案)")
+TDNET_NOTICE = re.compile(r"お知らせ|お詫び|ご報告|について|最終報|第[一二三四五六七八九十0-9０-９]+報|続報")
+# A new security officer is governance, not an attack (MOPS "資訊安全主管異動").
+FILING_NOT_INCIDENT = re.compile(r"主管異動|資安長異動|資訊安全.{0,4}主管.{0,4}異動")
+FILER_TICKER = re.compile(r"[(（](\d{4,6})[)）]")
 # Headlines about a company's own security products, research, forecasts or awards: they mention attacks but are
 # not an attack on the company (Hitachi launching a monitoring technology, a "hackathon" 黑客松, an award).
 NOT_INCIDENT = re.compile(r"提供開始|を開発|技術開発|受賞|アワード|予測|セミナー|ウェビナー|構想を発表|預測|预测|黑客松|駭客松|"
                           r"hackathon|award|forecast|predict|webinar|partnership|"
                           r"출시|수상|전망|협약|세미나|칼럼|컬럼|인터뷰|기고|콘퍼런스|컨퍼런스|포럼|전략|"
-                          r"インタビュー|寄稿|コラム|講演|專訪|专访|論壇|论坛|interview|column|op-ed|conference", re.I)
+                          r"インタビュー|寄稿|コラム|講演|專訪|专访|論壇|论坛|interview|column|op-ed|conference|"
+                          # a denial is not an incident: "SingNet e-mail disrupted …; no cyberattack: Singtel"
+                          r"\bno (?:signs? of |evidence of |indication of )?(?:an? )?cyber ?-?attack|"
+                          r"\bnot (?:an? |caused by (?:an? )?)?cyber ?-?attack|ruled out (?:an? )?cyber|\bno (?:hacking|malicious)|"
+                          r"bukan (?:akibat )?serangan siber|攻擊能力|攻击能力", re.I)
 # Something happened to the company: at least one headline must say so (press-only incidents), so commentary such
 # as an executive saying "AI hacking is a cyber pandemic" is not an incident at that company.
 VICTIM = re.compile(r"breach|hack(?:ed|ers? (?:hit|target|breach|stole|claim))|attack(?:ed)?\b|ransomware|leak|compromis|"
@@ -412,7 +427,10 @@ VICTIM = re.compile(r"breach|hack(?:ed|ers? (?:hit|target|breach|stole|claim))|a
                     r"不正アクセス|漏えい|漏洩|流出|攻撃を受け|サイバー攻撃|被害|ランサム|障害|停止|"
                     r"遭駭|遭骇|遭駭客|遭黑客|外洩|外泄|洩漏|泄露|洩露|攻擊|攻击|入侵|勒索|駭客|黑客|資安事件|资安事件|个资|個資|"
                     r"유출|피해|해킹 ?(?:사고|공격|당|에|으로|피해)|해킹당|뚫|침해|랜섬웨어|공격|사고|"
-                    r"serangan|bocor|kebocoran|diretas|peretas|tấn công|rò rỉ|lộ lọt|ถูกแฮก|รั่วไหล|โจมตี|"
+                    r"serangan|bocor|kebocoran|diretas|peretas|digodam|penggodam|dibobol|bobol|diserang|ceroboh|tebusan|"
+                    r"tấn công|rò rỉ|lộ lọt|lộ dữ liệu|đánh cắp|xâm nhập|tống tiền|na-hack|nahack|tagas|"
+                    r"ถูกแฮก|ถูกแฮ็ก|โดนแฮก|โดนแฮ็ก|รั่วไหล|ข้อมูลหลุด|เรียกค่าไถ่|โจมตี|"
+                    r"泄漏|網攻|网攻|竊取|窃取|盜取|盗取|被盜|被盗|被黑|未經授權|未经授权|異常存取|"
                     r"Cyberangriff|Datenleck|cyberattaque|fuite|ciberataque|filtración|violación", re.I)
 # A flaw in a vendor's product (exploited at its customers) is not an incident at the vendor: for watchlist companies
 # linked to a CVE vendor in vendors.toml, a report with CVEs or flaw wording does not count as an attack on them.
@@ -435,18 +453,25 @@ CONFIRMED = re.compile(r"證實|证实|確認|确认|首度回應|回應|回应|
                        r"confirma|bestätigt|επιβεβαιώνει|potwierdz|подтверд", re.I)
 # A listed company disclosing its own incident (often relayed from a stock-exchange notice by one business outlet):
 # one report is enough to list it, at "reported" confidence.
-DISCLOSED = re.compile(r"\breports?\b|disclos|announc|notif|confirm|acknowledg|says|said|"
+DISCLOSED = re.compile(r"\breports?\b|\bflag(?:s|ged)?\b|disclos|announc|notif|confirm|acknowledg|says|said|"
                        r"يعلن|تعلن|أعلن|يكشف|تكشف|إفصاح|أفصح|تؤكد|يؤكد|açıkla|duyurdu|doğruladı|"
                        r"מודיע|הודיע|发布公告|公告|發布重訊|重訊|適時開示|공시", re.I)
 LEAK_SITE = "ransomware_intelligence"  # source intel of leak-site trackers (ransomware.live)
 CLAIMED = re.compile(r"聲稱|声称|宣稱|宣称|揚言|嗆|暗網|暗网|claim|threat|dark web|leak site|主張|주장|tuyên bố|reivindic", re.I)
 
 
+OUTLET_ALIASES = {"it chosun": "it조선", "zdnet korea": "지디넷코리아"}  # same outlet, English name
+
+
 def _outlet_key(name: str) -> str:
     """'iThome 資安' and 'iThome', or 'X (Google News)' and 'X', are one outlet."""
     k = re.sub(r"\s*[(（][^)）]*[)）]|\s+from\s+.*$", "", name or "", flags=re.I)
     k = re.sub(r"\s+(資安|资安|security|news|新聞網|新闻网)$", "", k.strip(), flags=re.I)
-    return k.casefold()
+    m = re.fullmatch(r"(\S*[^\x00-\x7f]\S*)\s+[A-Za-z][\w .&-]*", k)  # '데일리시큐 Dailysecu' -> '데일리시큐'
+    if m:
+        k = m.group(1)
+    k = k.casefold()
+    return OUTLET_ALIASES.get(k, k)
 
 
 def _confidence(rows: list[dict]) -> tuple[str, str]:
@@ -504,22 +529,39 @@ def watch(c, p: dict) -> dict:
                   a.severity, a.categories, a.entities, a.cves, a.published_at, a.story_key, s.name AS source_name,
                   s.type AS source_type, s.intel AS source_intel
            FROM articles a JOIN sources s ON s.id = a.source_id
-           WHERE (a.entities <> '{}' OR s.type = ANY(%s)) AND a.published_at >= now() - make_interval(secs => %s)
+           WHERE (a.entities <> '{}' OR s.type = ANY(%s) OR a.title LIKE '%%(適時開示)%%')
+             AND a.published_at >= now() - make_interval(secs => %s)
            ORDER BY a.published_at""", [list(FILING_TYPES), days * 86400]).fetchall()
     per: dict[str, list[list[dict]]] = {}
     for r in rows:
-        if not (set(r["categories"]) & INCIDENT_TOPICS or r["kind"] in ("gov", "cert")):
+        td = TDNET.search(r["title"] or "")
+        if td:
+            if TDNET_INCIDENT.search(r["title"]) and TDNET_NOTICE.search(r["title"]):
+                r["source_type"] = "tdnet"  # the company's own incident notice: a filing
+            elif not r["entities"]:
+                continue  # an untagged 適時開示 that is not an incident notice (earnings, a product)
+        if r["source_type"] in FILING_TYPES and FILING_NOT_INCIDENT.search(r["title"]):
+            continue  # a new security officer, not an attack
+        if not (set(r["categories"]) & INCIDENT_TOPICS or r["kind"] in ("gov", "cert") or r["source_type"] == "tdnet"):
             continue
         if r["source_intel"] == "vendor_psirt":
             continue  # a product advisory names the vendor whose product is affected, not a victim
         eids = list(r["entities"])
-        if not eids and r["source_type"] in FILING_TYPES:
-            # a filing by a company that is not on the watchlist still gets its own incident card
-            name = (r["publisher"] or r["source_name"]).split(" via ")[0]
-            eid = "filer:" + name.casefold()
-            ents.setdefault(eid, {"id": eid, "name": name, "aliases": [name], "country": r["country"],
-                                  "ticker": "", "sector": "", "unwatched": True})
-            eids = [eid]
+        if r["source_type"] in FILING_TYPES:
+            # The filer is the victim: it gets its own card even when the filing also names a watched company (its
+            # vendor, e.g. the Cyberbiz e-shop platform named in eight retailers' MOPS filings in Nov 2026).
+            if r["source_type"] == "tdnet":
+                name, tk = unicodedata.normalize("NFKC", td["name"]), td["code"]
+            else:
+                name = (r["publisher"] or r["source_name"]).split(" via ")[0]
+                m = FILER_TICKER.search(r["title"])
+                tk = m.group(1) if m else ""
+            if not any((tk and ents.get(e, {}).get("ticker") == tk) or name in ents.get(e, {}).get("aliases", ())
+                       for e in eids):
+                eid = "filer:" + name.casefold()
+                ents.setdefault(eid, {"id": eid, "name": name, "aliases": [name], "country": r["country"],
+                                      "ticker": tk, "sector": "", "unwatched": True})
+                eids.append(eid)
         for eid in eids:
             if eid not in ents:
                 continue
@@ -534,20 +576,28 @@ def watch(c, p: dict) -> dict:
         for g in groups:
             outlets = {_outlet_key(r["publisher"] or r["source_name"]) for r in g}
             level, why = _confidence(g)
-            def about_attack(r, eid=eid):
+            def _about_attack(r, eid=eid):
                 if r["source_type"] in FILING_TYPES:
                     return True
                 if eid in _vendor_entities() and (r["cves"] or PRODUCT_FLAW.search(r["title"])):
                     return False  # its product's flaw, exploited elsewhere
                 return bool(set(r["categories"]) & CORE_TOPICS) and not NOT_INCIDENT.search(r["title"]) and \
                     (eid.startswith("filer:") or eid in _matcher().find(r["title"]))
+            attack = {r["id"]: _about_attack(r) for r in g}  # once per report: the alias matcher is the costly part
+
+            def about_attack(r, attack=attack):
+                return attack[r["id"]]
+            attack_titles = len({r["title"] for r in g if attack[r["id"]]})
             if level != "filing" and not any(about_attack(r) for r in g):
                 continue  # fraud-awareness, patch news, CERT advisories or a passing mention are not an incident there
             named = eid.startswith("filer:") or eid in _matcher().find(g[0]["title"])
             # one report is enough for a leak-site post naming the company, or a listed company disclosing its own
             # incident (e.g. Argaam relaying a Tadawul notice)
             single = any(about_attack(r) and VICTIM.search(r["title"]) and
-                         (r["source_intel"] == LEAK_SITE or (ents[eid].get("ticker") and DISCLOSED.search(r["title"])))
+                         (r["source_intel"] == LEAK_SITE or
+                          # a listed company's own disclosure, or an unlisted one its outlet covered in 3+ headlines
+                          ((ents[eid].get("ticker") or attack_titles >= 3)
+                           and DISCLOSED.search(r["title"])))
                          for r in g)
             if single and level == "reported" and len(outlets) < 2:
                 why = "Single report: listed company disclosed it"

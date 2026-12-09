@@ -704,7 +704,7 @@ id = "hsbc"
 name = "HSBC"
 country = "HK"
 sector = "Banking"
-aliases = ["HSBC", "滙豐", "汇丰"]
+aliases = ["HSBC", "滙豐", "汇丰", "匯豐銀行", "台灣匯豐", "匯豐臺灣", "匯豐(台灣)"]
 
 [[entity]]
 id = "pccw"
@@ -712,6 +712,7 @@ name = "PCCW / HKT"
 country = "HK"
 sector = "Telecommunications"
 aliases = ["PCCW", "HKT", "電訊盈科", "香港電訊"]
+exclude = ["HKT實驗室"]
 
 [[entity]]
 id = "mtr"
@@ -725,7 +726,8 @@ id = "hk-octopus"
 name = "Octopus Cards"
 country = "HK"
 sector = "Payments"
-aliases = ["Octopus Cards", "八達通", "八达通"]
+aliases = ["Octopus Cards", "八達通", "八达通", "Octopus", "Octopus Holdings", "Octopus Card"]
+exclude = ["Octopus Deploy", "Natec Octopus", "Octopus Energy"]
 
 
 # MO
@@ -774,6 +776,7 @@ name = "UOB"
 country = "SG"
 sector = "Banking"
 aliases = ["UOB", "大華銀行", "大华银行"]
+exclude = ["UOB Kay Hian", "UOB-Kay Hian", "UOBKH"]
 
 [[entity]]
 id = "singapore-airlines"
@@ -1118,7 +1121,7 @@ id = "thai-airways"
 name = "Thai Airways"
 country = "TH"
 sector = "Aviation"
-aliases = ["Thai Airways", "การบินไทย"]
+aliases = ["Thai Airways", "การบินไทย", "泰國航空", "泰国航空", "タイ国際航空", "타이항공"]
 
 [[entity]]
 id = "cp-group"
@@ -1177,7 +1180,9 @@ id = "sbi"
 name = "State Bank of India"
 country = "IN"
 sector = "Banking"
+ticker = "SBIN"
 aliases = ["State Bank of India", "SBI", "एसबीआई", "भारतीय स्टेट बैंक"]
+exclude = ["SBI証券", "SBIホールディングス", "SBI Holdings", "SBI Securities", "SBI新生銀行"]
 
 [[entity]]
 id = "hdfc"
@@ -1383,7 +1388,8 @@ id = "woolworths-au"
 name = "Woolworths Group"
 country = "AU"
 sector = "Retail"
-aliases = ["Woolworths"]
+operating = ["NZ"]
+aliases = ["Woolworths", "울워스", "Woolworths Group", "Woolworth Co"]
 
 [[entity]]
 id = "dp-world-au"
@@ -3492,6 +3498,7 @@ id = "persistent"
 name = "Persistent Systems"
 country = "IN"
 sector = "IT services"
+ticker = "PERSISTENT"
 aliases = ["Persistent Systems"]
 
 [[entity]]
@@ -4124,7 +4131,8 @@ id = "e-ink"
 name = "E Ink Holdings"
 country = "TW"
 sector = "Displays"
-aliases = ["E Ink", "元太科技", "元太集團"]
+ticker = "8069"
+aliases = ["E Ink", "元太科技", "元太集團", "元太"]
 
 [[entity]]
 id = "auo"
@@ -4216,7 +4224,7 @@ id = "taiwan-life"
 name = "Taiwan Life"
 country = "TW"
 sector = "Insurance"
-aliases = ["Taiwan Life", "台灣人壽"]
+aliases = ["Taiwan Life", "台灣人壽", "台壽"]
 
 [[entity]]
 id = "formosa-plastics"
@@ -4408,7 +4416,7 @@ id = "uni-president"
 name = "Uni-President / President Chain Store (7-Eleven Taiwan)"
 country = "TW"
 sector = "Food & retail"
-aliases = ["Uni-President", "President Chain Store", "統一企業", "統一超商", "統一超", "統一速達", "黑貓宅急便"]
+aliases = ["Uni-President", "President Chain Store", "統一企業", "統一超商", "統一超", "統一速達", "黑貓宅急便", "康是美"]
 
 [[entity]]
 id = "momo"
@@ -4536,6 +4544,7 @@ id = "suzlon"
 name = "Suzlon Energy"
 country = "IN"
 sector = "Renewable energy"
+ticker = "SUZLON"
 aliases = ["Suzlon"]
 
 [[entity]]
@@ -4728,7 +4737,7 @@ name = "Shin Kong Financial Holding / Shin Kong Mitsukoshi"
 country = "TW"
 ticker = "2888"
 sector = "Insurance / retail"
-aliases = ["Shin Kong Financial", "Shin Kong Life", "Shin Kong Mitsukoshi", "新光金控", "新光人壽", "新光三越", "新光銀行", "台新新光金"]
+aliases = ["Shin Kong Financial", "Shin Kong Life", "Shin Kong Mitsukoshi", "新光金控", "新光人壽", "新光三越", "新光銀行", "台新新光金", "新壽"]
 
 [[entity]]
 id = "taishin"
@@ -4752,7 +4761,7 @@ name = "Tatung"
 country = "TW"
 ticker = "2371"
 sector = "Electrical equipment"
-aliases = ["Tatung Company", "大同公司", "大同集團", "大同e同購", "大同 e 同購"]
+aliases = ["Tatung Company", "大同公司", "大同集團", "大同e同購", "大同 e 同購", "大同綜合訊電", "大同訊電", "e同購", "大同(2371)"]
 
 [[entity]]
 id = "senao"
@@ -4776,7 +4785,7 @@ name = "XinTec"
 country = "TW"
 ticker = "3374"
 sector = "Semiconductors"
-aliases = ["XinTec", "精材科技", "精材(3374)"]
+aliases = ["XinTec", "精材科技", "精材(3374)", "精材"]
 
 [[entity]]
 id = "taisugar"
@@ -5490,7 +5499,7 @@ name = "NH Investment & Securities"
 country = "KR"
 ticker = "005940"
 sector = "Securities"
-aliases = ["NH Investment & Securities", "NH투자증권"]
+aliases = ["NH Investment & Securities", "NH투자증권", "NH증권", "NH투증"]
 
 [[entity]]
 id = "mirae-asset"
@@ -5818,7 +5827,7 @@ name = "Daewoong Pharmaceutical"
 country = "KR"
 ticker = "069620"
 sector = "Pharma"
-aliases = ["Daewoong", "대웅제약"]
+aliases = ["Daewoong", "대웅제약", "대웅그룹", "Daewoong Group"]
 
 [[entity]]
 id = "chong-kun-dang"
@@ -5915,7 +5924,7 @@ id = "korea-mint"
 name = "Korea Minting and Security Printing Corp (KOMSCO)"
 country = "KR"
 sector = "Government printing & payments"
-aliases = ["KOMSCO", "Korea Minting", "한국조폐공사"]
+aliases = ["KOMSCO", "Korea Minting", "한국조폐공사", "조폐공사", "Korea Minting and Security Printing"]
 
 # ---- OPTIONAL, not recommended as watchlist entries: Korean security vendors. Their own research posts would tag
 # the entity on every article (vendor is author, not victim). Use them as sources instead. Hit counts on stored articles:
@@ -6539,7 +6548,7 @@ id = "toyota-astra-motor"
 name = "Toyota Astra Motor"
 country = "ID"
 sector = "Automotive"
-aliases = ["Toyota Astra Motor"]
+aliases = ["Toyota Astra Motor", "Toyota Indonesia", "Toyota Motor Manufacturing Indonesia", "TMMIN"]
 
 [[entity]]
 id = "astra-daihatsu"
@@ -7261,6 +7270,7 @@ country = "VN"
 ticker = "SSB"
 sector = "Banking"
 aliases = ["SeABank", "SEABANK", "Southeast Asia Commercial Joint Stock Bank", "Ngân hàng Đông Nam Á", "Ngan hang SeABank"]
+exclude = ["SeaBank Indonesia", "Bank Seabank", "nasabah", "OJK"]
 
 [[entity]]
 id = "eximbank"
@@ -8279,7 +8289,7 @@ id = "azalea-investment"
 name = "Azalea Investment Management"
 country = "SG"
 sector = "Asset management"
-aliases = ["Azalea Investment Management", "Azalea Group", "Azalea Asset Management"]
+aliases = ["Azalea Investment Management", "Azalea Group", "Azalea Asset Management", "Azalea"]
 
 [[entity]]
 id = "pcf-sparkletots"
@@ -8515,7 +8525,7 @@ name = "Mitsui Fudosan"
 country = "JP"
 ticker = "8801"
 sector = "Real estate"
-aliases = ["Mitsui Fudosan", "三井不動産"]
+aliases = ["Mitsui Fudosan", "三井不動産", "三井ショッピングパーク"]
 
 [[entity]]
 id = "mitsui-osk"
@@ -9026,7 +9036,8 @@ name = "Recruit Holdings"
 country = "JP"
 ticker = "6098"
 sector = "HR & internet"
-aliases = ["Recruit Holdings", "リクルートホールディングス"]
+aliases = ["Recruit Holdings", "リクルートホールディングス", "リクルート"]
+exclude = ["リクルートスーツ", "リクルート活動", "リクルーター"]
 
 [[entity]]
 id = "gmo-internet"
@@ -9034,7 +9045,7 @@ name = "GMO Internet Group"
 country = "JP"
 ticker = "9449"
 sector = "Internet services & payments"
-aliases = ["GMO", "GMO Internet", "GMO Payment Gateway", "GMO Pepabo", "GMOインターネット", "GMOペパボ", "GMOペイメントゲートウェイ", "GMOコイン", "GMOあおぞら"]
+aliases = ["GMO", "GMO Internet", "GMO Payment Gateway", "GMO Pepabo", "GMOインターネット", "GMOペパボ", "GMOペイメントゲートウェイ", "GMOコイン", "GMOあおぞら", "ロリポップ"]
 exclude = ["遺伝子組み換え", "遺伝子組換え", "genetically modified", "non-GMO", "GMO-free", "GMO crop", "GMO food", "GMO seed"]
 
 [[entity]]
@@ -9682,7 +9693,7 @@ name = "East Japan Railway (JR East)"
 country = "JP"
 ticker = "9020"
 sector = "Railways"
-aliases = ["East Japan Railway", "JR East", "JR東日本"]
+aliases = ["East Japan Railway", "JR East", "JR東日本", "ビューカード", "VIEW's NET", "VIEW’s NET"]
 
 [[entity]]
 id = "sg-holdings"
@@ -9906,7 +9917,7 @@ name = "Ryohin Keikaku (MUJI)"
 country = "JP"
 ticker = "7453"
 sector = "Retail"
-aliases = ["Ryohin Keikaku", "良品計画", "MUJI"]
+aliases = ["Ryohin Keikaku", "良品計画", "MUJI", "無印良品"]
 
 # Security vendors, NOT live entities (mostly authors of research or marketing, as in Korea). Uncomment only if you want vendor-as-victim tags
 # (Digital Arts is already live above because it disclosed its own breach on 2026-10-21).
@@ -15164,3 +15175,1057 @@ name = "Palestine Poultry (Al-Watania)"
 country = "PS"
 sector = "Food"
 aliases = ["Palestine Poultry", "الوطنية للدواجن"]
+
+
+# ---------- APAC audit 2026-12-09 (issue #10): victims found in 30 days of collected news that had no card.
+# Every alias was checked against all ~20k titles of the window (0 false positives); see the PR for the tables.
+
+# TW
+[[entity]]
+id = "eztravel"
+name = "ezTravel (易遊網)"
+country = "TW"
+sector = "Travel (online agency)"
+aliases = ["易遊網", "ezTravel"]
+
+[[entity]]
+id = "kang-chiao-school"
+name = "Kang Chiao International School"
+country = "TW"
+sector = "Education"
+aliases = ["康橋國際", "康橋林口", "康橋雙語", "Kang Chiao"]
+
+[[entity]]
+id = "din-tai-fung"
+name = "Din Tai Fung"
+country = "TW"
+operating = ["CN", "HK", "JP", "SG", "US"]
+sector = "Restaurants"
+aliases = ["鼎泰豐", "Din Tai Fung"]
+
+[[entity]]
+id = "hi-lai-foods"
+name = "Hi-Lai Foods (漢來美食)"
+country = "TW"
+ticker = "1268"
+sector = "Restaurants"
+aliases = ["漢來美食", "Hi-Lai Foods"]
+
+[[entity]]
+id = "phoenix-tours"
+name = "Phoenix Tours (鳳凰旅遊)"
+country = "TW"
+ticker = "5706"
+sector = "Travel"
+aliases = ["鳳凰旅遊", "鳳凰旅行社", "Phoenix Tours"]
+
+[[entity]]
+id = "gogolook"
+name = "Gogolook (Whoscall, 袋鼠金融)"
+country = "TW"
+sector = "Fintech / anti-fraud apps"
+aliases = ["Gogolook", "GogoLoook", "袋鼠金融"]
+
+[[entity]]
+id = "wanjiafu"
+name = "萬家福 / 樂家康 online shops"
+country = "TW"
+sector = "Retail / e-commerce"
+aliases = ["萬家福", "樂家康"]
+
+[[entity]]
+id = "an-shin-food"
+name = "An-Shin Food Services (MOS Burger Taiwan)"
+country = "TW"
+ticker = "1259"
+sector = "Restaurants"
+aliases = ["安心食品", "摩斯漢堡", "安心(1259)", "MOS Burger Taiwan"]
+
+[[entity]]
+id = "matthew-select"
+name = "馬修嚴選 (Matthew Select)"
+country = "TW"
+sector = "E-commerce"
+aliases = ["馬修嚴選"]
+
+[[entity]]
+id = "inline-tw"
+name = "inline (restaurant booking platform)"
+country = "TW"
+sector = "Restaurant SaaS (vendor)"
+# never the bare English word "inline" (agent skills, code): only the Chinese forms used in the 2026-12 coverage
+aliases = ["inline訂", "inline 訂位", "平台inline", "平臺inline", "inline遭", "inline 遭", "inline爆", "inline公告"]
+
+[[entity]]
+id = "tw-boca"
+name = "Bureau of Consular Affairs, MOFA (Taiwan)"
+country = "TW"
+sector = "Government"
+aliases = ["外交部領事事務局", "領事事務局", "領務局"]
+
+[[entity]]
+id = "mitac-digital"
+name = "MiTAC Digital Technology (神達數位)"
+country = "TW"
+ticker = "7821"
+sector = "Electronics"
+aliases = ["神達數位", "神數(7821)", "MiTAC Digital"]
+
+[[entity]]
+id = "grape-king"
+name = "Grape King Bio (葡萄王 / 葡眾)"
+country = "TW"
+ticker = "1707"
+sector = "Health products"
+aliases = ["葡萄王", "葡眾", "Grape King"]
+
+[[entity]]
+id = "thai-town"
+name = "Thai Town Culinary (瓦城泰統)"
+country = "TW"
+ticker = "2729"
+sector = "Restaurants"
+aliases = ["瓦城泰統", "瓦城(2729)", "泰味國際", "瓦城"]
+exclude = ["緬甸瓦城", "曼德勒"]
+
+[[entity]]
+id = "poya"
+name = "POYA International (寶雅)"
+country = "TW"
+ticker = "5904"
+sector = "Retail"
+aliases = ["寶雅", "POYA"]
+
+[[entity]]
+id = "paynow-tw"
+name = "PayNow e-invoice / payment service (立吉富線上金流)"
+country = "TW"
+sector = "Payments / e-invoice (vendor)"
+aliases = ["電子發票服務商PayNow", "電子發票廠商PayNow", "PayNow電子發票"]
+
+
+# JP
+[[entity]]
+id = "japan-taiwan-exchange-association"
+name = "Japan-Taiwan Exchange Association"
+country = "JP"
+operating = ["TW"]
+sector = "Diplomatic mission"
+aliases = ["日本台灣交流協會", "日台交流協會", "日本台湾交流協会", "Japan-Taiwan Exchange Association"]
+
+[[entity]]
+id = "nitori"
+name = "Nitori Holdings"
+country = "JP"
+ticker = "9843"
+sector = "Home furnishings retail"
+aliases = ["ニトリ", "Nitori"]
+exclude = ["ニトリル"]
+
+[[entity]]
+id = "plaid-jp"
+name = "PLAID (KARTE)"
+country = "JP"
+ticker = "4165"
+sector = "Marketing SaaS (CX platform)"
+aliases = ["プレイド", "KARTE"]
+
+[[entity]]
+id = "tokyu-recreation"
+name = "Tokyu Recreation (109 Cinemas)"
+country = "JP"
+ticker = "9631"
+sector = "Cinemas & leisure"
+aliases = ["109シネマズ", "109 Cinemas", "東急レクリエーション"]
+
+[[entity]]
+id = "kyoto-fg"
+name = "Kyoto Financial Group (Bank of Kyoto)"
+country = "JP"
+ticker = "5844"
+sector = "Banking"
+aliases = ["京都銀行", "京都銀", "京都フィナンシャルグループ", "Bank of Kyoto"]
+exclude = ["銀閣"]
+
+[[entity]]
+id = "riken"
+name = "RIKEN"
+country = "JP"
+sector = "Research institute (Fugaku supercomputer)"
+aliases = ["理化学研究所", "理研", "RIKEN", "富岳"]
+exclude = ["理研ビタミン", "理研計器", "理研コランダム", "理研電具", "富岳三十六景", "富岳百景"]
+
+[[entity]]
+id = "sumitomo-life"
+name = "Sumitomo Life Insurance"
+country = "JP"
+sector = "Life insurance"
+aliases = ["住友生命", "Sumitomo Life"]
+
+[[entity]]
+id = "vivid-garden"
+name = "Vivid Garden (Tabechoku)"
+country = "JP"
+sector = "Farm-direct e-commerce"
+aliases = ["食べチョク", "ビビッドガーデン"]
+
+[[entity]]
+id = "fukoku-life"
+name = "Fukoku Mutual Life Insurance"
+country = "JP"
+sector = "Life insurance"
+aliases = ["富国生命", "フコク生命", "Fukoku Mutual Life", "Fukoku Life"]
+
+[[entity]]
+id = "zozo"
+name = "ZOZO"
+country = "JP"
+ticker = "3092"
+sector = "Fashion e-commerce"
+aliases = ["ZOZO", "ZOZOTOWN", "ゾゾタウン"]
+
+[[entity]]
+id = "infcurion"
+name = "Infcurion"
+country = "JP"
+ticker = "438A"
+sector = "Payments platform (Wallet Station)"
+aliases = ["インフキュリオン", "Infcurion", "Wallet Station"]
+
+[[entity]]
+id = "cygames"
+name = "Cygames"
+country = "JP"
+sector = "Games"
+aliases = ["Cygames", "サイゲームス", "ウマ娘"]
+
+[[entity]]
+id = "bears-kaji"
+name = "Bears (housekeeping services)"
+country = "JP"
+sector = "Consumer services"
+aliases = ["家事代行のベアーズ", "株式会社ベアーズ"]
+
+[[entity]]
+id = "oro"
+name = "Oro Co. (applog)"
+country = "JP"
+ticker = "3983"
+sector = "Business software / SaaS"
+aliases = ["applog", "株式会社オロ", "オロ[3983]"]
+
+[[entity]]
+id = "josys"
+name = "Josys"
+country = "JP"
+sector = "SaaS & IT asset management"
+aliases = ["ジョーシス", "Josys"]
+
+[[entity]]
+id = "osaki-electric"
+name = "Osaki Electric"
+country = "JP"
+ticker = "6644"
+sector = "Smart meters & electrical equipment"
+aliases = ["大崎電気", "Osaki Electric"]
+
+[[entity]]
+id = "pal-group"
+name = "PAL GROUP Holdings (3COINS)"
+country = "JP"
+ticker = "2726"
+sector = "Apparel & lifestyle retail"
+aliases = ["パルグループ", "PAL CLOSET", "3COINS", "服飾雑貨のパル"]
+
+[[entity]]
+id = "nhk-culture"
+name = "NHK Culture Center"
+country = "JP"
+sector = "Education (adult courses)"
+aliases = ["NHK文化センター", "NHK Culture Center"]
+
+[[entity]]
+id = "aoki-hd"
+name = "AOKI Holdings"
+country = "JP"
+ticker = "8214"
+sector = "Apparel retail"
+aliases = ["AOKIホールディングス", "AOKIHD", "AOKI Holdings"]
+
+[[entity]]
+id = "seibu-hd"
+name = "Seibu Holdings"
+country = "JP"
+ticker = "9024"
+sector = "Railways, hotels & leisure"
+aliases = ["西武ホールディングス", "西武HD", "SEIBU PRINCE CLUB", "Seibu Holdings"]
+
+[[entity]]
+id = "daiso"
+name = "Daiso Industries"
+country = "JP"
+sector = "Discount retail"
+aliases = ["ダイソー", "大創産業", "DAISO"]
+
+[[entity]]
+id = "toysrus-jp"
+name = "Toys\"R\"Us Japan"
+country = "JP"
+sector = "Toy retail"
+aliases = ["トイザらス"]
+
+[[entity]]
+id = "anrakutei"
+name = "Anrakutei"
+country = "JP"
+ticker = "7562"
+sector = "Restaurants"
+aliases = ["安楽亭"]
+
+[[entity]]
+id = "raksul"
+name = "RAKSUL"
+country = "JP"
+ticker = "4384"
+sector = "Online printing platform"
+aliases = ["ラクスル", "Raksul"]
+
+[[entity]]
+id = "peach-aviation"
+name = "Peach Aviation"
+country = "JP"
+sector = "Aviation (LCC)"
+aliases = ["Peach Aviation", "ピーチ・アビエーション", "LCCピーチ", "航空会社Peach", "航空会社「ピーチ」"]
+
+[[entity]]
+id = "edion"
+name = "EDION"
+country = "JP"
+ticker = "2730"
+sector = "Electronics retail"
+aliases = ["エディオン", "EDION"]
+
+[[entity]]
+id = "sega-sammy"
+name = "Sega Sammy Holdings"
+country = "JP"
+ticker = "6460"
+sector = "Games & entertainment"
+aliases = ["セガサミー", "Sega Sammy", "セガ", "SEGA"]
+exclude = ["セガール", "ゼガ"]
+
+[[entity]]
+id = "monex"
+name = "Monex Group (Monex Securities)"
+country = "JP"
+ticker = "8698"
+sector = "Brokerage"
+aliases = ["マネックス", "Monex"]
+
+[[entity]]
+id = "marui"
+name = "Marui Group (Epos Card)"
+country = "JP"
+ticker = "8252"
+sector = "Retail & credit cards"
+aliases = ["丸井グループ", "丸井G", "エポスカード", "Marui Group"]
+
+[[entity]]
+id = "jcci"
+name = "Japan Chamber of Commerce and Industry"
+country = "JP"
+sector = "Business association (Boki exams)"
+aliases = ["日本商工会議所", "日商簿記", "日商ネット試験", "日商、"]
+
+[[entity]]
+id = "dhc"
+name = "DHC"
+country = "JP"
+sector = "Cosmetics & supplements"
+aliases = ["DHC"]
+
+[[entity]]
+id = "autobacs"
+name = "Autobacs Seven"
+country = "JP"
+ticker = "9832"
+sector = "Auto parts retail"
+aliases = ["オートバックス", "Autobacs"]
+
+[[entity]]
+id = "nissan-securities"
+name = "Nissan Securities Group"
+country = "JP"
+ticker = "8705"
+sector = "Brokerage"
+aliases = ["日産証券", "Nissan Securities"]
+
+[[entity]]
+id = "j-front"
+name = "J.Front Retailing (Daimaru Matsuzakaya)"
+country = "JP"
+ticker = "3086"
+sector = "Department stores"
+aliases = ["J・フロント", "Jフロント", "J.フロント", "大丸松坂屋", "J.Front Retailing", "Daimaru Matsuzakaya"]
+
+[[entity]]
+id = "amway-jp"
+name = "Amway Japan"
+country = "JP"
+sector = "Direct selling"
+aliases = ["日本アムウェイ", "amwaylive"]
+
+[[entity]]
+id = "miroku-mjs"
+name = "Miroku Jyoho Service (MJS)"
+country = "JP"
+ticker = "9928"
+sector = "Accounting software & M&A advisory"
+aliases = ["ミロク情報", "MJS M&A"]
+
+[[entity]]
+id = "optage"
+name = "Optage (mineo)"
+country = "JP"
+sector = "Telecommunications (MVNO)"
+aliases = ["オプテージ", "mineo", "マイネオ", "Optage"]
+
+[[entity]]
+id = "qoo10-jp"
+name = "Qoo10 Japan"
+country = "JP"
+sector = "E-commerce marketplace"
+aliases = ["Qoo10"]
+
+[[entity]]
+id = "rohto"
+name = "Rohto Pharmaceutical"
+country = "JP"
+ticker = "4527"
+sector = "Pharmaceuticals & cosmetics"
+aliases = ["ロート製薬", "Rohto"]
+
+[[entity]]
+id = "shimamura"
+name = "Shimamura"
+country = "JP"
+ticker = "8227"
+sector = "Apparel retail"
+aliases = ["しまむら", "Shimamura"]
+
+[[entity]]
+id = "jins"
+name = "JINS Holdings"
+country = "JP"
+ticker = "3046"
+sector = "Eyewear retail"
+aliases = ["ジンズ", "JINS"]
+
+
+# KR
+[[entity]]
+id = "nhn-payco"
+name = "NHN Payco"
+country = "KR"
+sector = "Payments"
+aliases = ["NHN Payco", "NHN PAYCO", "NHN페이코", "엔에이치엔페이코", "페이코"]
+
+[[entity]]
+id = "nhn-cloud"
+name = "NHN Cloud"
+country = "KR"
+sector = "Cloud"
+aliases = ["NHN Cloud", "NHN클라우드", "엔에이치엔클라우드"]
+
+[[entity]]
+id = "nhn-dooray"
+name = "NHN Dooray"
+country = "KR"
+sector = "Collaboration software"
+aliases = ["NHN Dooray", "NHN두레이", "두레이"]
+
+[[entity]]
+id = "hyundai-card"
+name = "Hyundai Card"
+country = "KR"
+sector = "Payments & credit cards"
+aliases = ["Hyundai Card", "현대카드"]
+
+[[entity]]
+id = "korea-exchange"
+name = "Korea Exchange (KRX)"
+country = "KR"
+sector = "Stock exchange"
+aliases = ["Korea Exchange", "한국거래소", "KRX"]
+
+[[entity]]
+id = "kdb"
+name = "Korea Development Bank"
+country = "KR"
+sector = "Banking (state policy bank)"
+aliases = ["Korea Development Bank", "KDB산업은행", "한국산업은행", "산업은행"]
+
+[[entity]]
+id = "korea-post"
+name = "Korea Post"
+country = "KR"
+sector = "Postal & postal banking (state)"
+aliases = ["Korea Post", "우정사업본부", "우본", "인터넷우체국"]
+
+[[entity]]
+id = "financial-security-institute"
+name = "Financial Security Institute"
+country = "KR"
+sector = "Financial-sector security agency"
+aliases = ["Financial Security Institute", "금융보안원", "금보원"]
+
+[[entity]]
+id = "kofia"
+name = "Korea Financial Investment Association"
+country = "KR"
+sector = "Securities industry association"
+aliases = ["Korea Financial Investment Association", "KOFIA", "금융투자협회", "금투협"]
+
+[[entity]]
+id = "11st"
+name = "11st"
+country = "KR"
+sector = "E-commerce"
+aliases = ["11st", "11번가"]
+
+[[entity]]
+id = "kurly"
+name = "Kurly (Market Kurly)"
+country = "KR"
+sector = "E-commerce"
+aliases = ["Kurly", "Market Kurly", "마켓컬리", "컬리"]
+exclude = ["컬리플라워", "컬리 헤어", "컬리헤어"]
+
+[[entity]]
+id = "lf-corp"
+name = "LF Corp (LF Mall)"
+country = "KR"
+ticker = "093050"
+sector = "Fashion retail"
+aliases = ["LF Corp", "LF Mall", "LF몰"]
+
+[[entity]]
+id = "kbiz"
+name = "Korea Federation of SMEs (Yellow Umbrella)"
+country = "KR"
+sector = "Business association & mutual aid fund"
+aliases = ["Korea Federation of SMEs", "KBIZ", "중소기업중앙회", "중기중앙회", "노란우산공제", "노란우산"]
+
+[[entity]]
+id = "kb-capital"
+name = "KB Capital"
+country = "KR"
+sector = "Consumer finance"
+aliases = ["KB Capital", "KB캐피탈"]
+
+[[entity]]
+id = "hana-savings-bank"
+name = "Hana Savings Bank"
+country = "KR"
+sector = "Savings bank"
+aliases = ["Hana Savings Bank", "하나저축은행"]
+
+[[entity]]
+id = "kis-savings-bank"
+name = "Korea Investment Savings Bank"
+country = "KR"
+sector = "Savings bank"
+aliases = ["Korea Investment Savings Bank", "한국투자저축은행"]
+
+[[entity]]
+id = "suhyup-bank"
+name = "Sh Suhyup Bank"
+country = "KR"
+sector = "Banking"
+aliases = ["Suhyup Bank", "Sh수협은행", "수협은행"]
+
+[[entity]]
+id = "bithumb"
+name = "Bithumb"
+country = "KR"
+sector = "Crypto exchange"
+aliases = ["Bithumb", "빗썸"]
+
+[[entity]]
+id = "coinone"
+name = "Coinone"
+country = "KR"
+sector = "Crypto exchange"
+aliases = ["Coinone", "코인원"]
+
+[[entity]]
+id = "gopax"
+name = "GOPAX (Streami)"
+country = "KR"
+sector = "Crypto exchange"
+aliases = ["GOPAX", "Gopax", "고팍스", "Streami", "스트리미"]
+
+[[entity]]
+id = "metam"
+name = "MetaM (AI contact-centre outsourcer)"
+country = "KR"
+sector = "Contact-centre outsourcing"
+aliases = ["MetaM", "메타엠"]
+
+[[entity]]
+id = "danawa"
+name = "Danawa"
+country = "KR"
+ticker = "119860"
+sector = "E-commerce (price comparison)"
+aliases = ["Danawa", "다나와"]
+
+[[entity]]
+id = "woongjin-thinkbig"
+name = "Woongjin Thinkbig"
+country = "KR"
+ticker = "095720"
+sector = "Education"
+aliases = ["Woongjin Thinkbig", "웅진씽크빅"]
+
+[[entity]]
+id = "goodoc"
+name = "Goodoc"
+country = "KR"
+sector = "Health-tech platform"
+aliases = ["Goodoc", "굿닥"]
+
+[[entity]]
+id = "nc-dinos"
+name = "NC Dinos"
+country = "KR"
+sector = "Sports (NCSoft baseball club)"
+aliases = ["NC Dinos", "NC다이노스", "NC 다이노스", "엔씨다이노스", "엔씨 다이노스"]
+
+[[entity]]
+id = "e9pay"
+name = "E9Pay"
+country = "KR"
+sector = "Remittance & payments"
+aliases = ["E9Pay", "이나인페이"]
+
+[[entity]]
+id = "sema-korea"
+name = "Science & Technology Mutual Aid Association (SEMA)"
+country = "KR"
+sector = "Mutual aid fund"
+aliases = ["Science and Technology Mutual Aid Association", "과학기술인공제회", "과기공제회"]
+
+[[entity]]
+id = "samsung-group"
+name = "Samsung Group"
+country = "KR"
+sector = "Conglomerate"
+aliases = ["Samsung Group", "삼성그룹"]
+
+[[entity]]
+id = "postech"
+name = "POSTECH (Pohang University of Science and Technology)"
+country = "KR"
+sector = "University"
+aliases = ["POSTECH", "포항공대", "포스텍", "포항공과대학교"]
+
+[[entity]]
+id = "inje-university"
+name = "Inje University"
+country = "KR"
+sector = "University"
+aliases = ["Inje University", "인제대학교", "인제대"]
+
+[[entity]]
+id = "keimyung-university"
+name = "Keimyung University"
+country = "KR"
+sector = "University"
+aliases = ["Keimyung University", "계명대학교", "계명대"]
+
+
+# HK
+[[entity]]
+id = "hkicpa"
+name = "Hong Kong Institute of Certified Public Accountants"
+country = "HK"
+sector = "Professional body"
+aliases = ["HKICPA", "Hong Kong Institute of Certified Public Accountants", "香港會計師公會", "香港会计师公会"]
+
+[[entity]]
+id = "hkmu"
+name = "Hong Kong Metropolitan University"
+country = "HK"
+sector = "Education"
+aliases = ["HKMU", "Hong Kong Metropolitan University", "香港都會大學", "都會大學", "都会大学"]
+
+[[entity]]
+id = "prudential-plc"
+name = "Prudential plc (Prudential Hong Kong)"
+country = "HK"
+operating = ["MO", "SG", "MY", "ID", "VN", "TH", "PH"]
+ticker = "2378"
+sector = "Insurance"
+aliases = ["Prudential plc", "Prudential Hong Kong", "Prudential Assurance", "Prudential", "保誠", "保诚"]
+exclude = ["Prudential Financial", "ICICI Prudential", "Prudential Securities", "Prudential Center", "PGIM"]
+
+[[entity]]
+id = "fwd-group"
+name = "FWD Group"
+country = "HK"
+operating = ["MO", "SG", "MY", "ID", "VN", "TH", "PH", "JP"]
+ticker = "1828"
+sector = "Insurance"
+aliases = ["FWD Group", "FWD Insurance", "FWD Hong Kong", "富衛", "富卫"]
+
+[[entity]]
+id = "onedegree"
+name = "OneDegree"
+country = "HK"
+sector = "Insurance (virtual insurer)"
+aliases = ["OneDegree"]
+
+[[entity]]
+id = "chow-sang-sang"
+name = "Chow Sang Sang"
+country = "HK"
+ticker = "0116"
+sector = "Jewellery retail"
+aliases = ["Chow Sang Sang", "周生生"]
+
+[[entity]]
+id = "luk-fook"
+name = "Luk Fook Holdings"
+country = "HK"
+operating = ["MO", "CN"]
+ticker = "0590"
+sector = "Jewellery retail"
+aliases = ["Luk Fook", "六福集團", "六福集团", "六福珠寶", "六福珠宝"]
+
+[[entity]]
+id = "sogo-hk"
+name = "SOGO Hong Kong (Lifestyle International)"
+country = "HK"
+sector = "Department stores"
+aliases = ["SOGO Hong Kong", "Lifestyle International", "崇光百貨", "崇光百货", "崇光"]
+
+[[entity]]
+id = "as-watson"
+name = "A.S. Watson Group"
+country = "HK"
+sector = "Retail (health & beauty)"
+aliases = ["A.S. Watson", "AS Watson", "屈臣氏"]
+
+[[entity]]
+id = "egl-tours"
+name = "EGL Tours"
+country = "HK"
+ticker = "6882"
+sector = "Travel"
+aliases = ["EGL Tours", "東瀛遊", "东瀛游"]
+
+[[entity]]
+id = "broadway-circuit"
+name = "Broadway Circuit"
+country = "HK"
+sector = "Cinemas"
+aliases = ["Broadway Circuit", "百老匯院線", "百老汇院线"]
+
+[[entity]]
+id = "247-fitness"
+name = "24/7 Fitness"
+country = "HK"
+sector = "Fitness"
+aliases = ["24/7 Fitness"]
+
+[[entity]]
+id = "citybus-hk"
+name = "Citybus"
+country = "HK"
+sector = "Transport"
+aliases = ["Citybus", "城巴"]
+
+[[entity]]
+id = "gleneagles-hk"
+name = "Gleneagles Hospital Hong Kong"
+country = "HK"
+sector = "Healthcare"
+aliases = ["Gleneagles Hospital Hong Kong", "Gleneagles Hong Kong", "港怡醫院", "港怡醫療", "港怡医院", "港怡医疗"]
+
+[[entity]]
+id = "hk-adventist-hospital"
+name = "Hong Kong Adventist Hospital"
+country = "HK"
+sector = "Healthcare"
+aliases = ["Hong Kong Adventist Hospital", "Adventist Hospital", "港安醫院", "港安医院"]
+
+[[entity]]
+id = "hk-baptist-hospital"
+name = "Hong Kong Baptist Hospital"
+country = "HK"
+sector = "Healthcare"
+aliases = ["Hong Kong Baptist Hospital", "HK Baptist Hospital", "浸會醫院", "浸会医院"]
+
+[[entity]]
+id = "quality-healthcare"
+name = "Quality HealthCare Medical Services"
+country = "HK"
+sector = "Healthcare"
+aliases = ["Quality HealthCare", "卓健醫療", "卓健医疗"]
+
+[[entity]]
+id = "hk-shue-yan"
+name = "Hong Kong Shue Yan University"
+country = "HK"
+sector = "Education"
+aliases = ["Shue Yan University", "Hong Kong Shue Yan University", "樹仁大學", "树仁大学", "樹仁資訊"]
+
+[[entity]]
+id = "hk-schsa"
+name = "Senior Citizen Home Safety Association"
+country = "HK"
+sector = "Social services"
+aliases = ["Senior Citizen Home Safety Association", "長者安居協會", "长者安居协会", "管家易"]
+
+[[entity]]
+id = "hk-urbtix"
+name = "URBTIX (LCSD ticketing)"
+country = "HK"
+sector = "Government service"
+aliases = ["URBTIX", "城市售票網", "城市售票网"]
+
+[[entity]]
+id = "hk-smartplay"
+name = "SmartPLAY (LCSD booking system)"
+country = "HK"
+sector = "Government service"
+aliases = ["SmartPLAY", "康體通", "康体通"]
+
+[[entity]]
+id = "hk-wsd"
+name = "Water Supplies Department (Hong Kong)"
+country = "HK"
+sector = "Utilities (government)"
+aliases = ["Water Supplies Department", "水務署", "水务署"]
+
+
+# CA
+[[entity]]
+id = "manulife"
+name = "Manulife"
+country = "CA"
+operating = ["HK", "MO", "SG", "JP", "VN", "ID", "PH", "MY"]
+ticker = "MFC"
+sector = "Insurance"
+aliases = ["Manulife", "Manulife Financial", "宏利保險", "宏利人壽", "宏利金融", "宏利"]
+
+[[entity]]
+id = "sun-life"
+name = "Sun Life"
+country = "CA"
+operating = ["HK", "PH", "ID", "VN", "MY", "SG"]
+ticker = "SLF"
+sector = "Insurance"
+aliases = ["Sun Life", "Sun Life Financial", "Sun Life Hong Kong", "永明金融", "永明人壽"]
+
+
+# GB
+[[entity]]
+id = "bupa"
+name = "Bupa"
+country = "GB"
+operating = ["HK", "AU", "NZ", "ES", "PL", "CL"]
+sector = "Insurance / healthcare"
+aliases = ["Bupa", "Bupa Hong Kong", "保柏"]
+exclude = ["Bupa Arabia", "بوبا العربية"]
+
+[[entity]]
+id = "standard-chartered"
+name = "Standard Chartered"
+country = "GB"
+operating = ["HK", "SG", "TW", "CN", "KR", "IN", "MY", "AE", "KE"]
+ticker = "STAN"
+sector = "Banking"
+aliases = ["Standard Chartered", "StanChart", "Zodia Custody", "渣打", "スタンダード・チャータード", "스탠다드차타드"]
+exclude = ["Standard Chartered Marathon", "渣打馬拉松", "渣打马拉松"]
+
+
+# CH
+[[entity]]
+id = "zurich-insurance"
+name = "Zurich Insurance"
+country = "CH"
+operating = ["HK"]
+ticker = "ZURN"
+sector = "Insurance"
+aliases = ["Zurich Insurance", "Zurich Insurance Hong Kong", "蘇黎世保險", "苏黎世保险"]
+
+
+# SG
+[[entity]]
+id = "the-assembly-place"
+name = "The Assembly Place"
+country = "SG"
+sector = "Co-living and student accommodation"
+aliases = ["The Assembly Place", "Assembly Place"]
+
+
+# ID
+[[entity]]
+id = "seabank-indonesia"
+name = "SeaBank Indonesia (PT Bank Seabank Indonesia)"
+country = "ID"
+sector = "Digital banking"
+aliases = ["SeaBank Indonesia", "Bank Seabank Indonesia", "PT Bank Seabank Indonesia"]
+
+
+# PH
+[[entity]]
+id = "joyride-ph"
+name = "JoyRide Philippines"
+country = "PH"
+sector = "Ride-hailing"
+aliases = ["JoyRide", "JoyRide Philippines", "JoyRide PH"]
+
+[[entity]]
+id = "sec-philippines"
+name = "Securities and Exchange Commission (Philippines)"
+country = "PH"
+sector = "Government regulator"
+aliases = ["SEC Philippines", "Philippines SEC", "Philippine SEC", "菲律宾“证监会”", "菲律宾证监会"]
+
+[[entity]]
+id = "bir-philippines"
+name = "Bureau of Internal Revenue (Philippines)"
+country = "PH"
+sector = "Government tax agency"
+aliases = ["Bureau of Internal Revenue", "BIR"]
+
+
+# VN
+[[entity]]
+id = "shinhan-bank-vietnam"
+name = "Shinhan Bank Vietnam"
+country = "VN"
+sector = "Banking"
+aliases = ["Shinhan Bank Vietnam", "Shinhan Vietnam", "Ngân hàng Shinhan", "신한베트남", "신한은행 베트남", "신한은행·베트남"]
+
+
+# TH
+[[entity]]
+id = "thai-pm-office"
+name = "Office of the Prime Minister / Government House (Thailand)"
+country = "TH"
+sector = "Government"
+aliases = ["กรมการกงสุล", "ทำเนียบรัฐบาล", "ทำเนียบถูกแฮก", "ข้อมูลทำเนียบ", "Department of Consular Affairs", "Prime Minister’s Office and consular", "泰總理府", "泰國總理府", "泰国总理府", "總理府"]
+
+
+# IN
+[[entity]]
+id = "wockhardt"
+name = "Wockhardt"
+country = "IN"
+ticker = "WOCKPHARMA"
+sector = "Pharmaceuticals"
+aliases = ["Wockhardt", "वॉकहार्ट"]
+
+[[entity]]
+id = "intellect-design"
+name = "Intellect Design Arena"
+country = "IN"
+ticker = "INTELLECT"
+sector = "Banking software"
+aliases = ["Intellect Design Arena", "Intellect Design"]
+
+
+# PK
+[[entity]]
+id = "bank-of-khyber"
+name = "The Bank of Khyber"
+country = "PK"
+ticker = "BOK"
+sector = "Banking"
+aliases = ["Bank of Khyber", "بینک آف خیبر"]
+
+
+# LK
+[[entity]]
+id = "softlogic-life"
+name = "Softlogic Life Insurance"
+country = "LK"
+ticker = "AAIC"
+sector = "Insurance"
+aliases = ["Softlogic Life", "Softlogic Life Insurance"]
+
+
+# AU
+[[entity]]
+id = "monash-ivf"
+name = "Monash IVF Group"
+country = "AU"
+ticker = "MVF"
+sector = "Healthcare (fertility clinics)"
+aliases = ["Monash IVF"]
+
+[[entity]]
+id = "australia-post"
+name = "Australia Post"
+country = "AU"
+sector = "Postal & logistics (government-owned)"
+aliases = ["Australia Post", "AusPost", "Australian postal service"]
+
+[[entity]]
+id = "flight-centre"
+name = "Flight Centre Travel Group"
+country = "AU"
+ticker = "FLT"
+sector = "Travel"
+aliases = ["Flight Centre"]
+
+[[entity]]
+id = "endeavour-group"
+name = "Endeavour Group (Dan Murphy's, BWS)"
+country = "AU"
+ticker = "EDV"
+sector = "Retail (liquor)"
+aliases = ["Endeavour Group", "Dan Murphy's", "Dan Murphy’s", "Dan Murphys"]
+
+
+# NZ
+[[entity]]
+id = "allied-media-nz"
+name = "Allied Media (NZ)"
+country = "NZ"
+sector = "Media & publishing"
+aliases = ["Allied Media"]
+
+[[entity]]
+id = "the-spinoff"
+name = "The Spinoff"
+country = "NZ"
+sector = "Media & publishing"
+aliases = ["The Spinoff"]
+
+[[entity]]
+id = "nzme"
+name = "NZME (NZ Herald)"
+country = "NZ"
+ticker = "NZM"
+sector = "Media & publishing"
+aliases = ["NZME"]
+
+[[entity]]
+id = "warehouse-group-nz"
+name = "The Warehouse Group (Noel Leeming)"
+country = "NZ"
+ticker = "WHS"
+sector = "Retail"
+aliases = ["Noel Leeming", "The Warehouse Group"]
+
+[[entity]]
+id = "forest-and-bird"
+name = "Forest & Bird (Royal Forest and Bird Protection Society of NZ)"
+country = "NZ"
+sector = "Non-profit (conservation)"
+aliases = ["Forest & Bird", "Forest and Bird"]
