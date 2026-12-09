@@ -37,8 +37,8 @@ fuzz:  ## Run each Atheris harness for FUZZ_TIME seconds in a linux/amd64 contai
 	  && mkdir -p /tmp/crashes && for t in feed classify; do mkdir -p /tmp/corpus/\$$t; \
 	       python fuzz/fuzz_\$$t.py /tmp/corpus/\$$t fuzz/corpus/\$$t -max_total_time=$(FUZZ_TIME) -artifact_prefix=/tmp/crashes/ || exit 1; done"
 
-test:  ## Lint + unit tests inside the test image
-	docker build --target test -t cybernews:test .
+test:  ## Lint + unit tests (with statement coverage) inside the test image
+	docker build --progress=plain --target test -t cybernews:test .
 
 up:  ## Start the whole stack (detached)
 	$(COMPOSE) up -d --build

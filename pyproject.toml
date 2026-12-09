@@ -17,6 +17,13 @@ cybernews = "cybernews.__main__:main"
 pythonpath = ["."]
 testpaths = ["tests"]
 
+[tool.coverage.run]
+source = ["cybernews"]
+
+[tool.coverage.report]
+show_missing = false
+precision = 1
+
 [tool.ruff]
 line-length = 120
 target-version = "py311"

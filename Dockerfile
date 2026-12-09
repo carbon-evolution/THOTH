@@ -17,7 +17,9 @@ COPY requirements-dev.txt ./
 RUN /venv/bin/pip install --require-hashes --no-deps -r requirements-dev.txt
 WORKDIR /app
 COPY . .
-RUN /venv/bin/ruff check cybernews tests fuzz && /venv/bin/pytest -q tests
+# Statement coverage of cybernews/ is printed on every build (CI included); no threshold is enforced yet.
+RUN /venv/bin/ruff check cybernews tests fuzz \
+ && /venv/bin/pytest -q tests --cov=cybernews --cov-report=term
 
 # ---------- venv: the build venv without pip (not needed at runtime; it vendors its own urllib3, msgpack...) ----------
 FROM build AS venv

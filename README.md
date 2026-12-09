@@ -467,7 +467,9 @@ caching, and backs off from sources that fail. Respect each source's terms of us
 Issues and pull requests are welcome, especially **sources, keywords and companies for regions outside APAC** (see
 [Coverage today](#-coverage-today-built-for-apac-open-to-every-region)). See
 [CONTRIBUTING.md](CONTRIBUTING.md). Run `make validate` and `make test` before opening a pull request. To report a
-security issue, see [SECURITY.md](SECURITY.md).
+security issue, see [SECURITY.md](SECURITY.md); the threat model and assurance case are in
+[docs/ASSURANCE.md](docs/ASSURANCE.md). Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md);
+how decisions are made and who maintains the project is in [GOVERNANCE.md](GOVERNANCE.md).
 
 ## OpenSSF Best Practices
 
@@ -489,17 +491,20 @@ The next levels build on passing. Full criteria: [silver](https://www.bestpracti
 
 | Requirement | Status |
 |---|---|
-| Governance document, code of conduct, roles and responsibilities, access continuity, DCO for contributions | ⬜ To do |
+| Code of conduct ([CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), Contributor Covenant 2.1) | ✅ In place |
+| Governance, roles and responsibilities, access continuity ([GOVERNANCE.md](GOVERNANCE.md)) | ✅ In place |
+| DCO for contributions | ⬜ To do |
 | Bus factor of 2 or more (more than one person able to carry on the project) | ⬜ To do |
 | Documentation: quick start | ✅ In place |
 | Documentation: architecture | ✅ In place |
 | Documentation: roadmap for the next year | ⬜ To do |
-| Documentation: security requirements and an assurance case (threat model and why it holds) | ⬜ To do |
+| Documentation: security requirements and an assurance case (threat model and why it holds) ([docs/ASSURANCE.md](docs/ASSURANCE.md)) | ✅ In place |
 | Coding standards documented and enforced by tools in CI | ✅ In place |
 | Dependencies listed, monitored (Dependabot) and easy to update | ✅ In place |
 | Private vulnerability reporting; credit for reporters; documented response process | 🟡 Partly |
 | Automated integration tests in CI; tests added for new features | ✅ In place |
-| Statement coverage of 80% or more | ⬜ To do (not measured yet) |
+| Statement coverage measured in CI (`pytest-cov`, printed by the Dockerfile `test` stage) | ✅ In place |
+| Statement coverage of 80% or more | ⬜ To do (measured: 44%) |
 | Signed releases | ⬜ To do |
 | Input validation of untrusted input; hardening (e.g. security headers) | 🟡 Partly |
 
