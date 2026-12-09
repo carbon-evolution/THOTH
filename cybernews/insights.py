@@ -631,7 +631,10 @@ def actors(c, p: dict) -> dict:
                  "reported": sum(i["level"] in ("reported", "corroborated") for i in inc)}
     return {"days": float(p.get("days") or 7), "claims": claims, "news": news, "groups": groups, "incidents": incidents,
             "unlisted": [{"name": k, "claims": v} for k, v in sorted(unlisted.items(), key=lambda kv: -kv[1])[:12]],
-            "all": [{"id": a["id"], "name": a["name"]} for a in actor_list()]}
+            "all": [{"id": a["id"], "name": a["name"]} for a in actor_list()],
+            # victim countries' regions and names, for the 3D view (countries grouped by region)
+            "places": {cc: {"region": REGIONS.get(cc, "Other"), "name": COUNTRY_NAMES.get(cc, cc)}
+                       for cc in {cc for g in groups for cc in g["countries"]}}}
 
 
 def watch(c, p: dict) -> dict:

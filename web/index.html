@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="img/thoth-64.png">
 <link rel="apple-touch-icon" href="img/thoth-192.png">
 <meta name="description" content="THOTH: Threat Horizon Observation &amp; Tracking Hub. Global threat monitoring from local-language cyber news, CERT alerts and company filings.">
-<link rel="stylesheet" href="styles.css?v=20261209e">
+<link rel="stylesheet" href="styles.css?v=20261209j">
 </head>
 <body>
 <div class="viz-root">
@@ -128,9 +128,21 @@
 
 <section class="panel groups-panel" id="groups-panel">
   <header><h2 class="eyebrow">Ransomware groups</h2>
-    <span class="hint">Leak-site claims are the group's word, not a confirmed breach · victims' countries and latest claims · click a group to follow it</span></header>
+    <span class="hint">Leak-site claims are the group's word, not a confirmed breach · victims' countries and latest claims · click a group to follow it</span>
+    <div class="seg sm" id="grp-view" role="group" aria-label="Groups view">
+      <button data-view="3d" class="on">3D</button><button data-view="list">List</button>
+    </div></header>
   <div id="groups-kpi" class="groups-kpi"></div>
-  <div id="groups" class="groups"></div>
+  <div class="grp3d-wrap" id="grp3d-wrap">
+    <div class="cv"><canvas id="grp3d" role="img" aria-label="Ransomware groups as a 3D map: pillars on the rim are groups (height = leak-site claims), beads on the floor are victim countries grouped by region, arcs join a group to the countries it claimed victims in. The List view has the same data."></canvas></div>
+    <div class="grp3d-legend" aria-hidden="true">
+      <span><i class="pillar"></i>Group: height = leak-site claims</span><span><i class="nring"></i>Ring = news reports naming it</span>
+      <span><i class="bead apac"></i>APAC country</span><span><i class="bead"></i>Other country · size = claims</span>
+      <span><i class="arc"></i>Arc = claims against that country · pulses travel to the victim</span>
+      <span class="muted">Hover to trace · click a group or country to filter · drag to rotate</span>
+    </div>
+  </div>
+  <div id="groups" class="groups" hidden></div>
   <p id="groups-unlisted" class="muted groups-unlisted" hidden></p>
 </section>
 
@@ -232,7 +244,7 @@
 </dialog>
 <div id="tip" class="tip" role="tooltip" hidden></div>
 </div>
-<script src="viz3d.js?v=20261209e"></script>
-<script src="app.js?v=20261209e"></script>
+<script src="viz3d.js?v=20261209j"></script>
+<script src="app.js?v=20261209j"></script>
 </body>
 </html>

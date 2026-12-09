@@ -829,6 +829,7 @@ function drawCveViz(ts) {
     }
   }
   const k = Math.min((v.w - 140) / (u1 - u0), (v.h - 44) / (w1 - w0)), f = k * D;
+  if (!(k > 0)) return;  // canvas narrower than the margins (mid-resize, hidden panel)
   const ox = v.w / 2 - (k * (u0 + u1)) / 2, oy = v.h / 2 - (k * (w0 + w1)) / 2 + 4;
   const P = (x, y, z) => {
     const X = x * cy - z * sy, Z = x * sy + z * cy;
@@ -1251,3 +1252,251 @@ function drawIncViz(ts) {
 }
 
 MOTION.kicks.push(() => terrainKick(), () => streamKick(), () => cveVizKick(), () => incVizKick(), () => requestRender());
+
+/* ---------- Ransomware groups: 3D attack map ----------
+   Groups stand on an outer ring as pillars (height = leak-site claims in the range, a ring at the top = news
+   coverage); victim countries lie on the floor inside, grouped by region (one wedge per region, APAC first).
+   An arc joins a group to every country it claimed victims in (width = claims), with pulses travelling from the
+   group to the country. Hover a group or a country to light its arcs; click to filter; drag to turn. */
+const GRP_REGIONS = ["APAC", "Europe", "Americas", "Middle East", "Africa", "Other"];
+const grpViz = { el: null, ctx: null, w: 0, h: 0, dpr: 1, groups: [], places: [], links: [], yaw: 0.35, pitch: 0.62,
+  drag: null, idle: 0, raf: 0, visible: true, grow0: 0, hover: null, last: 0, sectors: [], cb: {}, maxC: 1, maxL: 1 };
+
+function initGrpViz(cb) {
+  const v = grpViz; v.el = $("#grp3d"); if (!v.el) return;
+  v.ctx = v.el.getContext("2d"); v.cb = cb || {};
+  new ResizeObserver(() => {
+    const b = v.el.parentElement; v.w = b.clientWidth; v.h = b.clientHeight; v.dpr = Math.min(2, devicePixelRatio || 1);
+    v.el.width = v.w * v.dpr; v.el.height = v.h * v.dpr; grpVizKick(true);
+  }).observe(v.el.parentElement);
+  new IntersectionObserver(([e]) => { v.visible = e.isIntersecting; grpVizKick(); }).observe(v.el);
+  MOTION.kicks.push(() => grpVizKick());
+  v.el.addEventListener("pointerdown", (ev) => {
+    v.drag = { x: ev.clientX, y: ev.clientY, yaw: v.yaw, pitch: v.pitch, moved: false }; v.el.setPointerCapture(ev.pointerId);
+  });
+  v.el.addEventListener("pointermove", (ev) => {
+    if (v.drag) {
+      const dx = ev.clientX - v.drag.x, dy = ev.clientY - v.drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) { v.drag.moved = true; v.el.classList.add("dragging"); v.cb.leave && v.cb.leave(); }
+      if (v.drag.moved) { v.yaw = v.drag.yaw - dx * 0.006; v.pitch = clamp(v.drag.pitch + dy * 0.004, 0.25, 1.2); if (REDUCE) drawGrpViz(performance.now()); }
+      return;
+    }
+    const it = grpHit(ev);
+    v.el.style.cursor = it ? "pointer" : "grab";
+    if (it !== v.hover) { v.hover = it; grpVizKick(true); }
+    if (it) v.cb.hover && v.cb.hover(ev, it); else v.cb.leave && v.cb.leave();
+  });
+  const up = (ev) => {
+    const d = v.drag; v.drag = null; v.el.classList.remove("dragging");
+    if (!d) return;
+    if (d.moved) { v.idle = performance.now() + 6000; return; }
+    const it = grpHit(ev);
+    if (it) v.cb.open && v.cb.open(it);
+  };
+  v.el.addEventListener("pointerup", up); v.el.addEventListener("pointercancel", () => { v.drag = null; });
+  v.el.addEventListener("pointerleave", () => { if (!v.drag) { v.hover = null; v.cb.leave && v.cb.leave(); grpVizKick(true); } });
+}
+function grpVizKick(redraw) {
+  const v = grpViz;
+  if (!v.ctx || !v.groups.length) { if (v.ctx && v.w) { v.ctx.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); v.ctx.clearRect(0, 0, v.w, v.h); } return; }
+  if (REDUCE || redraw && !v.visible) { drawGrpViz(performance.now()); if (REDUCE) return; }
+  if (!v.raf && v.visible) v.raf = requestAnimationFrame(grpVizFrame);
+}
+function grpVizFrame(ts) {
+  const v = grpViz; v.raf = 0;
+  if (!v.visible) return;
+  if (!frameDue(v, ts)) { v.raf = requestAnimationFrame(grpVizFrame); return; }
+  const dt = Math.min(64, ts - (v.last || ts)); v.last = ts;
+  if (!v.drag && !v.hover && ts > v.idle) v.yaw += dt * 0.00004;  // slow turntable
+  drawGrpViz(ts);
+  if (motionOn() || v.drag) v.raf = requestAnimationFrame(grpVizFrame);
+}
+
+/* d: /api/actors (groups with countries {cc: claims}, places {cc: {region, name}}); focus: the Group filter */
+function setGrpViz(d, focus) {
+  const v = grpViz;
+  const groups = d.groups.filter((g) => g.claims || g.news).slice(0, 24), pl = d.places || {};
+  v.maxC = Math.max(1, ...groups.map((g) => g.claims));
+  // victim countries, by region; each country's claims over the drawn groups
+  const tot = {};
+  for (const g of groups) for (const [cc, n] of Object.entries(g.countries)) tot[cc] = (tot[cc] || 0) + n;
+  const places = Object.keys(tot).map((cc) => ({ cc, n: tot[cc], name: (pl[cc] || {}).name || cc,
+    region: GRP_REGIONS.includes((pl[cc] || {}).region) ? pl[cc].region : "Other" }));
+  const regions = GRP_REGIONS.filter((r) => places.some((p) => p.region === r));
+  const W = (r) => Math.max(places.filter((p) => p.region === r).length, 2) + (r === "APAC" ? 2 : 0);
+  const sumW = regions.reduce((s, r) => s + W(r), 0), GAP = 0.06, span = TAU - GAP * regions.length;
+  let a = -Math.PI / 2;
+  v.sectors = []; v.places = [];
+  for (const r of regions) {
+    const a0 = a, a1 = a + (W(r) / sumW) * span, list = places.filter((p) => p.region === r).sort((p, q) => q.n - p.n);
+    v.sectors.push({ region: r, a0, a1, n: list.reduce((s, p) => s + p.n, 0) });
+    const perRow = Math.max(1, Math.ceil(list.length / 3));
+    list.forEach((p, i) => {  // up to three rows: biggest on the outer row, nearest the groups
+      const row = Math.floor(i / perRow), col = i % perRow, nIn = Math.min(perRow, list.length - row * perRow);
+      const th = a0 + ((col + 0.5) / nIn) * (a1 - a0), rad = 0.6 - row * 0.15 + (hash01(i + r.length) - 0.5) * 0.03;
+      v.places.push({ ...p, th, x: rad * Math.cos(th), z: rad * Math.sin(th), sx: 0, sy: 0, sr: 0, type: "country" });
+    });
+    a = a1 + GAP;
+  }
+  const at = Object.fromEntries(v.places.map((p) => [p.cc, p]));
+  // groups around the rim, most active first, so neighbours on the ring are comparable
+  v.groups = groups.map((g, i) => {
+    const th = -Math.PI / 2 + (i / groups.length) * TAU;
+    return { ...g, type: "group", th, x: 1.0 * Math.cos(th), z: 1.0 * Math.sin(th),
+      h: 0.08 + 0.62 * Math.sqrt(g.claims / v.maxC), ph: hash01(i * 3.1) * TAU, sx: 0, sy: 0, sr: 0,
+      on: focus === g.id };
+  });
+  v.links = [];
+  for (const g of v.groups) for (const [cc, n] of Object.entries(g.countries)) if (at[cc]) v.links.push({ g, p: at[cc], n, ph: hash01(n + g.th * 9) });
+  v.maxL = Math.max(1, ...v.links.map((l) => l.n));
+  v.grow0 = performance.now(); v.hover = null;
+  grpVizKick(true);
+}
+function grpHit(ev) {
+  const v = grpViz, b = v.el.getBoundingClientRect(), mx = ev.clientX - b.left, my = ev.clientY - b.top;
+  let best = null, bd = 1e9;
+  for (const it of [...v.groups, ...v.places]) {
+    const d = Math.hypot(it.sx - mx, it.sy - my), lim = Math.max(9, it.sr + 5);
+    if (d < lim && d < bd) { bd = d; best = it; }
+  }
+  return best;
+}
+
+function drawGrpViz(ts) {
+  const v = grpViz, c = v.ctx;
+  if (!c || !v.w) return;
+  c.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); c.clearRect(0, 0, v.w, v.h);
+  if (!v.groups.length) return;
+  const light = isLight(), accent = cssVar("--accent"), hi = cssVar("--seq-6"), ink = cssVar("--text-secondary"), ink1 = cssVar("--text-primary");
+  const claimC = cssVar("--serious"), crit = cssVar("--critical");
+  const cy = Math.cos(v.yaw), sy = Math.sin(v.yaw), cp = Math.cos(v.pitch), sp = Math.sin(v.pitch), D = 4.4;
+  // camera fit: the rim (labels at r 1.25) and the tallest pillar (≤ 0.78) at unit scale, then scale into the canvas
+  let u0 = 1e9, u1 = -1e9, w0 = 1e9, w1 = -1e9;
+  for (let i = 0; i < 48; i++) {
+    const t = (i / 48) * TAU;
+    for (const [r, y] of [[1.25, 0], [1.0, 0.86]]) {
+      const Z = r * Math.sin(t), X = r * Math.cos(t), y1 = y * cp - Z * sp, z1 = y * sp + Z * cp, q = D / (D - z1);
+      u0 = Math.min(u0, X * q); u1 = Math.max(u1, X * q); w0 = Math.min(w0, -y1 * q); w1 = Math.max(w1, -y1 * q);
+    }
+  }
+  const k = Math.min((v.w - 60) / (u1 - u0), (v.h - 30) / (w1 - w0)), f = k * D;
+  if (!(k > 0)) return;  // canvas narrower than the margins (mid-resize, hidden panel)
+  const ox = v.w / 2 - (k * (u0 + u1)) / 2, oy = v.h / 2 - (k * (w0 + w1)) / 2 + 6;
+  const P = (x, y, z) => {
+    const X = x * cy - z * sy, Z = x * sy + z * cy, y1 = y * cp - Z * sp, z1 = y * sp + Z * cp, s = f / (D - z1);
+    return [ox + X * s, oy - y1 * s, s / (f / D), z1];
+  };
+  const path = (pts, close) => { c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); if (close) c.closePath(); };
+  const circle = (r, y = 0, n = 120, a0 = 0, a1 = TAU) => Array.from({ length: n + 1 }, (_, i) => { const t = a0 + ((a1 - a0) * i) / n; return P(r * Math.cos(t), y, r * Math.sin(t)); });
+  const grow = REDUCE ? 1 : easeOut((ts - v.grow0) / 1400);
+  const hv = v.hover, focus = v.groups.find((g) => g.on);
+  const lit = (l) => hv ? (hv.type === "group" ? l.g === hv : l.p === hv) : focus ? l.g === focus : true;
+  const litNode = (it) => {
+    if (hv) return it === hv || v.links.some((l) => lit(l) && (l.g === it || l.p === it));
+    if (focus) return it === focus || v.links.some((l) => l.g === focus && l.p === it);
+    return true;
+  };
+
+  // floor: glass disc, rim, region wedges
+  {
+    const rim = circle(1.12), g = c.createRadialGradient(ox, oy, 0, ox, oy, k * 1.25);
+    g.addColorStop(0, rgba(crit, light ? 0.07 : 0.1)); g.addColorStop(1, rgba(accent, light ? 0.02 : 0.03));
+    path(rim, true); c.fillStyle = g; c.fill();
+    c.strokeStyle = rgba(hi, light ? 0.5 : 0.5); c.lineWidth = 1.3; path(rim); c.stroke();
+    c.strokeStyle = rgba(hi, 0.1); c.lineWidth = 6; path(rim); c.stroke();
+    c.setLineDash([2, 5]); c.strokeStyle = rgba(hi, 0.22); c.lineWidth = 1; path(circle(1.0)); c.stroke(); c.setLineDash([]);
+  }
+  for (const s of v.sectors) {
+    const apac = s.region === "APAC", outer = circle(0.7, 0, 40, s.a0, s.a1), inner = circle(0.22, 0, 12, s.a0, s.a1).reverse();
+    path([...outer, ...inner], true); c.fillStyle = rgba(apac ? accent : hi, apac ? (light ? 0.12 : 0.11) : (light ? 0.05 : 0.04)); c.fill();
+    c.strokeStyle = rgba(apac ? accent : hi, apac ? 0.5 : 0.18); c.lineWidth = 1; path(outer); c.stroke();
+  }
+  // region names on the floor, just inside each wedge
+  c.textAlign = "center"; c.textBaseline = "middle";
+  for (const s of v.sectors) {
+    const m = (s.a0 + s.a1) / 2, [x, y, , z] = P(0.76 * Math.cos(m), 0, 0.76 * Math.sin(m));
+    c.globalAlpha = clamp(0.5 + z * 0.6, 0.35, 1);
+    c.font = `700 ${s.region === "APAC" ? 11 : 10}px system-ui, sans-serif`;
+    c.fillStyle = s.region === "APAC" ? accent : ink; c.fillText(s.region.toUpperCase(), x, y);
+    c.globalAlpha = 1;
+  }
+
+  // project nodes
+  for (const p of v.places) { const q = P(p.x, 0, p.z); p.sx = q[0]; p.sy = q[1]; p.sz = q[3]; p.sr = (2.6 + Math.sqrt(p.n) * 1.6) * q[2]; }
+  for (const g of v.groups) {
+    const gg = REDUCE ? 1 : easeOut((ts - v.grow0 - 40 * v.groups.indexOf(g)) / 900) * grow ** 0.2;
+    g.g = Math.max(0, gg); g.top = P(g.x, g.h * g.g, g.z); g.base = P(g.x, 0, g.z);
+    g.sx = g.top[0]; g.sy = g.top[1]; g.sz = g.top[3]; g.sr = (4 + Math.sqrt(g.claims / v.maxC) * 6) * g.top[2];
+  }
+
+  // arcs: group top → country, lifted midway; pulses travel towards the victim
+  const arcPt = (l, t) => {
+    const g = l.g, p = l.p, x = g.x + (p.x - g.x) * t, z = g.z + (p.z - g.z) * t;
+    const y = g.h * g.g * (1 - t) + Math.sin(Math.PI * t) * (0.18 + 0.1 * (l.n / v.maxL));
+    return P(x, y, z);
+  };
+  const links = [...v.links].sort((a, b) => lit(a) - lit(b));
+  for (const l of links) {
+    if (l.g.g <= 0.05) continue;
+    const on = lit(l), pts = Array.from({ length: 21 }, (_, i) => arcPt(l, i / 20));
+    const a = on ? (hv || focus ? 0.85 : 0.22 + 0.45 * (l.n / v.maxL)) : 0.05;
+    c.strokeStyle = rgba(on && (hv || focus) ? crit : claimC, a); c.lineWidth = (0.6 + 2.2 * Math.sqrt(l.n / v.maxL)) * (on && (hv || focus) ? 1.3 : 1);
+    path(pts); c.stroke();
+    // pulses towards the victim: on the traced arcs, or (nothing traced) only on the busier ones, so it stays readable
+    if (!REDUCE && on && l.g.g > 0.9 && (hv || focus || l.n >= Math.max(2, v.maxL * 0.12))) {
+      const reps = Math.min(3, 1 + Math.floor(l.n / Math.max(2, v.maxL / 3)));
+      for (let j = 0; j < reps; j++) {
+        const t = ((ts / 2600) + l.ph + j / reps) % 1, [x, y, s] = arcPt(l, t);
+        drawSpriteScaled(c, glowSprite(crit, 3, v.dpr), x, y, (0.55 + 0.4 * s) * (hv || focus ? 1.2 : 0.85));
+      }
+    }
+  }
+
+  // countries (floor beads) and groups (pillars), far → near
+  const nodes = [...v.places, ...v.groups].sort((a, b) => a.sz - b.sz);
+  for (const it of nodes) {
+    const a = litNode(it) ? 1 : 0.18;
+    c.globalAlpha = a;
+    if (it.type === "country") {
+      const col = it.region === "APAC" ? accent : hi;
+      drawSpriteScaled(c, glowSprite(col, 5, v.dpr), it.sx, it.sy, it.sr / 5 * (it === hv ? 1.4 : 1));
+    } else {
+      if (it.g <= 0) { c.globalAlpha = 1; continue; }
+      const [bx, by] = it.base, gr = c.createLinearGradient(bx, by, it.sx, it.sy);
+      gr.addColorStop(0, rgba(claimC, 0.08)); gr.addColorStop(1, rgba(claimC, 0.95));
+      c.strokeStyle = gr; c.lineWidth = (it === hv || it.on ? 4 : 2.6) * it.top[2]; c.beginPath(); c.moveTo(bx, by); c.lineTo(it.sx, it.sy); c.stroke();
+      c.fillStyle = rgba(claimC, 0.4); c.beginPath(); c.ellipse(bx, by, 4 * it.base[2], 2 * it.base[2], 0, 0, TAU); c.fill();
+      const pulse = REDUCE ? 1 : 1 + 0.08 * Math.sin(ts / 500 + it.ph);
+      drawSpriteScaled(c, glowSprite(claimC, 6, v.dpr), it.sx, it.sy, it.sr / 6 * pulse * (it === hv || it.on ? 1.35 : 1));
+      if (it.news) {  // news coverage: a ring around the top, wider with more reports
+        c.strokeStyle = rgba(accent, 0.9); c.lineWidth = 1.4;
+        c.beginPath(); c.ellipse(it.sx, it.sy, it.sr + 3 + Math.sqrt(it.news) * 1.5, (it.sr + 3 + Math.sqrt(it.news) * 1.5) * 0.45, 0, 0, TAU); c.stroke();
+      }
+    }
+    c.globalAlpha = 1;
+  }
+
+  // labels: every group (front ones bolder), the biggest / lit countries
+  const taken = [];
+  const label = (it, t1, t2, col, under) => {
+    c.font = "600 11px system-ui, sans-serif";
+    const w = Math.max(c.measureText(t1).width, t2 ? (c.font = "10px system-ui, sans-serif", c.measureText(t2).width) : 0) + 10;
+    const hgt = t2 ? 28 : 16, x = it.sx, y = under ? it.sy + it.sr + 4 + hgt / 2 : it.sy - it.sr - 6 - hgt / 2;
+    const box = { x0: x - w / 2, x1: x + w / 2, y0: y - hgt / 2, y1: y + hgt / 2 };
+    if (it !== hv && taken.some((b) => box.x0 < b.x1 && box.x1 > b.x0 && box.y0 < b.y1 && box.y1 > b.y0)) return;
+    taken.push(box);
+    const fade = it === hv || it.on ? 1 : clamp(0.55 + it.sz * 0.6, 0.4, 1) * (litNode(it) ? 1 : 0.3);
+    c.globalAlpha = fade;
+    c.fillStyle = rgba(light ? "#ffffff" : "#081118", 0.72); c.strokeStyle = rgba(col, it === hv || it.on ? 0.9 : 0.35); c.lineWidth = 1;
+    c.beginPath(); c.roundRect(box.x0, box.y0, w, hgt, 5); c.fill(); c.stroke();
+    c.textAlign = "center"; c.textBaseline = "middle";
+    c.font = "600 11px system-ui, sans-serif"; c.fillStyle = ink1; c.fillText(t1, x, t2 ? y - 6 : y);
+    if (t2) { c.font = "10px system-ui, sans-serif"; c.fillStyle = ink; c.fillText(t2, x, y + 7); }
+    c.globalAlpha = 1;
+  };
+  const flag = (cc) => (typeof COUNTRY_FLAG !== "undefined" && COUNTRY_FLAG[cc]) || cc;
+  if (hv) label(hv, hv.type === "group" ? `🏴 ${hv.name}` : `${flag(hv.cc)} ${hv.name}`,
+    hv.type === "group" ? `${hv.claims} claims · ${hv.news} news` : `${hv.n} claims`, hv.type === "group" ? claimC : accent, hv.type === "country");
+  for (const g of [...v.groups].sort((a, b) => b.sz - a.sz)) if (g !== hv && g.g > 0.5) label(g, `🏴 ${g.name}`, g.sz > 0 ? `${g.claims} claims` : "", claimC, false);
+  for (const p of [...v.places].sort((a, b) => b.n - a.n).slice(0, 14)) if (p !== hv) label(p, `${flag(p.cc)} ${p.n}`, "", p.region === "APAC" ? accent : hi, true);
+}

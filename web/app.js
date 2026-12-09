@@ -1099,8 +1099,9 @@ async function openDetail(id) {
 }
 
 /* ---------- ransomware groups ---------- */
+let grpView = localStorage.getItem("grpView") || "3d", grpData = null;
 async function renderGroups() {
-  const d = await api("actors");
+  const d = grpData = await api("actors");
   const k = d.incidents || {};
   $("#groups-kpi").innerHTML =
     `<div class="k ok" title="Ransomware incidents at watched companies confirmed by a filing, an official source or the company"><b>${fmt(k.confirmed)}</b>confirmed ransomware incidents</div>` +
@@ -1119,8 +1120,30 @@ async function renderGroups() {
       <div class="vic">${g.victims.slice(0, 3).map((v) => `${COUNTRY_FLAG[v.country] || ""} <a href="${esc(v.url)}" target="_blank" rel="noopener" title="${esc(when(v.published_at))}">${esc(v.name)}</a>`).join(" · ")}</div>
     </div>`;
   }).join("") : `<p class="muted">No ransomware group named in this range${filterPlace() ? ` for ${esc(filterPlace())}` : ""}.</p>`;
+  drawGroupsView();
   $("#groups-unlisted").hidden = !d.unlisted.length;
   $("#groups-unlisted").textContent = d.unlisted.length ? `Groups with claims that are not tracked yet: ${d.unlisted.map((u) => `${u.name} ${u.claims}`).join(" · ")}` : "";
+}
+
+function drawGroupsView() {
+  const d = grpData; if (!d) return;
+  const is3d = grpView === "3d" && d.groups.length > 0;
+  $("#grp3d-wrap").hidden = !is3d; $("#groups").hidden = is3d && d.groups.length > 0;
+  if (is3d) setGrpViz(d, state.actor);
+}
+function grpTip(it) {
+  if (it.type === "group") {
+    const cc = Object.entries(it.countries);
+    return `<b>🏴 ${esc(it.name)}</b>${it.note ? `<div class="muted">${esc(it.note)}</div>` : ""}` +
+      tipRow("Leak-site claims", `${fmt(it.claims)} (unverified)`, "var(--serious)") + tipRow("News reports", fmt(it.news), "var(--accent)") +
+      (cc.length ? tipRow("Victims in", cc.slice(0, 8).map(([c, n]) => `${COUNTRY_FLAG[c] || c} ${n}`).join(" ")) : "") +
+      (it.victims.length ? `<div style="margin-top:4px">${it.victims.slice(0, 4).map((v) => `${COUNTRY_FLAG[v.country] || ""} ${esc(v.name)}`).join("<br>")}</div>` : "") +
+      `<div class="muted">Click to follow this group</div>`;
+  }
+  const by = grpViz.links.filter((l) => l.p === it).sort((a, b) => b.n - a.n);
+  return `<b>${COUNTRY_FLAG[it.cc] || ""} ${esc(it.name)}</b>` + tipRow("Leak-site claims", fmt(it.n), "var(--serious)") +
+    tipRow("Region", esc(it.region)) + `<div style="margin-top:4px">${by.slice(0, 6).map((l) => `🏴 ${esc(l.g.name)} ${l.n}`).join("<br>")}</div>` +
+    `<div class="muted">Click to filter to ${esc(it.name)}</div>`;
 }
 
 /* ---------- company filter ---------- */
@@ -1267,6 +1290,15 @@ async function init() {
     });
   });
   $("#inc-replay").addEventListener("click", incReplay);
+  initGrpViz({ hover: (ev, it) => showTip(ev, grpTip(it)), leave: hideTip,
+    open: (it) => { hideTip(); if (it.type === "group") setFilter("actor", state.actor === it.id ? "" : it.id); else setFilter("country", state.country === it.cc ? "" : it.cc); } });
+  document.querySelectorAll("#grp-view button").forEach((b) => {
+    b.classList.toggle("on", b.dataset.view === grpView);
+    b.addEventListener("click", () => {
+      grpView = b.dataset.view; localStorage.setItem("grpView", grpView);
+      document.querySelectorAll("#grp-view button").forEach((x) => x.classList.toggle("on", x === b)); drawGroupsView();
+    });
+  });
   initCveViz({ hover: (ev, r) => showTip(ev, cveTip(r)), leave: hideTip, open: openCve,
     country: (cc) => { cveCountry = cc; drawCves(); } });
   document.querySelectorAll("#cve-view button").forEach((b) => {
