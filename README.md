@@ -379,7 +379,7 @@ cache never touch the internet, and only the collector is allowed out.
   (sources, 49     │ classify → score → CVE → vendor → country → watchlist + ransomware group match
    keyword files,  ▼
    watchlist,    PostgreSQL 17 ◄──── migrate (one-shot SQL migrations)
-   vendors,        │  (internal network, no host port)        Redis 7: HTTP cache, host pacing,
+   vendors,        │  (internal network, no host port)        Redis 8: HTTP cache, host pacing,
    actors)         │
                    ▼                                          run lock, heartbeat, API cache
                api (FastAPI, read-only) ──► nginx (static dashboard + API proxy, micro-cache)
@@ -394,7 +394,7 @@ cache never touch the internet, and only the collector is allowed out.
 |---|---|
 | **collector** (`cybernews/collector.py`) | Runs on a wall-clock schedule (daily at 00:00 UTC by default). Fetches sources in a thread pool with one fetcher per type (`cybernews/fetchers/`: RSS, Google News, HTML, KEV, MOPS, EDGAR, DART, ransomware.live). Every item is classified, scored, linked to CVEs, vendors and watched companies, then stored. Google News runs last because it is one rate-limited host. A Postgres advisory lock keeps it to one run at a time |
 | **PostgreSQL 17** | `sources`, `articles` (headline, snippet, link, topics, keywords, CVEs, entities (watched companies), actors (ransomware groups), score, severity; never full text), `kev`, `cve_meta`, `fetch_log`, `collection_runs`. GIN indexes on the arrays and a `pg_trgm` index for substring search in any script. Schema changes are numbered SQL files in `migrations/` |
-| **Redis 7** | Cache only, no persistence: raw HTTP bodies with ETag/Last-Modified, per-host pacing (2 s, Google News 4 s), the run lock heartbeat, and API responses keyed by a data version that every collection bumps |
+| **Redis 8** | Cache only, no persistence: raw HTTP bodies with ETag/Last-Modified, per-host pacing (2 s, Google News 4 s), the run lock heartbeat, and API responses keyed by a data version that every collection bumps |
 | **api** (`cybernews/api.py`, `insights.py`) | FastAPI, GET only. Each dashboard panel has one endpoint (`/api/overview`, `/countries`, `/watch`, `/cves`, `/actors`, `/companies`, `/pulse`, `/keywords`, `/sources`, `/articles` …) that turns the shared filters into one SQL query. Responses are cached in Redis for 5–60 minutes |
 | **web** (nginx) | Serves the static dashboard and proxies `/api` with a 30-second micro-cache and stale-while-revalidate. Sends a strict Content-Security-Policy. The only published port, bound to `127.0.0.1` |
 | **migrate** | Applies migrations and syncs the source list from `config/`, then exits |
