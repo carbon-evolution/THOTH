@@ -29,6 +29,12 @@ def test_cards_ranked_by_significance_not_recency():
     assert len(cards) == 61  # one card per company, none dropped
 
 
+def test_widely_confirmed_beats_single_source_filing_but_not_unverified():
+    filing, confirmed = inc("f", "filing", 1, 1), inc("tsmc", "confirmed", 37, 27)
+    claimed = inc("c", "claimed", 90, 1)  # many outlets repeating an attacker claim stays below verified incidents
+    assert [x["entity"]["id"] for x in insights.one_card_per_company([filing, claimed, confirmed])] == ["tsmc", "f", "c"]
+
+
 def test_ties_break_by_outlets_then_recency():
     a, b, c = inc("a", "confirmed", 5, 3), inc("b", "confirmed", 9, 10), inc("c", "confirmed", 5, 1)
     assert [x["entity"]["id"] for x in insights.one_card_per_company([a, b, c])] == ["b", "c", "a"]

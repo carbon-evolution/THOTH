@@ -468,9 +468,15 @@ def _confidence(rows: list[dict]) -> tuple[str, str]:
     return "reported", "Single or few reports"
 
 
+VERIFIED = {"filing", "official", "confirmed"}
+
+
 def _significance(i: dict) -> tuple:
-    """Biggest first: confidence level, then how many outlets and reports, then the most recent."""
-    return LEVEL_RANK[i["level"]], -i["outlets"], -i["reports"], -i["last_seen"].timestamp()
+    """Biggest first: verified incidents (filed, official or company-confirmed) before unverified ones, then by how
+    many outlets covered them, then confidence level, reports and recency. Outlets come before the exact level so a
+    one-source stock-exchange filing does not outrank a company-confirmed breach covered by 37 outlets."""
+    return (i["level"] not in VERIFIED, -i["outlets"], LEVEL_RANK[i["level"]], -i["reports"],
+            -i["last_seen"].timestamp())
 
 
 def one_card_per_company(incidents: list[dict]) -> list[dict]:

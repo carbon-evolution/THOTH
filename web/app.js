@@ -948,7 +948,7 @@ function drawWatch() {
     (state.region === "Global" && !state.country ? " · international sources" : place ? ` · companies based in ${place}` : " · reports grouped per incident, sources in trust order") +
     (state.q ? ` · matching “${state.q}”` : "") +
     (total > shown ? ` · showing ${shown} of ${total} companies${is3dView ? ": Cards lists " + (total > d.incidents.length ? d.incidents.length : "all") : ""}` : "") +
-    " · biggest first (confidence, then outlets)";
+    " · biggest first (verified, then outlets)";
   // incidents at companies elsewhere that this country's news covered: one line, not a lane/card of their own
   const cov = d.covered || [], covBox = $("#watch-covered");
   covBox.hidden = !cov.length;
