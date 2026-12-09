@@ -42,19 +42,22 @@ entity = "dlink"
 name = "Synology"
 country = "TW"
 cpe = ["synology"]
-aliases = ["Synology", "群暉"]
+aliases = ["Synology", "群暉", "群暉科技"]
+entity = "synology"
 
 [[vendor]]
 name = "QNAP"
 country = "TW"
 cpe = ["qnap"]
 aliases = ["QNAP", "威聯通"]
+entity = "qnap"
 
 [[vendor]]
 name = "Moxa"
 country = "TW"
 cpe = ["moxa"]
 aliases = ["Moxa", "四零四科技"]
+entity = "moxa"
 
 [[vendor]]
 name = "DrayTek"
@@ -67,6 +70,7 @@ name = "Edimax"
 country = "TW"
 cpe = ["edimax"]
 aliases = ["Edimax", "訊舟"]
+entity = "edimax"
 
 [[vendor]]
 name = "Realtek"
@@ -184,7 +188,8 @@ aliases = ["NUUO"]
 name = "AVTECH"
 country = "TW"
 cpe = ["avtech"]
-aliases = ["AVTECH"]
+aliases = ["AVTECH", "陞泰科技"]
+entity = "avtech"
 
 [[vendor]]
 name = "Digiever"
@@ -207,6 +212,7 @@ cpe = ["teamt5"]
 aliases = ["TeamT5", "杜浦數位"]
 
 # ---------- China / Hong Kong ----------
+entity = "teamt5"
 [[vendor]]
 name = "Hikvision"
 country = "CN"
@@ -250,13 +256,15 @@ entity = "lenovo"
 name = "TP-Link"
 country = "CN"
 cpe = ["tp-link", "tp_link", "tplink"]
-aliases = ["TP-Link", "TP-LINK", "普聯"]
+aliases = ["TP-Link", "TP-LINK", "普聯", "普联"]
+entity = "tp-link"
 
 [[vendor]]
 name = "Tenda"
 country = "CN"
 cpe = ["tenda", "tendacn"]
 aliases = ["Tenda", "騰達", "腾达"]
+entity = "tenda"
 
 [[vendor]]
 name = "Ruijie"
@@ -366,9 +374,10 @@ entity = "bytedance"
 name = "Ahsay"
 country = "HK"
 cpe = ["ahsay"]
-aliases = ["Ahsay"]
+aliases = ["Ahsay", "AhsayCBS", "AhsayOBM"]
 
 # Reolink Innovation, Hong Kong (R&D Shenzhen)
+entity = "ahsay"
 [[vendor]]
 name = "Reolink"
 country = "HK"
@@ -596,9 +605,10 @@ aliases = ["Proself", "ノースグリッド"]
 name = "EG Secure Solutions"
 country = "JP"
 cpe = ["e-guardian", "eg-secure"]
-aliases = ["EG Secure Solutions", "SiteGuard"]
+aliases = ["EG Secure Solutions", "SiteGuard", "EGセキュアソリューションズ"]
 
 # SolarView Compact; Osaka. KEV vendor "SolarView" resolves by alias
+entity = "eg-secure-solutions"
 [[vendor]]
 name = "Contec"
 country = "JP"
@@ -1161,6 +1171,7 @@ name = "Atlassian"
 country = "AU"
 cpe = ["atlassian"]
 aliases = ["Atlassian", "Confluence", "Jira"]
+entity = "atlassian"
 
 [[vendor]]
 name = "Zoho (ManageEngine)"
@@ -1310,7 +1321,8 @@ aliases = ["libxml2"]
 name = "Unisoc"
 country = "CN"
 cpe = ["unisoc"]
-aliases = ["Unisoc", "紫光展銳", "紫光展锐"]
+aliases = ["Unisoc", "紫光展銳", "紫光展锐", "Spreadtrum"]
+entity = "unisoc"
 
 [[vendor]]
 name = "Barracuda Networks"
@@ -1517,3 +1529,176 @@ country = "JP"
 cpe = ["alliedtelesis"]
 aliases = ["Allied Telesis", "アライドテレシス"]
 entity = "allied-telesis"
+
+
+# ---------- APAC vendors linked to watched companies, 2026-12-09 (CVE ↔ company audit). CPE slugs not yet seen
+# in cve_meta are the expected NVD names; matching today comes from the description aliases.
+[[vendor]]
+name = "Digiwin"
+country = "TW"
+cpe = ["digiwin"]
+aliases = ["Digiwin", "EasyFlow", "鼎新數智", "鼎新電腦"]
+entity = "digiwin"
+
+[[vendor]]
+name = "Openfind"
+country = "TW"
+cpe = ["openfind"]
+aliases = ["Openfind", "Mail2000", "MailGates", "MailAudit", "SecuShare", "網擎資訊"]
+entity = "openfind"
+
+[[vendor]]
+name = "HGiga"
+country = "TW"
+cpe = ["hgiga"]
+aliases = ["HGiga", "iSherlock", "桓基科技"]
+entity = "hgiga"
+
+[[vendor]]
+name = "Teamplus Technology"
+country = "TW"
+aliases = ["Teamplus", "互動資通"]
+entity = "teamplus"
+
+[[vendor]]
+name = "WisdomGarden"
+country = "TW"
+cpe = ["wisdomgarden"]
+aliases = ["WisdomGarden", "Tronclass", "台灣智園"]
+entity = "wisdomgarden"
+
+[[vendor]]
+name = "ArmorX Global Technology"
+country = "TW"
+aliases = ["ArmorX", "鎧睿全球科技"]
+entity = "armorx"
+
+[[vendor]]
+name = "Uniong"
+country = "TW"
+cpe = ["uniong"]
+aliases = ["Uniong", "WebITR", "凱發科技"]
+entity = "uniong"
+
+[[vendor]]
+name = "YS-infoware"
+country = "TW"
+aliases = ["YS-infoware", "BA-Workflow", "亞璿資訊"]
+entity = "ys-infoware"
+
+[[vendor]]
+name = "NewType Infortech"
+country = "TW"
+aliases = ["NewType Infortech", "NT OneAPP", "新人類資訊科技"]
+entity = "newtype-infortech"
+
+[[vendor]]
+name = "About Time Technologies"
+country = "TW"
+aliases = ["About Time Technologies", "Herowatch", "關於時間科技"]
+entity = "about-time-technologies"
+
+[[vendor]]
+name = "Neotroni Lighting"
+country = "TW"
+aliases = ["Neotroni", "耀威光電"]
+entity = "neotroni"
+
+[[vendor]]
+name = "Direk Tech"
+country = "TW"
+aliases = ["Direk Tech", "德瑞數位科技"]
+entity = "direk-tech"
+
+[[vendor]]
+name = "ChanGate"
+country = "TW"
+aliases = ["ChanGate", "昌佳企業"]
+entity = "changate"
+
+[[vendor]]
+name = "Interinfo"
+country = "TW"
+aliases = ["Interinfo", "英特內"]
+entity = "interinfo"
+
+[[vendor]]
+name = "Excellent Infotek"
+country = "TW"
+aliases = ["Excellent Infotek", "傑印資訊"]
+entity = "excellent-infotek"
+
+[[vendor]]
+name = "Green-Computing"
+country = "TW"
+aliases = ["Green-Computing", "NUMail", "綠色運算"]
+entity = "green-computing"
+
+[[vendor]]
+name = "Seiko Epson"
+country = "JP"
+cpe = ["epson", "seiko_epson"]
+aliases = ["Seiko Epson", "Epson", "セイコーエプソン", "エプソン"]
+entity = "seiko-epson"
+
+[[vendor]]
+name = "Six Apart"
+country = "JP"
+cpe = ["sixapart", "six_apart"]
+aliases = ["Six Apart", "Movable Type", "シックス・アパート", "シックスアパート"]
+entity = "six-apart"
+
+[[vendor]]
+name = "KAON (KAONMEDIA)"
+country = "KR"
+cpe = ["kaonmedia", "kaon"]
+aliases = ["Kaon", "KAONMEDIA", "Kaon Media", "가온미디어", "가온브로드밴드"]
+entity = "kaon"
+
+[[vendor]]
+name = "INFINITT Healthcare"
+country = "KR"
+cpe = ["infinitt"]
+aliases = ["INFINITT", "INFINITT Healthcare", "인피니트헬스케어"]
+entity = "infinitt-healthcare"
+
+[[vendor]]
+name = "TOTOLINK (Zioncom)"
+country = "CN"
+cpe = ["totolink", "zioncom"]
+aliases = ["TOTOLINK", "Totolink", "Zioncom"]
+entity = "totolink"
+
+[[vendor]]
+name = "SDMC Technology"
+country = "CN"
+cpe = ["sdmc"]
+aliases = ["SDMC", "SDMC Technology"]
+entity = "sdmc"
+
+[[vendor]]
+name = "Sogou (Tencent)"
+country = "CN"
+cpe = ["sogou"]
+aliases = ["Sogou", "搜狗"]
+entity = "tencent"
+
+[[vendor]]
+name = "Sparx Systems"
+country = "AU"
+cpe = ["sparxsystems"]
+aliases = ["Sparx Systems"]
+entity = "sparx-systems"
+
+[[vendor]]
+name = "eGov Foundation (DIGIT)"
+country = "IN"
+cpe = []
+aliases = ["DIGIT Platform", "eGov Foundation", "eGovernments Foundation"]
+entity = "egov-foundation"
+
+[[vendor]]
+name = "Plex"
+country = "US"
+cpe = ["plex"]
+aliases = ["Plex Media Server"]

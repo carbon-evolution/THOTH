@@ -1,9 +1,9 @@
 /* THOTH (Threat Horizon Observation & Tracking Hub) dashboard: plain JS, canvas globe + hand-drawn SVG, no dependencies. */
 "use strict";
 
-const state = { days: 7, region: "", country: "", category: "", kind: "", intel: "", priority: "", severity: "", q: "", sort: "", offset: 0 };
+const state = { days: 7, region: "", country: "", company: "", category: "", kind: "", intel: "", priority: "", severity: "", q: "", sort: "", offset: 0 };
 const RANGES = [...document.querySelectorAll("#range button")].map((b) => +b.dataset.days);  // 1, 7, 30, 90
-const FILTER_KEYS = ["region", "country", "category", "kind", "intel", "priority", "severity", "q"];
+const FILTER_KEYS = ["region", "country", "company", "category", "kind", "intel", "priority", "severity", "q"];
 let META = { categories: [], countries: [] };
 const CAT_LABEL = {};
 // Fixed topic -> colour slot (colour follows the topic, never its rank). Others fold into "Other topics".
@@ -943,6 +943,16 @@ function drawWatch() {
   const box = $("#watch"), wrap = $("#inc3d-wrap");
   const place = filterPlace() || (state.region ? state.region : "");
   const total = d.total ?? d.incidents.length, is3dView = watchView === "3d";
+  const prof = $("#co-profile");
+  prof.hidden = !d.company;
+  if (d.company) {
+    const e = d.company.entity;
+    prof.innerHTML = `${COUNTRY_FLAG[e.country] || ""} <b>${esc(e.name)}</b>${e.ticker ? ` <small>${esc(e.ticker)}</small>` : ""}` +
+      `${e.sector ? ` · ${esc(e.sector)}` : ""} · ${plural(d.incidents.length ? 1 + (d.incidents[0].others || []).length : 0, "incident")} · ` +
+      `${plural(d.company.cves, "CVE")} (${fmt(d.company.product_cves)} in its products, the rest named in its reports)` +
+      `${d.company.exploited ? ` · <b>${d.company.exploited}</b> exploited` : ""} in the last ${d.days} days` +
+      ` · <a href="#cve-panel">CVEs below ↓</a>`;
+  }
   const shown = is3dView ? Math.min(total, INC_LANES) : d.incidents.length;
   $("#watch-hint").textContent = `${d.watched} companies watched (config/watchlist.toml) · last ${d.days} days` +
     (state.region === "Global" && !state.country ? " · international sources" : place ? ` · companies based in ${place}` : " · reports grouped per incident, sources in trust order") +
@@ -1086,12 +1096,40 @@ async function openDetail(id) {
   $("#detail").showModal();
 }
 
+/* ---------- company filter ---------- */
+let COMPANIES = [], COMPANY_BY_ID = {};
+const COMPANY_KEY = new Map();
+const coKey = (s) => (s || "").normalize("NFKC").trim().toLowerCase();
+async function loadCompanies() {
+  try {
+    COMPANIES = (await getJSON(`/api/companies?days=${state.days}`)).companies;
+  } catch (e) { console.error(e); return; }
+  COMPANY_BY_ID = Object.fromEntries(COMPANIES.map((c) => [c.id, c]));
+  for (const c of COMPANIES) for (const k of [c.id, c.name, c.ticker, ...c.aliases]) if (k && !COMPANY_KEY.has(coKey(k))) COMPANY_KEY.set(coKey(k), c.id);
+  // companies with CVEs in the range first, so the list suggests the ones there is something to see for
+  const sorted = [...COMPANIES].sort((a, b) => (b.cves > 0) - (a.cves > 0) || a.name.localeCompare(b.name));
+  $("#companies").innerHTML = sorted.map((c) => `<option value="${esc(c.name)}">${esc([COUNTRY_FLAG[c.country] || c.country, c.sector,
+    c.ticker, c.aliases.slice(0, 2).join(" / "), c.cves ? `${c.cves} CVE${c.cves === 1 ? "" : "s"}` : ""].filter(Boolean).join(" · "))}</option>`).join("");
+  syncControls();
+}
+/* a typed name, alias (any script) or ticker → watchlist id */
+function companyFor(text) {
+  const k = coKey(text);
+  if (!k) return "";
+  if (COMPANY_KEY.has(k)) return COMPANY_KEY.get(k);
+  const hits = COMPANIES.filter((c) => [c.name, ...c.aliases].some((a) => coKey(a).startsWith(k)));
+  return hits.length === 1 ? hits[0].id : "";
+}
+
 /* ---------- controls ---------- */
 function setFilter(key, value) { state[key] = value; syncControls(); refresh(); }
 function syncControls() {
   $("#f-country").value = state.country; $("#f-category").value = META.categories.some((c) => c.id === state.category) ? state.category : "";
   $("#f-kind").value = state.kind; $("#f-intel").value = state.intel; $("#f-priority").value = state.priority;
   $("#f-severity").value = state.severity; $("#f-q").value = state.q;
+  const co = COMPANY_BY_ID[state.company];
+  if (document.activeElement !== $("#f-company")) $("#f-company").value = co ? co.name : "";
+  $("#f-company").classList.toggle("on", !!co);
   document.querySelectorAll("#range button").forEach((b) => b.classList.toggle("on", +b.dataset.days === state.days));
   document.querySelectorAll("#regions button").forEach((b) => b.classList.toggle("on", b.dataset.region === state.region));
   document.querySelectorAll("#sort button").forEach((b) => b.classList.toggle("on", b.dataset.sort === state.sort));
@@ -1103,7 +1141,7 @@ function markSearch() {
   document.querySelectorAll(".panel h2.eyebrow").forEach((h) => {
     const panel = h.closest(".panel");
     if (panel.querySelector("#src-health")) return;  // source health lists every source whatever the search
-    let chip = h.parentElement.querySelector(":scope > .qchip");
+    let chip = h.parentElement.querySelector(":scope > .qchip:not(.co)");
     if (!state.q) { chip?.remove(); return; }
     if (!chip) {
       chip = document.createElement("button");
@@ -1113,6 +1151,22 @@ function markSearch() {
     }
     chip.title = `Filtered by the search "${state.q}" · click to clear`;
     chip.innerHTML = `<span aria-hidden="true">⌕</span> ${esc(state.q)} <span aria-hidden="true">×</span>`;
+  });
+  // the Company filter: the same reminder on every panel it narrows
+  const co = COMPANY_BY_ID[state.company];
+  document.querySelectorAll(".panel h2.eyebrow").forEach((h) => {
+    const panel = h.closest(".panel");
+    if (panel.querySelector("#src-health")) return;
+    let chip = h.parentElement.querySelector(":scope > .qchip.co");
+    if (!co) { chip?.remove(); return; }
+    if (!chip) {
+      chip = document.createElement("button");
+      chip.type = "button"; chip.className = "qchip co";
+      chip.addEventListener("click", () => setFilter("company", ""));
+      h.after(chip);
+    }
+    chip.title = `Filtered to ${co.name}: its reports, incidents and the CVEs in its products · click to clear`;
+    chip.innerHTML = `<span aria-hidden="true">🏢</span> ${esc(co.name)} <span aria-hidden="true">×</span>`;
   });
 }
 
@@ -1145,6 +1199,7 @@ async function init() {
       `<option value="${esc(r.countries.join(","))}" title="${esc(r.countries.map(ccName).join(", "))}">${esc(r.name)} (${r.countries.length})</option>`).join("")}</optgroup>` : "") +
     `<optgroup label="Countries">${META.countries.map((c) => `<option value="${esc(c.id)}">${COUNTRY_FLAG[c.id] || ""} ${esc(c.name)}</option>`).join("")}</optgroup>`);
   $("#f-category").insertAdjacentHTML("beforeend", META.categories.map((c) => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join(""));
+  await loadCompanies();
   await initGlobe();
   initTerrain();
   initIncViz({
@@ -1185,6 +1240,12 @@ async function init() {
   document.querySelectorAll("#regions button").forEach((b) => b.addEventListener("click", () => { state.country = ""; setFilter("region", b.dataset.region); }));
   document.querySelectorAll("#sort button").forEach((b) => b.addEventListener("click", () => { state.sort = b.dataset.sort; syncControls(); renderFeed(); }));
   $("#f-country").addEventListener("change", (e) => setFilter("country", e.target.value));
+  // Company: type a name or alias in any script, pick it from the list; clearing the box clears the filter
+  $("#f-company").addEventListener("change", (e) => {
+    const id = companyFor(e.target.value);
+    if (id || !e.target.value.trim()) setFilter("company", id || "");
+  });
+  $("#f-company").addEventListener("input", (e) => { if (!e.target.value) setFilter("company", ""); });
   $("#f-category").addEventListener("change", (e) => setFilter("category", e.target.value));
   $("#f-kind").addEventListener("change", (e) => setFilter("kind", e.target.value));
   $("#f-intel").addEventListener("change", (e) => setFilter("intel", e.target.value));
@@ -1198,7 +1259,7 @@ async function init() {
   $("#detail-close").addEventListener("click", () => $("#detail").close());
   let t; $("#f-q").addEventListener("input", (e) => { clearTimeout(t); t = setTimeout(() => setFilter("q", e.target.value.trim()), 350); });
   // Reset clears the filters; the remembered time range is a view preference and stays
-  $("#reset").addEventListener("click", () => { Object.assign(state, { days: RANGES.includes(+localStorage.getItem("thoth-days")) ? +localStorage.getItem("thoth-days") : 7, region: "", country: "", category: "", kind: "", intel: "", priority: "", severity: "", q: "", sort: "" }); syncControls(); refresh(); });
+  $("#reset").addEventListener("click", () => { Object.assign(state, { days: RANGES.includes(+localStorage.getItem("thoth-days")) ? +localStorage.getItem("thoth-days") : 7, region: "", country: "", category: "", kind: "", intel: "", priority: "", severity: "", q: "", sort: "", company: "" }); syncControls(); refresh(); });
   $("#more").addEventListener("click", () => renderFeed(true));
   $("#theme").addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";

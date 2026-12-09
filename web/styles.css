@@ -110,6 +110,10 @@ button.ghost { background: transparent; }
 button.icon { width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border-radius: 10px; }
 button.wide { width: 100%; margin-top: 12px; }
 input[type=search] { flex: 1; min-width: 240px; }
+#f-company { width: 220px; }
+#f-company.on { border-color: var(--accent); }
+.co-profile { margin: 0 0 10px; color: var(--muted); }
+.co-profile b { color: var(--text); }
 
 .regions { display: flex; gap: 2px; padding: 4px; border-radius: 14px; background: var(--panel);
            border: 1px solid var(--border); backdrop-filter: blur(10px); }
