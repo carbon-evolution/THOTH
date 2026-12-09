@@ -27,7 +27,7 @@ import psycopg
 
 from . import cache, db, nvd
 from .classify import ActorMatcher, Classifier, EntityMatcher, canonical_url, severity, story_key
-from .config import Config, Source
+from .config import REGIONS, Config, Source
 from .fetchers import FETCHERS, feed, gnews, kev, mops
 
 log = logging.getLogger("cybernews.collector")
@@ -157,7 +157,9 @@ def _store(c, source: Source, items: list[dict], clf: Classifier, ents: EntityMa
         row = {
             "url": url, "source_id": source.id,
             "publisher": it.get("publisher") or source.name,
-            "country": source.country, "region": source.region,
+            # an item may carry its own country (a leak-site claim: the victim's), else the source's
+            "country": it.get("country") or source.country,
+            "region": REGIONS.get(it["country"], source.region) if it.get("country") else source.region,
             "language": source.language, "kind": source.kind,
             "priority": source.priority, "title": it["title"],
             "summary": it["summary"], "story_key": story_key(it["title"]),

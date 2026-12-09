@@ -658,8 +658,8 @@ def watch(c, p: dict) -> dict:
             continue  # a new security officer, not an attack
         if not (set(r["categories"]) & INCIDENT_TOPICS or r["kind"] in ("gov", "cert") or r["source_type"] == "tdnet"):
             continue
-        if r["source_intel"] == "vendor_psirt":
-            continue  # a product advisory names the vendor whose product is affected, not a victim
+        if r["source_intel"] == "vendor_psirt" or r["source_type"] == "kev":
+            continue  # a product advisory (or a CISA KEV entry) names the vendor whose product is affected, not a victim
         eids = list(r["entities"])
         if r["source_type"] in FILING_TYPES:
             # The filer is the victim: it gets its own card even when the filing also names a watched company (its
@@ -730,17 +730,21 @@ def watch(c, p: dict) -> dict:
                                 "outlet": r["publisher"] or r["source_name"], "kind": r["kind"],
                                 "tier": TIER.get(r["kind"], 3), "language": r["language"], "country": r["country"],
                                 "published_at": r["published_at"], "filing": r["source_type"] in FILING_TYPES,
-                                "about_attack": about_attack(r)})
+                                "about_attack": about_attack(r), "leak": r["source_intel"] == LEAK_SITE})
             if level not in ("filing", "official") and not any(x["about_attack"] and VICTIM.search(x["title"]) for x in sources):
                 continue  # commentary or defence stories that name the company: nothing happened to it
             if level not in ("filing", "official") and sum(x["about_attack"] for x in sources) < 2 and not single:
                 continue  # press only: at least two outlets must report an attack (not a product story naming the company)
             # headline: a report about the attack itself (not a patch advisory that names the company), from a
             # trusted source, naming the company early in the title
-            lead = sorted(sources, key=lambda x: (not x["about_attack"], x["tier"] > 1, x["country"] != home,
+            # a leak-site post leads only when no outlet reported the attack (it is the group's word)
+            lead = sorted(sources, key=lambda x: (not x["about_attack"], x["leak"], x["tier"] > 1, x["country"] != home,
                                                   _alias_pos(x["title"], ents[eid]), x["tier"]))
             en = [x for x in lead if x["language"] == "en"]
-            english = [x for x in en if x["about_attack"] and x["tier"] <= 1] or [x for x in en if x["about_attack"]] or \
+            english = [x for x in en if x["about_attack"] and x["tier"] <= 1 and not x["leak"]] or \
+                [x for x in en if x["about_attack"] and not x["leak"]] or \
+                [x for x in lead if x["about_attack"] and not x["leak"]][:1] or \
+                [x for x in en if x["about_attack"] and x["tier"] <= 1] or [x for x in en if x["about_attack"]] or \
                 [x for x in en if x["tier"] <= 1] or en or lead
             topics: dict[str, int] = {}
             for r in g:

@@ -1,6 +1,7 @@
 """ransomware.live API v2: ransomware leak-site claims against one country's organisations.
 
-Source url: https://api.ransomware.live/v2/countryvictims/<CC>. Each claim becomes a headline + snippet + link:
+Source url: https://api.ransomware.live/v2/countryvictims/<CC> (60 days of one country), or /v2/recentvictims (the
+latest 100 claims worldwide, about 3 days: enough for the daily run). Each item carries the victim's country. Each claim becomes a headline + snippet + link:
   "<Group> ransomware group claims <victim> on its leak site"
   "Unverified claim · <country> · <sector> · posted <date> · discovered <date> by ransomware.live"
 linking to the ransomware.live victim page (the same URL as its RSS item, so the two dedupe). The group's own post
@@ -43,25 +44,29 @@ def items_from(data, country: str, actors: list[dict], now: datetime | None = No
     since = (now or datetime.now(timezone.utc)) - timedelta(days=LOOKBACK_DAYS)
     out = []
     for v in data:
-        post, group = (v.get("post_title") or "").strip(), (v.get("group_name") or "").strip()
-        found, posted = _when(v.get("discovered")), _when(v.get("published"))
+        # countryvictims: post_title, group_name, website, published · recentvictims: victim, group, domain, attackdate, url
+        post = (v.get("post_title") or v.get("victim") or "").strip()
+        group = (v.get("group_name") or v.get("group") or "").strip()
+        found, posted = _when(v.get("discovered")), _when(v.get("published") or v.get("attackdate"))
         if not post or not group or not found or found < since:
             continue
         victim = post
-        site = (v.get("website") or "").strip()
+        site = (v.get("website") or v.get("domain") or "").strip()
         if site and actor_key(site.removeprefix("www.")) not in actor_key(post):
             victim += f" ({site.removeprefix('www.')})"
         sector = (v.get("activity") or "").strip()
-        bits = ["Unverified claim", COUNTRY_NAMES.get(v.get("country") or country, country)]
+        cc = (v.get("country") or "").upper() if (v.get("country") or "").upper() in COUNTRY_NAMES else country
+        bits = ["Unverified claim", COUNTRY_NAMES.get(cc, "country not given") if cc != "INT" else "country not given"]
         if sector.casefold() not in NO_SECTOR:
             bits.append(sector)
         bits.append(f"posted {(posted or found):%Y-%m-%d} · discovered {found:%Y-%m-%d} by ransomware.live")
         out.append({
-            "url": victim_url(post, group),
+            "url": v["url"] if str(v.get("url") or "").startswith("https://www.ransomware.live/") else victim_url(post, group),
             "title": f"{names.get(actor_key(group), group)} ransomware group claims {victim} on its leak site",
             "summary": " · ".join(bits),
             "published": posted or found,
             "publisher": "ransomware.live",
+            "country": cc,  # the victim's, which the article is filed under (not the source's)
         })
     return out
 

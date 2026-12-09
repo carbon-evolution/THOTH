@@ -66,3 +66,23 @@ def test_leak_post_snippet_does_not_tag_companies():
                    "JKS designs plants for Toyota and others") == []
     assert em.find("Everest ransomware group claims Toyota on its leak site", "") == ["toyota"]
     assert em.find("Toyota supplier hit", "a Toyota plant stopped") == ["toyota"]
+
+
+def test_worldwide_items_carry_the_victims_country():
+    now = datetime(2026, 12, 9, tzinfo=timezone.utc)
+    data = [{"post_title": "Ipsos", "group_name": "qilin", "country": "FR", "discovered": "2026-11-25T00:00:00+00:00"},
+            {"post_title": "Mystery", "group_name": "n0n", "country": "", "discovered": "2026-12-01T00:00:00+00:00"}]
+    a, b = rl.items_from(data, "INT", ACTORS, now)
+    assert a["country"] == "FR" and "France" in a["summary"]
+    assert b["country"] == "INT" and "country not given" in b["summary"]
+
+
+def test_recentvictims_layout():
+    now = datetime(2026, 12, 9, tzinfo=timezone.utc)
+    data = [{"victim": "Radiologie de la Capitale", "group": "incransom", "country": "CA", "domain": "",
+             "attackdate": "2026-12-08T22:14:00+00:00", "discovered": "2026-12-09T02:42:05+00:00",
+             "url": "https://www.ransomware.live/id/abc", "description": "long text"}]
+    (it,) = rl.items_from(data, "INT", ACTORS, now)
+    assert it["title"] == "INC Ransom ransomware group claims Radiologie de la Capitale on its leak site"
+    assert it["url"] == "https://www.ransomware.live/id/abc" and it["country"] == "CA"
+    assert "posted 2026-12-08" in it["summary"] and "long text" not in it["summary"]

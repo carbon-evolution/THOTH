@@ -325,3 +325,61 @@ name = "Aoqin"
 aliases = ["Aoqin"]
 slugs = ["aoqin"]
 note = "CN, PK, VN victims (Ningbo Gaofa, Nhôm An Lập Phát)"
+
+# ---------- Added in phase 2 (global) ----------
+[[actor]]
+id = "byod"
+name = "BYOD"
+aliases = ["BYOD ransomware", "BYOD group", "BYOD gang"]
+slugs = ["byod"]
+note = "Vanderbilt University (US); JP, MY, SG claims. Bare BYOD (bring your own device) is never an alias"
+
+[[actor]]
+id = "alduin"
+name = "Alduin"
+aliases = ["Alduin"]
+slugs = ["alduin"]
+note = "Most active untracked group on the leak-site RSS (31 posts in a week, Dec 2026); Toyota FR"
+
+[[actor]]
+id = "2027-dataleaks"
+name = "2027 Dataleaks"
+aliases = ["2027 Dataleaks", "2027 Data Leaks"]
+slugs = ["2027dataleaks"]
+note = "32 claims in 30 days (Dec 2026), AU victims"
+
+[[actor]]
+id = "soulgroup"
+name = "SoulGroup"
+aliases = ["SoulGroup", "Soul Group ransomware"]
+slugs = ["soulgroup"]
+note = "28 claims in 30 days (Dec 2026)"
+
+[[actor]]
+id = "booba-project"
+name = "Booba Project"
+aliases = ["Booba Project"]
+slugs = ["boobaproject"]
+note = "23 claims in 30 days (Dec 2026)"
+
+[[actor]]
+id = "spacebears"
+name = "Space Bears"
+aliases = ["Space Bears", "SpaceBears"]
+slugs = ["spacebears"]
+note = "11 claims in 30 days (Dec 2026); AU"
+
+[[actor]]
+id = "curious-worm"
+name = "Curious Worm"
+aliases = ["Curious Worm"]
+slugs = ["curiousworm"]
+note = "11 claims in 30 days (Dec 2026)"
+
+[[actor]]
+id = "kotik"
+name = "Kotik"
+aliases = ["Kotik ransomware", "Kotik"]
+slugs = ["kotik"]
+context = true
+note = "8 claims in 30 days (Dec 2026)"
