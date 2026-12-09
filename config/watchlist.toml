@@ -16229,3 +16229,267 @@ name = "Forest & Bird (Royal Forest and Bird Protection Society of NZ)"
 country = "NZ"
 sector = "Non-profit (conservation)"
 aliases = ["Forest & Bird", "Forest and Bird"]
+
+
+# ---------- Product vendors with CVEs in the news, 2026-12-09: their CVEs show on the company (vendors.toml entity).
+# A watchlist entry also tags news about the company; flaws in its products are not counted as incidents there.
+[[entity]]
+id = "atlassian"
+name = "Atlassian"
+country = "AU"
+operating = ["US"]
+ticker = "TEAM"
+sector = "Software"
+aliases = ["Atlassian"]
+
+[[entity]]
+id = "sparx-systems"
+name = "Sparx Systems"
+country = "AU"
+sector = "Software"
+aliases = ["Sparx Systems"]
+
+[[entity]]
+id = "sdmc"
+name = "SDMC Technology"
+country = "CN"
+sector = "Networking equipment (set-top boxes, Wi-Fi mesh)"
+aliases = ["SDMC", "SDMC Technology"]
+
+[[entity]]
+id = "tenda"
+name = "Tenda (Shenzhen Tenda Technology)"
+country = "CN"
+sector = "Networking equipment"
+aliases = ["Tenda", "騰達", "腾达"]
+
+[[entity]]
+id = "totolink"
+name = "TOTOLINK (Zioncom)"
+country = "CN"
+sector = "Networking equipment"
+aliases = ["TOTOLINK", "Totolink", "Zioncom"]
+
+[[entity]]
+id = "tp-link"
+name = "TP-Link"
+country = "CN"
+operating = ["US"]
+sector = "Networking equipment"
+aliases = ["TP-Link", "TP-LINK", "普聯", "普联"]
+
+[[entity]]
+id = "unisoc"
+name = "Unisoc (紫光展銳)"
+country = "CN"
+sector = "Semiconductors"
+aliases = ["Unisoc", "紫光展銳", "紫光展锐", "Spreadtrum"]
+
+[[entity]]
+id = "ahsay"
+name = "Ahsay Backup Software"
+country = "HK"
+sector = "Backup software"
+aliases = ["Ahsay", "AhsayCBS", "AhsayOBM"]
+
+[[entity]]
+id = "egov-foundation"
+name = "eGov Foundation (DIGIT)"
+country = "IN"
+sector = "GovTech"
+aliases = ["eGov Foundation", "eGovernments Foundation"]
+
+[[entity]]
+id = "eg-secure-solutions"
+name = "EG Secure Solutions (SiteGuard)"
+country = "JP"
+sector = "Cybersecurity"
+aliases = ["EG Secure Solutions", "EGセキュアソリューションズ", "SiteGuard"]
+
+[[entity]]
+id = "seiko-epson"
+name = "Seiko Epson"
+country = "JP"
+ticker = "6724"
+sector = "Electronics (printers, projectors)"
+aliases = ["Seiko Epson", "Epson", "セイコーエプソン", "エプソン", "愛普生", "爱普生", "엡손"]
+
+[[entity]]
+id = "six-apart"
+name = "Six Apart (Movable Type)"
+country = "JP"
+sector = "Software (CMS)"
+aliases = ["Six Apart", "Movable Type", "シックス・アパート", "シックスアパート"]
+
+[[entity]]
+id = "infinitt-healthcare"
+name = "INFINITT Healthcare"
+country = "KR"
+ticker = "071200"
+sector = "Medical imaging software (PACS)"
+aliases = ["INFINITT", "INFINITT Healthcare", "인피니트헬스케어"]
+
+[[entity]]
+id = "kaon"
+name = "KAON Group (KAONMEDIA)"
+country = "KR"
+ticker = "078890"
+sector = "Networking equipment (routers, set-top boxes)"
+aliases = ["KAON", "KAONMEDIA", "Kaon Media", "가온미디어", "가온브로드밴드"]
+
+[[entity]]
+id = "about-time-technologies"
+name = "About Time Technologies (關於時間科技)"
+country = "TW"
+sector = "Wearables"
+aliases = ["About Time Technologies", "Herowatch", "關於時間科技"]
+
+[[entity]]
+id = "armorx"
+name = "ArmorX Global Technology (鎧睿全球科技)"
+country = "TW"
+sector = "Email security"
+aliases = ["ArmorX", "鎧睿全球科技"]
+
+[[entity]]
+id = "avtech"
+name = "AVTECH Corporation"
+country = "TW"
+ticker = "8072"
+sector = "Video surveillance"
+aliases = ["AVTECH", "陞泰科技"]
+
+[[entity]]
+id = "changate"
+name = "ChanGate (昌佳企業)"
+country = "TW"
+sector = "Government software"
+aliases = ["ChanGate", "昌佳企業"]
+
+[[entity]]
+id = "digiwin"
+name = "Digiwin (鼎新)"
+country = "TW"
+ticker = "5403"
+sector = "Enterprise software"
+aliases = ["Digiwin", "鼎新數智", "鼎新電腦"]
+
+[[entity]]
+id = "direk-tech"
+name = "Direk Tech (德瑞數位科技)"
+country = "TW"
+sector = "Enterprise software"
+aliases = ["Direk Tech", "德瑞數位科技"]
+
+[[entity]]
+id = "edimax"
+name = "Edimax Technology"
+country = "TW"
+ticker = "3047"
+sector = "Networking"
+aliases = ["Edimax", "訊舟科技"]
+
+[[entity]]
+id = "excellent-infotek"
+name = "Excellent Infotek (傑印資訊)"
+country = "TW"
+sector = "Government software"
+aliases = ["Excellent Infotek", "傑印資訊"]
+
+[[entity]]
+id = "green-computing"
+name = "Green-Computing (綠色運算)"
+country = "TW"
+sector = "Email software"
+aliases = ["NUMail", "綠色運算科技"]
+
+[[entity]]
+id = "hgiga"
+name = "HGiga (桓基科技)"
+country = "TW"
+sector = "Email & security software"
+aliases = ["HGiga", "桓基科技", "iSherlock"]
+
+[[entity]]
+id = "interinfo"
+name = "Interinfo (英特內)"
+country = "TW"
+sector = "HR software"
+aliases = ["Interinfo", "英特內"]
+
+[[entity]]
+id = "moxa"
+name = "Moxa"
+country = "TW"
+sector = "Industrial networking"
+aliases = ["Moxa", "四零四科技"]
+
+[[entity]]
+id = "neotroni"
+name = "Neotroni Lighting (耀威光電)"
+country = "TW"
+sector = "Smart lighting"
+aliases = ["Neotroni", "耀威光電"]
+
+[[entity]]
+id = "newtype-infortech"
+name = "NewType Infortech (新人類資訊科技)"
+country = "TW"
+sector = "Enterprise software"
+aliases = ["NewType Infortech", "新人類資訊科技"]
+
+[[entity]]
+id = "openfind"
+name = "Openfind (網擎資訊)"
+country = "TW"
+sector = "Email software"
+aliases = ["Openfind", "網擎資訊", "Mail2000"]
+
+[[entity]]
+id = "qnap"
+name = "QNAP Systems"
+country = "TW"
+sector = "Storage (NAS)"
+aliases = ["QNAP", "威聯通"]
+
+[[entity]]
+id = "synology"
+name = "Synology"
+country = "TW"
+sector = "Storage (NAS)"
+aliases = ["Synology", "群暉"]
+
+[[entity]]
+id = "teamplus"
+name = "Teamplus Technology (互動資通)"
+country = "TW"
+sector = "Enterprise messaging"
+aliases = ["Teamplus", "互動資通"]
+
+[[entity]]
+id = "teamt5"
+name = "TeamT5"
+country = "TW"
+sector = "Cybersecurity"
+aliases = ["TeamT5", "杜浦數位"]
+
+[[entity]]
+id = "uniong"
+name = "Uniong (凱發科技)"
+country = "TW"
+sector = "HR software"
+aliases = ["Uniong", "WebITR", "凱發科技"]
+
+[[entity]]
+id = "wisdomgarden"
+name = "WisdomGarden (台灣智園)"
+country = "TW"
+sector = "Education software"
+aliases = ["WisdomGarden", "Tronclass", "台灣智園"]
+
+[[entity]]
+id = "ys-infoware"
+name = "YS-infoware (亞璿資訊)"
+country = "TW"
+sector = "Enterprise software"
+aliases = ["YS-infoware", "亞璿資訊"]

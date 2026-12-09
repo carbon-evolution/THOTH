@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="img/thoth-64.png">
 <link rel="apple-touch-icon" href="img/thoth-192.png">
 <meta name="description" content="THOTH: Threat Horizon Observation &amp; Tracking Hub. Global threat monitoring from local-language cyber news, CERT alerts and company filings.">
-<link rel="stylesheet" href="styles.css?v=20261209b">
+<link rel="stylesheet" href="styles.css?v=20261209d">
 </head>
 <body>
 <div class="viz-root">
@@ -45,6 +45,8 @@
     <button data-days="90">90d</button>
   </div>
   <select id="f-country" aria-label="Country"><option value="">All countries</option></select>
+  <input id="f-company" list="companies" placeholder="Company: TSMC, 台積電, Synology…" aria-label="Company" autocomplete="off" spellcheck="false">
+  <datalist id="companies"></datalist>
   <select id="f-category" aria-label="Topic"><option value="">All topics</option></select>
   <select id="f-kind" aria-label="Source type">
     <option value="">All source types</option>
@@ -105,6 +107,7 @@
       <button data-view="3d" class="on">3D</button><button data-view="cards">Cards</button>
     </div>
   </header>
+  <p class="co-profile" id="co-profile" hidden></p>
   <p class="watch-covered" id="watch-covered" hidden></p>
   <div class="inc3d-wrap" id="inc3d-wrap">
     <div class="stage">
@@ -122,7 +125,7 @@
   <div id="watch" class="watch" hidden></div>
 </section>
 
-<section class="panel cve-panel">
+<section class="panel cve-panel" id="cve-panel">
   <header><h2 class="eyebrow">CVEs in the news</h2>
     <span class="hint">What to act on first, who makes the product and where they are based · hover for details, click to open</span>
     <div class="seg sm" id="cve-view" role="group" aria-label="CVE view">
@@ -220,7 +223,7 @@
 </dialog>
 <div id="tip" class="tip" role="tooltip" hidden></div>
 </div>
-<script src="viz3d.js?v=20261209b"></script>
-<script src="app.js?v=20261209b"></script>
+<script src="viz3d.js?v=20261209d"></script>
+<script src="app.js?v=20261209d"></script>
 </body>
 </html>

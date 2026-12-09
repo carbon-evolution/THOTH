@@ -43,6 +43,35 @@ def entity_for(q: str) -> str | None:
     return None
 
 
+def company_of(p: dict) -> str | None:
+    """The watched company the filters name: the Company filter (a watchlist id) or a company typed in the search box."""
+    eid = (p.get("company") or "").strip()
+    if eid and any(e["id"] == eid for e in watchlist()):
+        return eid
+    return entity_for(p.get("q") or "")
+
+
+def companies(c, p: dict) -> dict:
+    """Every watched company, for the Company filter's type-ahead (id, name, country, sector, ticker, a few aliases),
+    with how many CVEs in the range are linked to it (its own products, vendors.toml) or named in its reports."""
+    days = float(p.get("days") or 30)
+    window = c.execute("""SELECT x.cve, array_agg(DISTINCT e) FILTER (WHERE e IS NOT NULL) AS ents,
+                                 (array_agg(a.title ORDER BY a.score DESC, a.published_at DESC))[1:5] AS titles
+                          FROM articles a CROSS JOIN unnest(a.cves) AS x(cve) LEFT JOIN unnest(a.entities) AS e ON true
+                          WHERE a.published_at >= now() - make_interval(secs => %s) GROUP BY x.cve""",
+                       [days * 86400]).fetchall()
+    # headlines too, as in cves(): a vendor named only in the news headline still counts
+    info = cve_details(c, [r["cve"] for r in window], {r["cve"]: r["titles"] for r in window})
+    n: dict[str, set] = {}
+    for r in window:
+        for eid in {*(r["ents"] or []), info.get(r["cve"], {}).get("entity") or ""} - {""}:
+            n.setdefault(eid, set()).add(r["cve"])
+    return {"days": days, "companies": [
+        {"id": e["id"], "name": e["name"], "country": e["country"], "sector": e.get("sector", ""),
+         "ticker": e.get("ticker", ""), "aliases": [a for a in e["aliases"] if a != e["name"]][:4],
+         "cves": len(n.get(e["id"], ()))} for e in watchlist()]}
+
+
 def _list(v: str) -> list[str]:
     return [x for x in v.split(",") if x]
 
@@ -107,6 +136,10 @@ def _filters(p: dict, days_offset: float = 0, companies: bool = False) -> tuple[
     if p.get("entity"):
         where.append("%s = ANY(a.entities)")
         args.append(p["entity"])
+    company = company_of({"company": p.get("company")}) if p.get("company") else None
+    if company:  # the Company filter: that company's tagged reports, in every script
+        where.append("%s = ANY(a.entities)")
+        args.append(company)
     q = (p.get("q") or "").strip()
     if q:
         eid = entity_for(q)
@@ -255,11 +288,12 @@ def countries(c, p: dict) -> dict:
 def cves(c, p: dict) -> dict:
     """CVEs in the news. With a country filter: CVEs reported in that country's news (or in reports about a watched
     company based there), or in products made by vendors based there (each row says which: `here` = news | vendor |
-    both). A search for a watched company keeps the CVEs in its reports plus those in its own products (vendor linked
-    to it in vendors.toml)."""
+    both). The Company filter (or a search for a watched company) keeps the CVEs in its reports plus those in its
+    own products (vendor linked to it in vendors.toml)."""
     only = set(_list(p["country"])) if p.get("country") else set()
-    company = entity_for(p.get("q") or "")
-    where, args = _filters({**p, "country": "" if only else p.get("country", ""), "q": "" if company else p.get("q", "")})
+    company = company_of(p)
+    where, args = _filters({**p, "country": "" if only else p.get("country", ""), "q": "" if company else p.get("q", ""),
+                            "company": ""})
     wide = bool(only or company)
     rows = c.execute(
         f"""SELECT x.cve, count(DISTINCT a.id) AS mentions, count(DISTINCT a.country) AS countries,
@@ -272,7 +306,7 @@ def cves(c, p: dict) -> dict:
                    max(m.cpe_vendors) AS cpe_vendors, max(m.cpe_products) AS cpe_products,
                    k.vendor, k.product, k.name AS kev_name, k.ransomware_use, k.date_added AS kev_added,
                    k.due_date AS kev_due, (k.cve IS NOT NULL) AS in_kev, m.cvss_score, m.severity AS cvss_severity,
-                   m.nvd_status, left(m.description, 320) AS description,
+                   m.nvd_status, m.description,
                    bool_or(a.entities @> %s::text[]) AS in_company,
                    bool_or(a.entities && %s::text[]) AS about_local
             FROM articles a, unnest(a.cves) AS x(cve)
@@ -290,7 +324,10 @@ def cves(c, p: dict) -> dict:
     by_country: dict[str, dict] = {}
     kept = []
     for r in rows:
+        # the vendor from the whole NVD description (Jira's CVE-2026-21606 names Atlassian after 320 characters),
+        # like cve_details(); the row carries the first 320 characters only
         v = resolve_vendor(r["vendor"], r.pop("cpe_vendors"), r["description"], r.pop("titles"))
+        r["description"] = (r["description"] or "")[:320] or None
         r.update(vendor_name=v["name"], vendor_country=v["country"], vendor_via=v["via"],
                  entity=v["entity"], entity_name=ents.get(v["entity"], ""))
         if company and not (r["in_company"] or v["entity"] == company):
@@ -692,6 +729,10 @@ def watch(c, p: dict) -> dict:
     # search box: a watched company's name keeps that company's incidents; other text keeps incidents whose
     # company name or report headlines contain it (the same rule as the article search)
     q = (p.get("q") or "").strip()
+    picked = company_of({"company": p.get("company")}) if p.get("company") else None
+    if picked:  # the Company filter
+        incidents = [i for i in incidents if i["entity"]["id"] == picked]
+        covered = [x for x in covered if x["entity"]["id"] == picked]
     if q:
         eid = entity_for(q)
         if eid:
@@ -710,9 +751,12 @@ def watch(c, p: dict) -> dict:
     # (vendor linked to the watchlist entry in vendors.toml)
     vendor_cves: dict[str, set[str]] = {}
     window = c.execute(
-        """SELECT DISTINCT x.cve FROM articles a, unnest(a.cves) AS x(cve)
-           WHERE a.published_at >= now() - make_interval(secs => %s)""", [days * 86400]).fetchall()
-    allinfo = cve_details(c, [r["cve"] for r in window])
+        """SELECT x.cve, (array_agg(a.title ORDER BY a.score DESC, a.published_at DESC))[1:5] AS titles,
+                  array_agg(DISTINCT e) FILTER (WHERE e IS NOT NULL) AS ents
+           FROM articles a CROSS JOIN unnest(a.cves) AS x(cve) LEFT JOIN unnest(a.entities) AS e ON true
+           WHERE a.published_at >= now() - make_interval(secs => %s) GROUP BY x.cve""", [days * 86400]).fetchall()
+    # the same vendor resolution as the CVE panel (headlines included), so card, profile and panel agree
+    allinfo = cve_details(c, [r["cve"] for r in window], {r["cve"]: r["titles"] for r in window})
     for x, d in allinfo.items():
         if d["entity"]:
             vendor_cves.setdefault(d["entity"], set()).add(x)
@@ -723,8 +767,16 @@ def watch(c, p: dict) -> dict:
         for d in info:
             d["in_reports"] = d["cve"] in own
         inc["cves"] = sorted(info, key=lambda d: (not d.get("kev"), -(d.get("cvss") or 0)))[:8]
+        inc["cve_count"] = len(ids)
     incidents = one_card_per_company(incidents)
+    profile = None
+    if picked:  # the picked company, even with no incident in the range: what the CVE panel will list for it
+        e = ents.get(picked) or next(x for x in watchlist() if x["id"] == picked)
+        mine = vendor_cves.get(picked, set()) | {r["cve"] for r in window if picked in (r["ents"] or ())}
+        profile = {"entity": e, "cves": len(mine), "product_cves": len(vendor_cves.get(picked, ())),
+                   "exploited": sum(1 for x in mine if allinfo.get(x, {}).get("kev"))}
     return {"watched": len(watchlist()), "days": days, "total": len(incidents), "incidents": incidents[:MAX_INCIDENTS],
+            "company": profile,
             "covered": covered[:10],
             "watched_here": sum(1 for e in watchlist() if in_place(e, _list(p.get("country") or ""),
                                                                    _list(p.get("region") or "")))}
