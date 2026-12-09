@@ -15,6 +15,33 @@ jobs:
       - name: Lint + unit tests (Dockerfile test stage)
         run: docker build --target test -t cybernews:test .
 
+  fuzz:
+    # Atheris (coverage-guided) harnesses in fuzz/; atheris ships linux x86_64 wheels only, so it runs here and not in
+    # the Docker test stage. Hypothesis properties for the same invariants run in `test` (tests/test_fuzz.py).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install (hashed locks)
+        run: python -m pip install --require-hashes -r fuzz/requirements.txt -r requirements.txt
+      - name: Fuzz each harness for 45 s
+        run: |
+          mkdir -p crashes
+          for t in feed classify; do
+            mkdir -p "corpus-out/$t"
+            python "fuzz/fuzz_$t.py" "corpus-out/$t" "fuzz/corpus/$t" \
+              -max_total_time=45 -artifact_prefix=crashes/ -print_final_stats=1
+          done
+      - name: Upload crashes
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuzz-crashes
+          path: crashes/
+          if-no-files-found: ignore
+
   e2e:
     needs: test
     runs-on: ubuntu-latest

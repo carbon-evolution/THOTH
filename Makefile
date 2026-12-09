@@ -24,6 +24,19 @@ lock:  ## Compile requirements*.in into hashed requirements*.txt (ARGS="--upgrad
 	  && $(PIP_COMPILE) $(ARGS) --output-file=requirements.txt requirements.in \
 	  && $(PIP_COMPILE) $(ARGS) --output-file=requirements-dev.txt requirements-dev.in"
 
+lock-fuzz:  ## Compile fuzz/requirements.in into hashed fuzz/requirements.txt (atheris: linux/amd64 only)
+	docker run --rm --platform linux/amd64 -v "$$PWD":/src -w /src/fuzz $(PY_IMAGE) sh -c \
+	 "pip install -q --root-user-action=ignore pip-tools==7.7.0 \
+	  && $(PIP_COMPILE) $(ARGS) --output-file=requirements.txt requirements.in"
+
+.PHONY: fuzz lock-fuzz
+FUZZ_TIME ?= 60
+fuzz:  ## Run each Atheris harness for FUZZ_TIME seconds in a linux/amd64 container (emulated on Apple Silicon)
+	docker run --rm --platform linux/amd64 -v "$$PWD":/src:ro -w /src $(PY_IMAGE) sh -c \
+	 "pip install -q --root-user-action=ignore --require-hashes -r fuzz/requirements.txt -r requirements.txt \
+	  && mkdir -p /tmp/crashes && for t in feed classify; do mkdir -p /tmp/corpus/\$$t; \
+	       python fuzz/fuzz_\$$t.py /tmp/corpus/\$$t fuzz/corpus/\$$t -max_total_time=$(FUZZ_TIME) -artifact_prefix=/tmp/crashes/ || exit 1; done"
+
 test:  ## Lint + unit tests inside the test image
 	docker build --target test -t cybernews:test .
 

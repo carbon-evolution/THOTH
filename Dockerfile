@@ -17,7 +17,7 @@ COPY requirements-dev.txt ./
 RUN /venv/bin/pip install --require-hashes --no-deps -r requirements-dev.txt
 WORKDIR /app
 COPY . .
-RUN /venv/bin/ruff check cybernews tests && /venv/bin/pytest -q tests
+RUN /venv/bin/ruff check cybernews tests fuzz && /venv/bin/pytest -q tests
 
 # ---------- venv: the build venv without pip (not needed at runtime; it vendors its own urllib3, msgpack...) ----------
 FROM build AS venv

@@ -230,6 +230,10 @@ TRACKING = re.compile(r"([?&])(utm_[^=&]+|fbclid|gclid|ref|cmpid)=[^&#]*")
 
 
 def canonical_url(url: str) -> str:
-    url = TRACKING.sub(r"\1", url.strip())
-    url = re.sub(r"[?&]+$", "", url).replace("?&", "?")
-    return url.split("#")[0]
+    """The article's dedupe key (articles.url is UNIQUE): no fragment, no tracking parameters, no empty separators.
+
+    The fragment goes first: trimming "?" before it left "a?utm_source=x#top" as "a?", a different key from "a" (#37).
+    """
+    url = TRACKING.sub(r"\1", url.split("#", 1)[0].strip())
+    url = re.sub(r"&{2,}", "&", re.sub(r"\?&+", "?", url))  # what a removed parameter leaves: "?&id=3", "a=1&&b=2"
+    return re.sub(r"[?&\s]+$", "", url)

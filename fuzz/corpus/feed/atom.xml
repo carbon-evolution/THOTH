@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>x</title>
+<entry><title>CVE-2026-0001 patched</title><link rel="alternate" href="https://x.test/b"/><link rel="enclosure" href="https://x.test/b.mp3"/><summary>Short</summary><updated>2026-12-01T03:49:00Z</updated></entry>
+</feed>

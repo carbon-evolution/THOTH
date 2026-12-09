@@ -5,6 +5,9 @@ updates:
   - package-ecosystem: pip
     directory: "/"
     schedule: { interval: weekly }
+  - package-ecosystem: pip
+    directory: "/fuzz"  # fuzz/requirements.in -> fuzz/requirements.txt (atheris, CI `fuzz` job only)
+    schedule: { interval: weekly }
   - package-ecosystem: docker
     directory: "/"
     schedule: { interval: weekly }
