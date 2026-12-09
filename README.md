@@ -24,6 +24,8 @@ It runs entirely on your own machine as a Docker Compose stack. It needs no clou
   <img alt="Languages" src="https://img.shields.io/badge/languages-49-8A2BE2.svg">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green.svg"></a>
   <a href="https://github.com/carbon-evolution/THOTH/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/carbon-evolution/THOTH/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/carbon-evolution/THOTH/security/code-scanning"><img alt="CodeQL" src="https://github.com/carbon-evolution/THOTH/actions/workflows/github-code-scanning/codeql/badge.svg"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/carbon-evolution/THOTH"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/carbon-evolution/THOTH/badge"></a>
 </p>
 
 ### What makes THOTH different?
