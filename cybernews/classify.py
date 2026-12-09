@@ -125,9 +125,12 @@ class AliasIndex:
         return rx
 
     def matches(self, text: str):
-        """Yields (key, position) for every alias found; positions of non-ASCII aliases are in norm(text)."""
+        """Yields (key, position) for every alias found; positions are in the NFKC form of the text (non-ASCII
+        aliases: in norm(text))."""
         if not text:
             return
+        # Full-width Latin (ＫＤＤＩ, ＭＳ＆ＡＤ: Kyodo copy in Japanese regional papers) must match ASCII aliases too.
+        text = unicodedata.normalize("NFKC", text)
         toks = {t.lower() for t in _TOKEN.findall(text)}
         toks.add("")  # aliases with no letters or digits at all
         for t in toks:
