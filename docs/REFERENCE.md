@@ -173,7 +173,7 @@ To follow a customer or prospect, add it to `config/watchlist.toml`, then `make 
 | Lint + unit tests | `make test` (Dockerfile `test` stage) |
 | Validate compose / nginx / Caddy / Prometheus configs | `make validate` |
 | Monitoring / public HTTPS | `make monitoring` · `make public` |
-| Pin dependencies | `make lock` → `requirements.lock` |
+| Pin dependencies | edit `requirements.in` / `requirements-dev.in`, then `make lock` → hashed `requirements.txt` / `requirements-dev.txt` (`ARGS="--upgrade"` to bump) |
 | Stop / wipe | `make down` · `make clean` (asks before deleting the volume) |
 
 API docs (OpenAPI): http://127.0.0.1:8787/api/docs. CI: `.github/workflows/ci.yml` builds the

@@ -1,5 +1,7 @@
 version: 2
 updates:
+  # requirements*.in -> requirements*.txt are pip-compile outputs (--generate-hashes): Dependabot re-runs
+  # pip-compile from the header command, so updated pins keep their hashes. Keep the .in/.txt names paired.
   - package-ecosystem: pip
     directory: "/"
     schedule: { interval: weekly }

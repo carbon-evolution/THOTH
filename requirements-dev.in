@@ -1,0 +1,6 @@
+# Test/lint tools (edit this file). `make lock` compiles requirements-dev.txt with exact versions + hashes.
+# Constrained to the runtime lock so shared packages (anyio, idna, ...) keep the versions the image ships.
+-c requirements.txt
+pytest>=9.2.0
+ruff>=0.17.6
+httpx>=0.29.0
