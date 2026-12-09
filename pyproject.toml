@@ -5,7 +5,7 @@ description = "THOTH, Threat Horizon Observation & Tracking Hub: multilingual cy
 requires-python = ">=3.11"
 dependencies = [
   "fastapi>=0.115,<1",
-  "uvicorn[standard]>=0.32,<1",
+  "uvicorn[standard]>=0.55.0,<1",
   "psycopg[binary,pool]>=3.2,<4",
   "redis>=5.2,<7",
 ]
