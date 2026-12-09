@@ -947,7 +947,8 @@ function drawWatch() {
   $("#watch-hint").textContent = `${d.watched} companies watched (config/watchlist.toml) · last ${d.days} days` +
     (state.region === "Global" && !state.country ? " · international sources" : place ? ` · companies based in ${place}` : " · reports grouped per incident, sources in trust order") +
     (state.q ? ` · matching “${state.q}”` : "") +
-    (total > shown ? ` · showing ${shown} of ${total} companies${is3dView ? ": Cards lists " + (total > d.incidents.length ? d.incidents.length : "all") : ", newest first"}` : "");
+    (total > shown ? ` · showing ${shown} of ${total} companies${is3dView ? ": Cards lists " + (total > d.incidents.length ? d.incidents.length : "all") : ""}` : "") +
+    " · biggest first (verified, then outlets)";
   // incidents at companies elsewhere that this country's news covered: one line, not a lane/card of their own
   const cov = d.covered || [], covBox = $("#watch-covered");
   covBox.hidden = !cov.length;
@@ -1006,8 +1007,8 @@ function incidentCard(i, n) {
       <div class="stats">${plural(i.reports, "report")} · ${plural(i.outlets, "outlet")} · ${plural(i.languages.length, "language")} · ${plural(i.countries, "country").replace("countrys", "countries")}
         <span class="muted" title="${esc(langs.join(", "))}">· first: ${esc(i.first_outlet)}, ${when(i.first_seen)} · latest ${timeAgo(i.last_seen)}</span></div>
       <div class="spread" role="img" aria-label="Reports over time, coloured by source tier">${dots}</div>
-      ${i.earlier && i.earlier.length ? `<p class="earlier"><span class="tl">Earlier</span> ${i.earlier.slice(0, 4).map((e) =>
-        `<a href="${esc(e.headline_url)}" target="_blank" rel="noopener" title="${esc(e.headline)}">${new Date(e.first_seen).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} · ${plural(e.reports, "report")}</a>`).join("")}${i.earlier.length > 4 ? `<span class="muted">+${i.earlier.length - 4}</span>` : ""}</p>` : ""}
+      ${i.others && i.others.length ? `<p class="earlier"><span class="tl">Other incidents</span> ${i.others.slice(0, 4).map((e) =>
+        `<a href="${esc(e.headline_url)}" target="_blank" rel="noopener" title="${esc(e.headline)}">${new Date(e.first_seen).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} · ${plural(e.reports, "report")}</a>`).join("")}${i.others.length > 4 ? `<span class="muted">+${i.others.length - 4}</span>` : ""}</p>` : ""}
       <div class="tiers">${tiers}</div>
       ${i.cves && i.cves.length ? `<div class="inc-cves"><span class="tl">CVEs</span><span class="ts">${i.cves.map(cveBadge).join("")}</span></div>` : ""}
       <div class="foot"><span class="tags">${i.topics.slice(0, 4).map((t) => `<span class="badge" style="border-color:${topicColor(t)}">${esc(CAT_LABEL[t] || t)}</span>`).join("")}
