@@ -20,6 +20,10 @@ WORKDIR /app
 COPY . .
 RUN /venv/bin/ruff check cybernews tests && /venv/bin/pytest -q tests
 
+# ---------- venv: the build venv without pip (not needed at runtime; it vendors its own urllib3, msgpack...) ----------
+FROM build AS venv
+RUN rm -rf /venv/lib/python*/site-packages/pip /venv/lib/python*/site-packages/pip-*.dist-info /venv/bin/pip*
+
 # ---------- runtime ----------
 FROM python:${PYTHON_VERSION}-slim AS runtime
 ARG VERSION=dev
@@ -30,8 +34,11 @@ ENV PATH="/venv/bin:$PATH" \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     APP_VERSION=${VERSION}
+# Debian security updates newer than the base image; drop the interpreter's own pip too.
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/* \
+ && rm -rf /usr/local/lib/python*/site-packages/pip /usr/local/lib/python*/site-packages/pip-*.dist-info /usr/local/bin/pip*
 RUN groupadd --system --gid 10001 app && useradd --system --uid 10001 --gid app --no-create-home app
-COPY --from=build /venv /venv
+COPY --from=venv /venv /venv
 WORKDIR /app
 COPY --chown=app:app cybernews ./cybernews
 COPY --chown=app:app config ./config

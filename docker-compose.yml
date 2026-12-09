@@ -52,7 +52,7 @@ services:
     networks: [backend]
 
   redis:
-    image: redis:7-alpine
+    image: redis:8.8-alpine
     restart: unless-stopped
     # Pure cache: no persistence. volatile-lru evicts only keys with a TTL (cached bodies and
     # API responses), never the data-version counter or locks.
@@ -110,7 +110,8 @@ services:
     networks: [backend, frontend]
 
   web:
-    image: nginxinc/nginx-unprivileged:1.27-alpine
+    build: ./deploy/nginx
+    image: cybernews-web:${VERSION:-dev}
     restart: unless-stopped
     ports: ["127.0.0.1:${WEB_PORT:-8787}:8080"]
     volumes:
@@ -133,7 +134,7 @@ services:
 
   # ---------- optional: monitoring (make monitoring) ----------
   prometheus:
-    image: prom/prometheus:v3.5.0
+    image: prom/prometheus:v3.16.0
     profiles: [monitoring]
     restart: unless-stopped
     command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=30d"]
@@ -151,7 +152,7 @@ services:
     networks: [backend, frontend]
 
   grafana:
-    image: grafana/grafana:12.1.0
+    image: grafana/grafana:13.3.3
     profiles: [monitoring]
     restart: unless-stopped
     ports: ["127.0.0.1:${GRAFANA_PORT:-3001}:3000"]
@@ -176,7 +177,7 @@ services:
 
   # ---------- optional: public HTTPS on a server (make public DOMAIN=news.example.com) ----------
   caddy:
-    image: caddy:2.10-alpine
+    image: caddy:2.11-alpine
     profiles: [public]
     restart: unless-stopped
     ports: ["80:80", "443:443", "443:443/udp"]
