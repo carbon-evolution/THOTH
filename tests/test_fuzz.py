@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from xml.sax.saxutils import escape
 
+import pytest
 from hypothesis import HealthCheck, example, given, settings
 from hypothesis import strategies as st
 
@@ -61,6 +62,10 @@ def parse_or_parse_error(body: bytes):
 
 
 @given(st.binary(max_size=2048))
+@example(b'<?xml version="1.0" encoding="utf-4"?><rss/>')  # #37 (Atheris): an unknown encoding raised LookupError
+@example(b'<?xml version="1.0" encoding="rot13"?><rss/>')  # a bytes-to-bytes codec name
+@example(b"<?xml version='1.0' encoding='shift_jis'?><rss/>")  # expat refuses multi-byte codecs (ValueError)
+@example(b'<?xml version="1.0" encoding="utf-7"?><rss>+3X0-</rss>')  # decodes to a lone surrogate
 def test_parse_arbitrary_bytes(body):
     parse_or_parse_error(body)
 
@@ -132,8 +137,36 @@ def test_story_key_ignores_case_punctuation_and_spacing(title):
     st.sampled_from(["utm_source", "utm_campaign", "fbclid", "gclid", "ref", "cmpid"]),
     st.text(alphabet="abcXYZ019-_.", max_size=12),
 )
+@example("??????????#?", "ref", "")  # #37 (Atheris): "?" before a fragment survived, so a second pass changed it
+@example("https://x.test/a #x", "ref", "")  # whitespace before a fragment
+@example("https://x.test/a?&&b=1", "ref", "")  # "?&&" took two passes to collapse
 def test_canonical_url_is_idempotent_and_drops_tracking(url, param, value):
     once = canonical_url(url)
     assert canonical_url(once) == once
     assert "#" not in once
     assert canonical_url(f"https://x.test/a?{param}={value}") == "https://x.test/a"
+
+
+@pytest.mark.parametrize("encoding", ["shift_jis", "euc-jp", "euc-kr", "gb2312", "big5", "utf8mb4"])
+def test_parse_feeds_in_encodings_expat_cannot_read(encoding):
+    """#37: feeds declared in a multi-byte codec (or an unknown name such as utf8mb4) used to fail the whole source."""
+    title = {"shift_jis": "ランサムウェア", "euc-jp": "情報漏えい", "euc-kr": "랜섬웨어", "gb2312": "勒索软件",
+             "big5": "資安事件", "utf8mb4": "勒索軟體"}[encoding]
+    doc = (f'<?xml version="1.0" encoding="{encoding}"?><rss><channel><item><title>{title}</title>'
+           "<link>https://x.test/a</link></item></channel></rss>")
+    items = parse(doc.encode("utf-8" if encoding == "utf8mb4" else encoding))
+    assert [it["title"] for it in items] == [title]
+
+
+@pytest.mark.parametrize("url", [
+    "https://x.test/a", "https://x.test/a?utm_source=x#top", "https://x.test/a?#top", "https://x.test/a?fbclid=1&ref=2",
+    " https://x.test/a? ",
+])
+def test_canonical_url_same_article_same_key(url):
+    """#37: the same article with tracking and an anchor must map to the same UNIQUE url as the plain link."""
+    assert canonical_url(url) == "https://x.test/a"
+
+
+def test_canonical_url_keeps_real_parameters():
+    assert canonical_url("https://x.test/a?b=1&utm_source=x&c=2#t") == "https://x.test/a?b=1&c=2"
+    assert canonical_url("https://x.test/a?utm_source=fb&id=3#top") == "https://x.test/a?id=3"

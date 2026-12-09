@@ -55,19 +55,39 @@ def parse_date(value: str | None) -> datetime | None:
 
 
 CLOSING = (b"</rss>", b"</feed>", b"</rdf:RDF>", b"</RDF>")
+DECLARED_ENCODING = re.compile(rb"""<\?xml[^>]*?\sencoding\s*=\s*["']([^"']*)["']""")
+
+
+def _fromstring(body: bytes) -> ET.Element:
+    """ET.fromstring that raises only ET.ParseError for a bad document.
+
+    expat rejects a declared encoding Python doesn't know ("utf8mb4", typos: LookupError) and every multi-byte codec
+    (Shift_JIS, EUC-JP, EUC-KR, GB2312, Big5: ValueError). Decode those bodies here and parse the text instead:
+    expat ignores the declaration of an already-decoded string.
+    """
+    try:
+        return ET.fromstring(body)
+    except (LookupError, ValueError):
+        m = DECLARED_ENCODING.match(body)
+        try:
+            text = body.decode(m.group(1).decode("ascii", "replace") if m else "utf-8", "replace")
+        except (LookupError, ValueError):  # unknown name, or a bytes-to-bytes codec such as "rot13" / "hex"
+            text = body.decode("utf-8", "replace")
+        # Some codecs (UTF-7, UTF-16) decode to lone surrogates, which expat can't take: replace them too.
+        return ET.fromstring(text.encode("utf-8", "replace").decode("utf-8"))
 
 
 def _root(body: bytes) -> ET.Element:
     body = body.lstrip(b"\xef\xbb\xbf \r\n\t")
     try:
-        return ET.fromstring(body)
+        return _fromstring(body)
     except ET.ParseError:
         # Some CMSs append warnings or tracking HTML after the feed: cut at the closing tag. The junk may itself
         # contain another feed's closing tag (an RSS body followed by "</feed>"), so try each cut, last first.
         ends = sorted({body.rfind(t) + len(t) for t in CLOSING if body.rfind(t) >= 0}, reverse=True)
         for end in ends:
             try:
-                return ET.fromstring(body[:end])
+                return _fromstring(body[:end])
             except ET.ParseError:
                 continue
         raise

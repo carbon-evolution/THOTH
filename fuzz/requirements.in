@@ -1,0 +1,4 @@
+# Fuzzing engine for fuzz/*.py (edit this file). atheris ships wheels for linux x86_64 only, so it is kept out of
+# requirements-dev.txt (the Docker test stage) and installed only by the CI `fuzz` job. Compile the hashed lock with
+# `make lock-fuzz` (pip-compile --generate-hashes in a linux/amd64 python:3.13-slim container).
+atheris>=3.1.0

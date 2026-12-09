@@ -42,6 +42,26 @@ that hide inside common words (for example 台電 inside 一台電腦). Then `ma
 * Parsers of untrusted input (`cybernews/fetchers/feed.py`, `classify.story_key` / `canonical_url`) have Hypothesis
   properties in `tests/test_fuzz.py`. When one finds a crash, fix the parser and pin the case with `@example`.
 
+## Fuzzing (Atheris)
+
+`fuzz/fuzz_feed.py` (`feed.parse` on raw bytes, `parse_date`, `clean`) and `fuzz/fuzz_classify.py` (`norm`,
+`story_key`, `canonical_url`) are coverage-guided [Atheris](https://github.com/google/atheris) harnesses that assert the
+same invariants as the Hypothesis properties. The CI `fuzz` job runs each for 45 s on every push and pull request and
+uploads any crashing input as the `fuzz-crashes` artifact. Seed inputs live in `fuzz/corpus/<target>/`.
+
+atheris ships wheels for linux x86_64 only, so run it in Docker (emulated on Apple Silicon, a few times slower):
+
+```bash
+make fuzz                 # each harness for 60 s (FUZZ_TIME=300 for longer)
+# or by hand, one harness:
+docker run --rm -it --platform linux/amd64 -v "$PWD":/src -w /src python:3.13-slim \
+  sh -c "pip install -q --require-hashes -r fuzz/requirements.txt -r requirements.txt \
+         && python fuzz/fuzz_feed.py /tmp/out fuzz/corpus/feed -max_total_time=60"
+```
+
+When a harness finds a crash: fix the code, add the input to `fuzz/corpus/<target>/` and pin it as an `@example` in
+`tests/test_fuzz.py`. Dependencies are in `fuzz/requirements.in`; recompile the hashed lock with `make lock-fuzz`.
+
 ## Before opening a pull request
 
 ```bash
