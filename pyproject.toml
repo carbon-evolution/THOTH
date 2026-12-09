@@ -7,7 +7,7 @@ dependencies = [
   "fastapi>=0.165.2,<1",
   "uvicorn[standard]>=0.55.0,<1",
   "psycopg[binary,pool]>=3.3.9,<4",
-  "redis>=5.2,<7",
+  "redis>=8.2.0,<9",
 ]
 
 [project.scripts]

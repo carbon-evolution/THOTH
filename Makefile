@@ -16,9 +16,13 @@ env:  ## Create .env with a random database password (once)
 build:  ## Build the app image
 	$(COMPOSE) build
 
-lock:  ## Pin exact dependency versions into requirements.lock
-	docker run --rm -v "$$PWD":/src -w /src python:3.13-slim sh -c \
-	 "pip install -q -r requirements.txt && pip freeze --exclude pip > requirements.lock"
+PY_IMAGE := python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+PIP_COMPILE := pip-compile --quiet --generate-hashes --allow-unsafe --strip-extras
+lock:  ## Compile requirements*.in into hashed requirements*.txt (ARGS="--upgrade" or "--upgrade-package fastapi")
+	docker run --rm -v "$$PWD":/src -w /src $(PY_IMAGE) sh -c \
+	 "pip install -q --root-user-action=ignore pip-tools==7.7.0 \
+	  && $(PIP_COMPILE) $(ARGS) --output-file=requirements.txt requirements.in \
+	  && $(PIP_COMPILE) $(ARGS) --output-file=requirements-dev.txt requirements-dev.in"
 
 test:  ## Lint + unit tests inside the test image
 	docker build --target test -t cybernews:test .

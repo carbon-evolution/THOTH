@@ -5,15 +5,16 @@
 FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS build
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /build
-COPY requirements.txt requirements.lock* ./
+# requirements*.txt are compiled from requirements*.in by `make lock` (pip-compile --generate-hashes):
+# every package, transitive ones included, is pinned to an exact version and its sha256 hashes.
+COPY requirements.txt ./
 RUN python -m venv /venv \
- && if [ -f requirements.lock ]; then /venv/bin/pip install -r requirements.lock; \
-    else /venv/bin/pip install -r requirements.txt; fi
+ && /venv/bin/pip install --require-hashes --no-deps -r requirements.txt
 
 # ---------- test: unit tests run during CI builds (docker build --target test) ----------
 FROM build AS test
 COPY requirements-dev.txt ./
-RUN /venv/bin/pip install -r requirements-dev.txt
+RUN /venv/bin/pip install --require-hashes --no-deps -r requirements-dev.txt
 WORKDIR /app
 COPY . .
 RUN /venv/bin/ruff check cybernews tests && /venv/bin/pytest -q tests
