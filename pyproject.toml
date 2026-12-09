@@ -4,7 +4,7 @@ version = "1.0.0"
 description = "THOTH, Threat Horizon Observation & Tracking Hub: multilingual cybersecurity news collector, database and dashboard"
 requires-python = ">=3.11"
 dependencies = [
-  "fastapi>=0.115,<1",
+  "fastapi>=0.165.2,<1",
   "uvicorn[standard]>=0.55.0,<1",
   "psycopg[binary,pool]>=3.2,<4",
   "redis>=5.2,<7",
