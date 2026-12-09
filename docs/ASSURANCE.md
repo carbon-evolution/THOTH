@@ -102,14 +102,14 @@ are not yet green.
 1. **Link schemes are not checked.** `feed.parse` and `classify.canonical_url` keep a link like `javascript:alert(1)`
    as it is, `collector._store` stores it, and the dashboard puts it in an `href` (escaped but not scheme-checked).
    Today the CSP `script-src 'self'` stops it from running, so the only defence is a single header. Fix: accept only
-   `http`/`https` links at ingest and in `app.js`. Tracked as a separate issue.
+   `http`/`https` links at ingest and in `app.js`. Tracked in [#42](https://github.com/carbon-evolution/THOTH/issues/42).
 2. **No size limit on fetched bodies.** `HttpCache.get` calls `r.read()` and then `gzip.decompress` / `zlib.decompress`
    with no cap, and `dart.text_of` reads every ZIP member in full. A hostile source could exhaust the collector's 512 MB
    memory limit with a large or highly compressed response (CWE-400, CWE-409). The container limit contains the damage
-   to the collector, but the run fails. Tracked as a separate issue.
+   to the collector, but the run fails. Tracked in #42.
 3. **API query bounds.** `days` is any float and `offset` any non-negative integer. Huge values cause expensive or
    failing queries (a 500 instead of a 400). Caching in nginx and Redis softens this, but a cache-busting visitor
-   can still load the database.
+   can still load the database. Also tracked in [#43](https://github.com/carbon-evolution/THOTH/issues/43).
 4. **No authentication of its own.** The dashboard relies on binding to localhost. `make public` puts it on the
    internet with HTTPS but no login, and [SECURITY.md](../SECURITY.md) asks the operator to add one. Grafana falls back
    to `admin` / `change-me` when `GRAFANA_ADMIN_PASSWORD` is unset (localhost-bound, `monitoring` profile only).
