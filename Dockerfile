@@ -1,10 +1,8 @@
 # syntax=docker/dockerfile:1.7
 # One image runs the API, the collector and one-off CLI tasks (migrate, check, ...).
 
-ARG PYTHON_VERSION=3.13
-
 # ---------- build: resolve wheels into a virtualenv ----------
-FROM python:${PYTHON_VERSION}-slim AS build
+FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS build
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /build
 COPY requirements.txt requirements.lock* ./
@@ -25,7 +23,7 @@ FROM build AS venv
 RUN rm -rf /venv/lib/python*/site-packages/pip /venv/lib/python*/site-packages/pip-*.dist-info /venv/bin/pip*
 
 # ---------- runtime ----------
-FROM python:${PYTHON_VERSION}-slim AS runtime
+FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS runtime
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="cybernews" \
       org.opencontainers.image.description="Cyber News Observatory: collector + API" \
