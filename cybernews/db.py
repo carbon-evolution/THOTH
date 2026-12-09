@@ -89,16 +89,26 @@ def sync_sources(c: psycopg.Connection, sources: list[Source]) -> None:
     c.commit()
 
 
-def insert_article(c: psycopg.Connection, a: dict) -> bool:
-    """Insert one classified article; False if its URL is already stored."""
+UPGRADE_INT = """ON CONFLICT (url) DO UPDATE SET source_id=EXCLUDED.source_id, publisher=EXCLUDED.publisher,
+               country=EXCLUDED.country, region=EXCLUDED.region, kind=EXCLUDED.kind, priority=EXCLUDED.priority,
+               title=EXCLUDED.title, summary=EXCLUDED.summary, story_key=EXCLUDED.story_key,
+               categories=EXCLUDED.categories, keywords=EXCLUDED.keywords, score=EXCLUDED.score,
+               severity=EXCLUDED.severity, published_at=EXCLUDED.published_at, entities=EXCLUDED.entities,
+               actors=EXCLUDED.actors
+           WHERE articles.country = 'INT' AND EXCLUDED.country <> 'INT'"""
+
+
+def insert_article(c: psycopg.Connection, a: dict, upgrade_int: bool = False) -> bool:
+    """Insert one classified article; False if its URL is already stored. upgrade_int: a stored copy filed under INT
+    (the ransomware.live RSS has no victim country) is replaced by this country-specific one."""
     row = c.execute(
         """INSERT INTO articles(url,source_id,publisher,country,region,language,kind,priority,title,
-               summary,story_key,categories,keywords,cves,score,severity,published_at,entities)
+               summary,story_key,categories,keywords,cves,score,severity,published_at,entities,actors)
            VALUES(%(url)s,%(source_id)s,%(publisher)s,%(country)s,%(region)s,%(language)s,%(kind)s,
                %(priority)s,%(title)s,%(summary)s,%(story_key)s,%(categories)s,%(keywords)s,%(cves)s,
-               %(score)s,%(severity)s,%(published_at)s,%(entities)s)
-           ON CONFLICT (url) DO NOTHING RETURNING id""",
-        a,
+               %(score)s,%(severity)s,%(published_at)s,%(entities)s,%(actors)s) """
+        + (UPGRADE_INT if upgrade_int else "ON CONFLICT (url) DO NOTHING") + " RETURNING id",
+        {"actors": [], **a},
     ).fetchone()
     return row is not None
 

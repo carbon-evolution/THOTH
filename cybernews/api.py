@@ -36,14 +36,14 @@ ENDPOINTS = {
     "overview": insights.overview, "articles": insights.articles, "timeline": insights.timeline,
     "heatmap": insights.heatmap, "countries": insights.countries, "cves": insights.cves,
     "keywords": insights.keywords, "sources": insights.sources, "runs": insights.runs,
-    "pulse": insights.pulse, "watch": insights.watch, "companies": insights.companies,
+    "pulse": insights.pulse, "watch": insights.watch, "companies": insights.companies, "actors": insights.actors,
 }
 ALLOWED = {"days", "country", "region", "category", "kind", "intel", "language", "priority", "source",
-           "q", "cve", "limit", "offset", "sort", "severity", "entity", "company"}
+           "q", "cve", "limit", "offset", "sort", "severity", "entity", "company", "actor"}
 # Redis TTLs per data type (seconds). A collection run that changes data bumps the cache
 # version, so these are upper bounds, not staleness windows.
 TTL = {"overview": 300, "articles": 300, "timeline": 1800, "heatmap": 1800, "countries": 1800,
-       "keywords": 1800, "cves": 3600, "sources": 900, "runs": 300, "article": 1800, "meta": 21600, "pulse": 300, "watch": 300, "companies": 3600}
+       "keywords": 1800, "cves": 3600, "sources": 900, "runs": 300, "article": 1800, "meta": 21600, "pulse": 300, "watch": 300, "companies": 3600, "actors": 300}
 # Browser/edge: fresh for 60 s, then served stale while revalidating in the background.
 CACHE_CONTROL = "public, max-age=60, stale-while-revalidate=300"
 

@@ -16493,3 +16493,410 @@ name = "YS-infoware (亞璿資訊)"
 country = "TW"
 sector = "Enterprise software"
 aliases = ["YS-infoware", "亞璿資訊"]
+
+
+# ---------- Ransomware victims, APAC, 9 Nov–9 Dec 2026 (issue #15). Kang Chiao (kang-chiao-school) and Foxconn
+# were already watched. "claim only" = a leak-site post, no company statement or press report yet.
+[[entity]]
+id = "sanko-techno"
+name = "SANKO TECHNO (サンコーテクノ)"
+country = "JP"
+ticker = "3435"
+sector = "Construction fasteners & anchors"
+aliases = ["サンコーテクノ", "SANKO TECHNO", "Sanko Techno"]
+note = "Ransomware at an overseas subsidiary, TDnet notices (final report 2026-11-10)"
+
+[[entity]]
+id = "koka-city"
+name = "Koka City (甲賀市)"
+country = "JP"
+sector = "Local government"
+aliases = ["甲賀市", "Koka City"]
+note = "Ransomware stopped its outdoor PA broadcast system (Security NEXT, 2026-12-07)"
+
+[[entity]]
+id = "eicoh"
+name = "EiCOh"
+country = "JP"
+sector = "Unknown"
+aliases = ["EiCOh", "eicoh.com"]
+note = "Claim only: The Gentlemen leak site, 2026-11-11 (eicoh.com). Legal entity not confirmed"
+
+[[entity]]
+id = "ramcar"
+name = "Ramcar Group"
+country = "PH"
+sector = "Automotive batteries & distribution"
+aliases = ["Ramcar Group", "Ramcar"]
+note = "Claim only: N0n leak site, posted 2026-11-18 (Ramcar Group of Companies)"
+
+
+# ---------- Ransomware victims outside APAC, 9 Nov–9 Dec 2026 list (issue #15, phase 2). Roche and Nestlé were
+# already watched. Group attributions from the list are provisional; the incident cards show what the press says.
+[[entity]]
+id = "avant-llc"
+name = "Avant, LLC"
+country = "US"
+sector = "Financial services"
+aliases = ["Avant, LLC", "Avant LLC"]
+note = "Confirmed per the 9 Nov–9 Dec 2026 tracker list; group: N0n (provisional)"
+
+[[entity]]
+id = "proliance-surgeons"
+name = "Proliance Surgeons"
+country = "US"
+sector = "Healthcare"
+aliases = ["Proliance Surgeons"]
+note = "Confirmed per the 9 Nov–9 Dec 2026 tracker list; data breach >1M people; group: Payouts King (provisional)"
+
+[[entity]]
+id = "city-of-clarkesville"
+name = "City of Clarkesville"
+country = "US"
+sector = "Local government"
+aliases = ["City of Clarkesville", "Clarkesville"]
+note = "Confirmed per the 9 Nov–9 Dec 2026 tracker list; group: Rhysida"
+
+[[entity]]
+id = "fifa"
+name = "FIFA"
+country = "CH"
+sector = "Sports organisation"
+aliases = ["FIFA", "Fédération Internationale de Football Association"]
+note = "Confirmed per the 9 Nov–9 Dec 2026 tracker list; group: Handsome Boy Hacking Club. Tagged in football news too; incidents need security reports"
+
+[[entity]]
+id = "noble-capital-markets"
+name = "Noble Capital Markets"
+country = "US"
+sector = "Financial services"
+aliases = ["Noble Capital Markets"]
+note = "Confirmed per the 9 Nov–9 Dec 2026 tracker list; group: Qilin"
+
+[[entity]]
+id = "anning-johnson"
+name = "Anning Johnson Company"
+country = "US"
+sector = "Construction"
+aliases = ["Anning Johnson", "Anning-Johnson"]
+note = "Confirmed per the 9 Nov–9 Dec 2026 tracker list; group: Payouts King (provisional)"
+
+[[entity]]
+id = "shook-hardy-bacon"
+name = "Shook, Hardy & Bacon"
+country = "US"
+sector = "Legal services"
+aliases = ["Shook, Hardy & Bacon", "Shook Hardy & Bacon", "Shook Hardy"]
+note = "Confirmed per the 9 Nov–9 Dec 2026 tracker list; leak site: Silent Ransom Group"
+
+[[entity]]
+id = "ipsos"
+name = "Ipsos"
+country = "FR"
+sector = "Market research"
+aliases = ["Ipsos"]
+note = "Confirmed per the 9 Nov–9 Dec 2026 tracker list; group: Qilin"
+
+[[entity]]
+id = "chu-bordeaux"
+name = "CHU de Bordeaux"
+country = "FR"
+sector = "Healthcare"
+aliases = ["CHU de Bordeaux", "Bordeaux University Hospital"]
+note = "Confirmed per the 9 Nov–9 Dec 2026 tracker list; group: ScarlettGroup"
+
+[[entity]]
+id = "chu-guadeloupe"
+name = "CHU de la Guadeloupe"
+country = "FR"
+sector = "Healthcare"
+aliases = ["CHU de la Guadeloupe", "CHU de Guadeloupe"]
+note = "Confirmed per the 9 Nov–9 Dec 2026 tracker list; Guadeloupe; not attributed"
+
+[[entity]]
+id = "vhv-company"
+name = "VHV Company"
+country = "US"
+sector = "Construction / insurance"
+aliases = ["VHV Company"]
+note = "Confirmed per the 9 Nov–9 Dec 2026 tracker list; group: Anubis. Not the German insurer VHV Gruppe"
+
+[[entity]]
+id = "chambourcy"
+name = "Mairie de Chambourcy"
+country = "FR"
+sector = "Local government"
+aliases = ["Mairie de Chambourcy", "Chambourcy"]
+note = "Confirmed per the 9 Nov–9 Dec 2026 tracker list; group: INC Ransom"
+
+[[entity]]
+id = "stadtwerke-achim"
+name = "Stadtwerke Achim"
+country = "DE"
+sector = "Utilities"
+aliases = ["Stadtwerke Achim"]
+note = "Confirmed per the 9 Nov–9 Dec 2026 tracker list; group: The Gentlemen"
+
+[[entity]]
+id = "uber"
+name = "Uber Technologies"
+country = "US"
+sector = "Transportation / technology"
+aliases = ["Uber Technologies", "Uber"]
+note = "Confirmed per the 9 Nov–9 Dec 2026 tracker list; group: Rhysida (provisional)"
+
+[[entity]]
+id = "santos-port-authority"
+name = "Santos Port Authority"
+country = "BR"
+sector = "Port / transportation"
+aliases = ["Autoridade Portuária de Santos", "Santos Port Authority", "Porto de Santos"]
+note = "Confirmed per the 9 Nov–9 Dec 2026 tracker list; not attributed"
+
+[[entity]]
+id = "salvamento-maritimo"
+name = "Salvamento Marítimo"
+country = "ES"
+sector = "Maritime / government"
+aliases = ["Salvamento Marítimo", "Salvamento Maritimo", "Sasemar"]
+note = "Confirmed per the 9 Nov–9 Dec 2026 tracker list; not attributed"
+
+[[entity]]
+id = "kalahari-management"
+name = "Kalahari Management Co."
+country = "US"
+sector = "Financial services"
+aliases = ["Kalahari Management"]
+note = "Confirmed per the 9 Nov–9 Dec 2026 tracker list; group: INC Ransom"
+
+[[entity]]
+id = "erowa"
+name = "Erowa"
+country = "CH"
+sector = "Industrial manufacturing"
+aliases = ["Erowa", "EROWA"]
+note = "Confirmed per the 9 Nov–9 Dec 2026 tracker list; group: Akira"
+
+[[entity]]
+id = "bls-enterprises"
+name = "BLS Enterprises"
+country = "US"
+sector = "Unknown"
+aliases = ["BLS Enterprises"]
+note = "Claim only (leak site), not confirmed; group: Play"
+
+[[entity]]
+id = "sck-contractors"
+name = "SCK Contractors"
+country = "GB"
+sector = "Construction"
+aliases = ["SCK Contractors", "Sck Contractors"]
+note = "Claim only (leak site), not confirmed; group: Play"
+
+[[entity]]
+id = "tolmar"
+name = "Tolmar Pharmaceuticals"
+country = "US"
+sector = "Pharmaceuticals"
+aliases = ["Tolmar"]
+note = "Claim only (leak site), not confirmed; group: Vortex"
+
+[[entity]]
+id = "allen-and-allen"
+name = "Allen & Allen"
+country = "US"
+sector = "Legal services"
+aliases = ["Allen & Allen", "allenandallen.com"]
+note = "Claim only (leak site), not confirmed; group: Brain Cipher"
+
+[[entity]]
+id = "wcb-nova-scotia"
+name = "Workers' Compensation Board of Nova Scotia"
+country = "CA"
+sector = "Public insurance"
+aliases = ["Workers' Compensation Board of Nova Scotia", "Workers Compensation Board of Nova Scotia", "WCB Nova Scotia", "wcb.ns.ca"]
+note = "Claim only (leak site), not confirmed; group: Brain Cipher"
+
+[[entity]]
+id = "freudenberg-medical"
+name = "Freudenberg Medical"
+country = "DE"
+sector = "Medical devices"
+aliases = ["Freudenberg Medical"]
+note = "Claim only (leak site), not confirmed; group: Vortex"
+
+[[entity]]
+id = "grandview-kids"
+name = "Grandview Kids"
+country = "CA"
+sector = "Healthcare"
+aliases = ["Grandview Kids", "grandviewkids.ca"]
+note = "Claim only (leak site), not confirmed; group: Brain Cipher"
+
+[[entity]]
+id = "cambridge-memorial-hospital"
+name = "Cambridge Memorial Hospital"
+country = "CA"
+sector = "Healthcare"
+aliases = ["Cambridge Memorial Hospital"]
+note = "Claim only (leak site), not confirmed; group: Brain Cipher"
+
+[[entity]]
+id = "ochsner-health"
+name = "Ochsner Health"
+country = "US"
+sector = "Healthcare"
+aliases = ["Ochsner Health", "Ochsner"]
+note = "Claim only (leak site), not confirmed; group: Redwire"
+
+[[entity]]
+id = "skynet-italia"
+name = "SkyNet Italia"
+country = "IT"
+sector = "Telecommunications"
+aliases = ["SkyNet Italia", "Skynet Italia"]
+note = "Claim only (leak site), not confirmed; group: Emperador"
+
+[[entity]]
+id = "transunion"
+name = "TransUnion"
+country = "US"
+sector = "Credit reporting"
+aliases = ["TransUnion"]
+note = "Claim only (leak site), not confirmed; group: N0n"
+
+[[entity]]
+id = "unigen"
+name = "Unigen Corporation"
+country = "US"
+sector = "Electronics manufacturing"
+aliases = ["Unigen Corporation", "Unigen Corp"]
+note = "Claim only (leak site), not confirmed; group: N0n"
+
+[[entity]]
+id = "jeld-wen"
+name = "JELD-WEN"
+country = "US"
+sector = "Building products"
+aliases = ["JELD-WEN", "Jeld-Wen"]
+note = "Company disclosed a security incident; WhiteArmor claims data theft"
+
+[[entity]]
+id = "dmf-med"
+name = "dmf.med.sa"
+country = "SA"
+sector = "Healthcare"
+aliases = ["dmf.med.sa"]
+note = "Claim only (leak site), not confirmed; group: BLACK-ERIS. Legal entity not confirmed"
+
+[[entity]]
+id = "aclj"
+name = "American Center for Law and Justice"
+country = "US"
+sector = "Legal / advocacy"
+aliases = ["American Center for Law and Justice", "ACLJ"]
+note = "Claim only (leak site), not confirmed; group: Interlock"
+
+[[entity]]
+id = "garcia-law"
+name = "Garcia Law, LLC"
+country = "US"
+sector = "Legal services"
+aliases = ["Garcia Law, LLC", "Garcia Law LLC"]
+note = "Claim only (leak site), not confirmed; group: Rhysida (669 GB)"
+
+[[entity]]
+id = "day-one-bio"
+name = "Day One Biopharmaceuticals"
+country = "US"
+sector = "Biotech"
+aliases = ["Day One Biopharmaceuticals", "Day One Bio"]
+note = "Claim only (leak site), not confirmed; group: N0n"
+
+[[entity]]
+id = "payclip"
+name = "PayClip (Clip)"
+country = "MX"
+sector = "Payments"
+aliases = ["PayClip"]
+note = "Claim only (leak site), not confirmed; group: N0n"
+
+[[entity]]
+id = "signet-pacific"
+name = "Signet Pacific Insurance Services"
+country = "US"
+sector = "Insurance"
+aliases = ["Signet Pacific"]
+note = "Claim only (leak site), not confirmed; group: N0n"
+
+[[entity]]
+id = "scanbuy"
+name = "Scanbuy"
+country = "US"
+sector = "Technology"
+aliases = ["Scanbuy"]
+note = "Claim only (leak site), not confirmed; group: N0n"
+
+[[entity]]
+id = "oss-telco"
+name = "OSS Telco"
+country = "US"
+sector = "Telecommunications"
+aliases = ["OSS Telco"]
+note = "Claim only (leak site), not confirmed; group not given"
+
+[[entity]]
+id = "mhc-financial"
+name = "MHC Financial"
+country = "US"
+sector = "Financial services"
+aliases = ["MHC Financial"]
+note = "Claim only (leak site), not confirmed; group: PixelLeaks"
+
+[[entity]]
+id = "keyes-financial"
+name = "Keyes Financial Strategies"
+country = "US"
+sector = "Financial advisory"
+aliases = ["Keyes Financial"]
+note = "Claim only (leak site), not confirmed; group: PixelLeaks"
+
+[[entity]]
+id = "gibson-hill"
+name = "Gibson Hill"
+country = "US"
+sector = "Unknown"
+aliases = ["Gibson Hill"]
+note = "Claim only (leak site), not confirmed; group: Rhysida. Also a hill in Singapore"
+
+[[entity]]
+id = "vanderbilt-university"
+name = "Vanderbilt University"
+country = "US"
+sector = "Education"
+aliases = ["Vanderbilt University"]
+note = "Named in the November 2026 ransomware roundup"
+
+[[entity]]
+id = "container-store"
+name = "The Container Store"
+country = "US"
+sector = "Retail"
+aliases = ["The Container Store", "Container Store"]
+note = "Named in the November 2026 ransomware roundup"
+
+[[entity]]
+id = "sielke"
+name = "Sielke"
+country = "DE"
+sector = "Unknown"
+aliases = ["Sielke"]
+note = "Named in the November 2026 ransomware roundup (Germany)"
+
+[[entity]]
+id = "liftstar"
+name = "Liftstar"
+country = "DE"
+sector = "Unknown"
+aliases = ["Liftstar"]
+note = "Named in the November 2026 ransomware roundup (Germany)"

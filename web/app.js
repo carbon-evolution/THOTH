@@ -1,9 +1,9 @@
 /* THOTH (Threat Horizon Observation & Tracking Hub) dashboard: plain JS, canvas globe + hand-drawn SVG, no dependencies. */
 "use strict";
 
-const state = { days: 7, region: "", country: "", company: "", category: "", kind: "", intel: "", priority: "", severity: "", q: "", sort: "", offset: 0 };
+const state = { days: 7, region: "", country: "", company: "", actor: "", category: "", kind: "", intel: "", priority: "", severity: "", q: "", sort: "", offset: 0 };
 const RANGES = [...document.querySelectorAll("#range button")].map((b) => +b.dataset.days);  // 1, 7, 30, 90
-const FILTER_KEYS = ["region", "country", "company", "category", "kind", "intel", "priority", "severity", "q"];
+const FILTER_KEYS = ["region", "country", "company", "actor", "category", "kind", "intel", "priority", "severity", "q"];
 let META = { categories: [], countries: [] };
 const CAT_LABEL = {};
 // Fixed topic -> colour slot (colour follows the topic, never its rank). Others fold into "Other topics".
@@ -1020,6 +1020,8 @@ function incidentCard(i, n) {
       ${i.others && i.others.length ? `<p class="earlier"><span class="tl">Other incidents</span> ${i.others.slice(0, 4).map((e) =>
         `<a href="${esc(e.headline_url)}" target="_blank" rel="noopener" title="${esc(e.headline)}">${new Date(e.first_seen).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} · ${plural(e.reports, "report")}</a>`).join("")}${i.others.length > 4 ? `<span class="muted">+${i.others.length - 4}</span>` : ""}</p>` : ""}
       <div class="tiers">${tiers}</div>
+      ${i.actors && i.actors.length ? `<div class="inc-actors" title="Ransomware groups named in its reports: a claim or attribution, not proof">🏴 ${i.actors.map((a) =>
+        `<button type="button" data-actor="${esc(a.id)}">${esc(a.name)}</button>`).join("")}</div>` : ""}
       ${i.cves && i.cves.length ? `<div class="inc-cves"><span class="tl">CVEs</span><span class="ts">${i.cves.map(cveBadge).join("")}</span></div>` : ""}
       <div class="foot"><span class="tags">${i.topics.slice(0, 4).map((t) => `<span class="badge" style="border-color:${topicColor(t)}">${esc(CAT_LABEL[t] || t)}</span>`).join("")}
         <span class="sev sev-${esc(i.severity)}">${esc(i.severity)}</span></span>
@@ -1096,6 +1098,54 @@ async function openDetail(id) {
   $("#detail").showModal();
 }
 
+/* ---------- ransomware groups ---------- */
+let grpView = localStorage.getItem("grpView") || "3d", grpData = null;
+async function renderGroups() {
+  const d = grpData = await api("actors");
+  const k = d.incidents || {};
+  $("#groups-kpi").innerHTML =
+    `<div class="k ok" title="Ransomware incidents at watched companies confirmed by a filing, an official source or the company"><b>${fmt(k.confirmed)}</b>confirmed ransomware incidents</div>` +
+    `<div class="k claim" title="Watched companies whose only evidence is a group's claim"><b>${fmt(k.claimed)}</b>claimed only (watched companies)</div>` +
+    `<div class="k" title="Press reports of a ransomware attack without confirmation"><b>${fmt(k.reported)}</b>reported, not confirmed</div>` +
+    `<div class="k claim" title="Victims posted on ransomware leak sites (ransomware.live); unverified"><b>${fmt(d.claims)}</b>leak-site claims (unverified)</div>` +
+    `<div class="k" title="News reports naming a tracked group"><b>${fmt(d.news)}</b>news reports naming a group</div>`;
+  const max = Math.max(1, ...d.groups.map((g) => g.claims));
+  $("#groups").innerHTML = d.groups.length ? d.groups.slice(0, 25).map((g) => {
+    const cc = Object.entries(g.countries);
+    return `<div class="grp${g.id === state.actor ? " on" : ""}">
+      <button type="button" class="nm" data-actor="${esc(g.id)}" title="${esc(g.note)}">🏴 ${esc(g.name)}</button>
+      <div><div class="bar" style="width:${(100 * g.claims / max).toFixed(1)}%"></div>
+        <span class="cnt">${fmt(g.claims)} claim${g.claims === 1 ? "" : "s"} · ${fmt(g.news)} news</span></div>
+      <div class="cc" title="${esc(cc.map(([c, n]) => `${ccName(c)} ${n}`).join(", "))}">${cc.slice(0, 7).map(([c, n]) => `${COUNTRY_FLAG[c] || c}<small>${n}</small>`).join(" ") || '<span class="muted">—</span>'}</div>
+      <div class="vic">${g.victims.slice(0, 3).map((v) => `${COUNTRY_FLAG[v.country] || ""} <a href="${esc(v.url)}" target="_blank" rel="noopener" title="${esc(when(v.published_at))}">${esc(v.name)}</a>`).join(" · ")}</div>
+    </div>`;
+  }).join("") : `<p class="muted">No ransomware group named in this range${filterPlace() ? ` for ${esc(filterPlace())}` : ""}.</p>`;
+  drawGroupsView();
+  $("#groups-unlisted").hidden = !d.unlisted.length;
+  $("#groups-unlisted").textContent = d.unlisted.length ? `Groups with claims that are not tracked yet: ${d.unlisted.map((u) => `${u.name} ${u.claims}`).join(" · ")}` : "";
+}
+
+function drawGroupsView() {
+  const d = grpData; if (!d) return;
+  const is3d = grpView === "3d" && d.groups.length > 0;
+  $("#grp3d-wrap").hidden = !is3d; $("#groups").hidden = is3d && d.groups.length > 0;
+  if (is3d) setGrpViz(d, state.actor);
+}
+function grpTip(it) {
+  if (it.type === "group") {
+    const cc = Object.entries(it.countries);
+    return `<b>🏴 ${esc(it.name)}</b>${it.note ? `<div class="muted">${esc(it.note)}</div>` : ""}` +
+      tipRow("Leak-site claims", `${fmt(it.claims)} (unverified)`, "var(--serious)") + tipRow("News reports", fmt(it.news), "var(--accent)") +
+      (cc.length ? tipRow("Victims in", cc.slice(0, 8).map(([c, n]) => `${COUNTRY_FLAG[c] || c} ${n}`).join(" ")) : "") +
+      (it.victims.length ? `<div style="margin-top:4px">${it.victims.slice(0, 4).map((v) => `${COUNTRY_FLAG[v.country] || ""} ${esc(v.name)}`).join("<br>")}</div>` : "") +
+      `<div class="muted">Click to follow this group</div>`;
+  }
+  const by = grpViz.links.filter((l) => l.p === it).sort((a, b) => b.n - a.n);
+  return `<b>${COUNTRY_FLAG[it.cc] || ""} ${esc(it.name)}</b>` + tipRow("Leak-site claims", fmt(it.n), "var(--serious)") +
+    tipRow("Region", esc(it.region)) + `<div style="margin-top:4px">${by.slice(0, 6).map((l) => `🏴 ${esc(l.g.name)} ${l.n}`).join("<br>")}</div>` +
+    `<div class="muted">Click to filter to ${esc(it.name)}</div>`;
+}
+
 /* ---------- company filter ---------- */
 let COMPANIES = [], COMPANY_BY_ID = {};
 const COMPANY_KEY = new Map();
@@ -1130,6 +1180,7 @@ function syncControls() {
   const co = COMPANY_BY_ID[state.company];
   if (document.activeElement !== $("#f-company")) $("#f-company").value = co ? co.name : "";
   $("#f-company").classList.toggle("on", !!co);
+  $("#f-actor").value = state.actor; $("#f-actor").classList.toggle("on", !!state.actor);
   document.querySelectorAll("#range button").forEach((b) => b.classList.toggle("on", +b.dataset.days === state.days));
   document.querySelectorAll("#regions button").forEach((b) => b.classList.toggle("on", b.dataset.region === state.region));
   document.querySelectorAll("#sort button").forEach((b) => b.classList.toggle("on", b.dataset.sort === state.sort));
@@ -1141,7 +1192,7 @@ function markSearch() {
   document.querySelectorAll(".panel h2.eyebrow").forEach((h) => {
     const panel = h.closest(".panel");
     if (panel.querySelector("#src-health")) return;  // source health lists every source whatever the search
-    let chip = h.parentElement.querySelector(":scope > .qchip:not(.co)");
+    let chip = h.parentElement.querySelector(":scope > .qchip:not(.co):not(.ga)");
     if (!state.q) { chip?.remove(); return; }
     if (!chip) {
       chip = document.createElement("button");
@@ -1168,13 +1219,27 @@ function markSearch() {
     chip.title = `Filtered to ${co.name}: its reports, incidents and the CVEs in its products · click to clear`;
     chip.innerHTML = `<span aria-hidden="true">🏢</span> ${esc(co.name)} <span aria-hidden="true">×</span>`;
   });
+  const ga = (META.actors || []).find((a) => a.id === state.actor);
+  document.querySelectorAll(".panel h2.eyebrow").forEach((h) => {
+    if (h.closest(".panel").querySelector("#src-health")) return;
+    let chip = h.parentElement.querySelector(":scope > .qchip.ga");
+    if (!ga) { chip?.remove(); return; }
+    if (!chip) {
+      chip = document.createElement("button");
+      chip.type = "button"; chip.className = "qchip ga";
+      chip.addEventListener("click", () => setFilter("actor", ""));
+      h.after(chip);
+    }
+    chip.title = `Filtered to reports naming the ${ga.name} ransomware group · click to clear`;
+    chip.innerHTML = `<span aria-hidden="true">🏴</span> ${esc(ga.name)} <span aria-hidden="true">×</span>`;
+  });
 }
 
 async function refresh() {
   GEN++;
   markSearch();
   const jobs = [renderKpis(), renderWatch(), renderHero(), renderStream(), renderSpectrum(), renderFlow(), renderWaves(),
-    renderCves(), renderSources(), renderKeywords(), renderFeed()];
+    renderCves(), renderGroups(), renderSources(), renderKeywords(), renderFeed()];
   const results = await Promise.allSettled(jobs);
   results.filter((r) => r.status === "rejected" && r.reason !== STALE).forEach((r) => console.error(r.reason));
 }
@@ -1199,6 +1264,8 @@ async function init() {
       `<option value="${esc(r.countries.join(","))}" title="${esc(r.countries.map(ccName).join(", "))}">${esc(r.name)} (${r.countries.length})</option>`).join("")}</optgroup>` : "") +
     `<optgroup label="Countries">${META.countries.map((c) => `<option value="${esc(c.id)}">${COUNTRY_FLAG[c.id] || ""} ${esc(c.name)}</option>`).join("")}</optgroup>`);
   $("#f-category").insertAdjacentHTML("beforeend", META.categories.map((c) => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join(""));
+  $("#f-actor").insertAdjacentHTML("beforeend", [...(META.actors || [])].sort((a, b) => a.name.localeCompare(b.name))
+    .map((a) => `<option value="${esc(a.id)}">🏴 ${esc(a.name)}</option>`).join(""));
   await loadCompanies();
   await initGlobe();
   initTerrain();
@@ -1223,6 +1290,15 @@ async function init() {
     });
   });
   $("#inc-replay").addEventListener("click", incReplay);
+  initGrpViz({ hover: (ev, it) => showTip(ev, grpTip(it)), leave: hideTip,
+    open: (it) => { hideTip(); if (it.type === "group") setFilter("actor", state.actor === it.id ? "" : it.id); else setFilter("country", state.country === it.cc ? "" : it.cc); } });
+  document.querySelectorAll("#grp-view button").forEach((b) => {
+    b.classList.toggle("on", b.dataset.view === grpView);
+    b.addEventListener("click", () => {
+      grpView = b.dataset.view; localStorage.setItem("grpView", grpView);
+      document.querySelectorAll("#grp-view button").forEach((x) => x.classList.toggle("on", x === b)); drawGroupsView();
+    });
+  });
   initCveViz({ hover: (ev, r) => showTip(ev, cveTip(r)), leave: hideTip, open: openCve,
     country: (cc) => { cveCountry = cc; drawCves(); } });
   document.querySelectorAll("#cve-view button").forEach((b) => {
@@ -1246,6 +1322,12 @@ async function init() {
     if (id || !e.target.value.trim()) setFilter("company", id || "");
   });
   $("#f-company").addEventListener("input", (e) => { if (!e.target.value) setFilter("company", ""); });
+  $("#f-actor").addEventListener("change", (e) => setFilter("actor", e.target.value));
+  // a group named on an incident card or in the groups panel: follow it
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-actor]");
+    if (b) { e.preventDefault(); setFilter("actor", state.actor === b.dataset.actor ? "" : b.dataset.actor); }
+  });
   $("#f-category").addEventListener("change", (e) => setFilter("category", e.target.value));
   $("#f-kind").addEventListener("change", (e) => setFilter("kind", e.target.value));
   $("#f-intel").addEventListener("change", (e) => setFilter("intel", e.target.value));
@@ -1259,7 +1341,7 @@ async function init() {
   $("#detail-close").addEventListener("click", () => $("#detail").close());
   let t; $("#f-q").addEventListener("input", (e) => { clearTimeout(t); t = setTimeout(() => setFilter("q", e.target.value.trim()), 350); });
   // Reset clears the filters; the remembered time range is a view preference and stays
-  $("#reset").addEventListener("click", () => { Object.assign(state, { days: RANGES.includes(+localStorage.getItem("thoth-days")) ? +localStorage.getItem("thoth-days") : 7, region: "", country: "", category: "", kind: "", intel: "", priority: "", severity: "", q: "", sort: "", company: "" }); syncControls(); refresh(); });
+  $("#reset").addEventListener("click", () => { Object.assign(state, { days: RANGES.includes(+localStorage.getItem("thoth-days")) ? +localStorage.getItem("thoth-days") : 7, region: "", country: "", category: "", kind: "", intel: "", priority: "", severity: "", q: "", sort: "", company: "", actor: "" }); syncControls(); refresh(); });
   $("#more").addEventListener("click", () => renderFeed(true));
   $("#theme").addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";

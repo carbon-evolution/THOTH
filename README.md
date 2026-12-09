@@ -33,7 +33,9 @@ It runs entirely on your own machine as a Docker Compose stack. It needs no clou
 - **🏢 Company incidents, not just headlines:** reports that name the same watched company are grouped into one
   incident, ranked by how trustworthy the best source is (stock-exchange filing → CERT → security press → national media).
 - **🩹 Patch-first CVE view:** CVEs in the news are ranked by exploitation (CISA KEV), ransomware use and CVSS, and
-  mapped to the vendor and the vendor's home country.
+  mapped to the vendor, the vendor's home country and, where the vendor is a watched company, to that company.
+- **🏴 Ransomware groups, claims kept apart from facts:** 50 tracked groups, every leak-site claim filed under the
+  victim's country, and confirmed incidents counted separately from claims that are only the attacker's word.
 - **🔒 Private by design:** it runs on your own machine. No cloud account, no tracking, no third-party scripts or CDNs.
   API keys are optional.
 
@@ -44,12 +46,15 @@ but with fewer sources and far fewer watched companies:
 
 | Region | Sources | Watched companies |
 |---|---:|---:|
-| **APAC** (Taiwan, Japan, Korea, Southeast Asia, India, Australia/NZ…) | **321** | **1,263** |
-| Europe | 167 | 148 |
-| Americas | 119 | 50 |
+| **APAC** (Taiwan, Japan, Korea, Southeast Asia, India, Australia/NZ…) | **345** | **1,433** |
+| Europe | 167 | 164 |
+| Americas | 119 | 84 |
 | Africa | 110 | 54 |
-| Middle East | 98 | 476 |
-| International (security press, CERTs, leak-site trackers) | 68 | – |
+| Middle East | 98 | 477 |
+| International (security press, CERTs, leak-site trackers) | 69 | – |
+
+APAC also gets ransomware leak-site claims per country (24 countries); the rest of the world gets them from one
+worldwide feed, each claim filed under the victim's country.
 
 Outside APAC the source lists are thinner, and outside APAC and the Middle East so is the watchlist. That is where help is most valuable.
 
@@ -75,7 +80,8 @@ not edit the files yourself.
 ## 📸 Dashboard tour
 
 Every section reacts to the filters at the top: **time window** (24 h, 7 d, 30 d, 90 d), **region tabs** (World, APAC,
-Europe, Americas, Middle East, Africa, International), **country**, **topic**, **source type**, **intelligence
+Europe, Americas, Middle East, Africa, International), **country**, **company** (type a name, a local-script name or a
+ticker: 台積電, 2330 and TSMC all find TSMC), **ransomware group**, **topic**, **source type**, **intelligence
 category**, **priority**, **severity** and a **free-text search** that works in any language. The filters are kept in
 the URL, so you can bookmark or share a view.
 
@@ -119,6 +125,13 @@ The **Cards view** (here filtered to the Middle East) lists every incident with 
 "Also in …'s news" lists foreign companies whose incidents the selected region's media covered, so local coverage of
 a foreign breach does not look like a local incident.
 
+Cards also name the **ransomware groups** in their reports (click one to follow it) and how many CVEs the company is
+linked to. Pick a company in the **Company** filter and a summary line shows its incidents, its CVEs (in its own
+products, and named in its reports) and how many of them are exploited; every other panel narrows to it.
+
+A leak-site post never leads a card when an outlet has reported the attack, and a CISA KEV entry never makes an
+incident: it names the maker of a flawed product, not a victim.
+
 **Use it to:** know which customers, suppliers or peers are under attack, and how sure you can be.
 
 ### 3. CVEs in the news
@@ -136,7 +149,29 @@ a foreign breach does not look like a local incident.
 
 **Use it to:** decide what to patch first and which vendors are in trouble this week.
 
-### 4. Signal stream
+### 4. Ransomware groups
+
+![Ransomware groups in 3D: groups as pillars on the rim, victim countries by region on the floor, arcs from each group to the countries it claimed victims in](docs/screenshots/ransomware-groups.png)
+
+* **Tiles:** ransomware incidents at watched companies that are **confirmed** (a filing, an official source or the
+  company), **claimed only** (the attacker's word), and **reported** without confirmation; then all **leak-site claims**
+  (unverified) and the news reports that name a group.
+* **3D view:** groups stand on the rim as pillars (height = leak-site claims, a ring at the top = news coverage).
+  Victim countries lie on the floor, grouped by region with APAC highlighted. An arc joins a group to every country
+  where it claimed victims, with pulses travelling to the victim. Hover a group to trace its targets or a country to
+  see who is hitting it; click either to filter the page.
+* **List view:** each group's claims and news reports, its victims' countries and its latest victims, with links.
+  Groups that post claims but are not tracked yet are listed underneath.
+
+Groups live in `config/actors.toml`. Names that are also ordinary words or products (Play, Akira, Everest, BYOD,
+麒麟) only count in ransomware stories. Claims come from [ransomware.live](https://www.ransomware.live): one source
+per APAC country plus a worldwide feed. Each claim keeps its posted and discovered dates and is marked *Unverified
+claim*; the group's own post (an onion link) and its ransom note are never stored.
+
+**Use it to:** see which groups are active in your market, who they are hitting, and which claims have turned into
+confirmed incidents.
+
+### 5. Signal stream
 
 ![Signal stream: stories per 12-hour bucket above the axis, critical and high-priority stories below](docs/screenshots/signal-stream.png)
 
@@ -145,7 +180,7 @@ stories hang below it, so a spike of noise is easy to tell from a spike of real 
 
 **Use it to:** spot the moment something big broke.
 
-### 5. Topic spectrum
+### 6. Topic spectrum
 
 ![Topic spectrum: a 3D terrain of topics by day with peak pins, and a strip of every story](docs/screenshots/topic-spectrum.png)
 
@@ -156,7 +191,7 @@ Click a topic to filter.
 The 12 topics: cyberattacks, data breaches, vulnerabilities, ransomware, malware, fraud & phishing, OT/ICS, identity,
 cloud, AI security, regulation & standards, and network security.
 
-### 6. Topic momentum
+### 7. Topic momentum
 
 ![Topic momentum: stories per day for each topic, with yesterday's change](docs/screenshots/topic-momentum.png)
 
@@ -165,7 +200,7 @@ line to focus it, click to filter.
 
 **Use it to:** see which threat type is accelerating (for example a fraud wave or a ransomware campaign).
 
-### 7. Threat flow
+### 8. Threat flow
 
 ![Threat flow: the top countries on the left flowing into the topics they report on the right](docs/screenshots/threat-flow.png)
 
@@ -174,7 +209,7 @@ report. Line width is the number of stories.
 
 **Use it to:** compare countries' threat profiles, for example breach-heavy Korea against vulnerability-heavy Taiwan.
 
-### 8. Trending keywords and source health
+### 9. Trending keywords and source health
 
 ![Trending keywords in many languages, and source health by region](docs/screenshots/keywords-health.png)
 
@@ -186,7 +221,7 @@ report. Line width is the number of stories.
 
 **Use it to:** trust the numbers. If a region's feeds are failing, its silence means nothing.
 
-### 9. News feed
+### 10. News feed
 
 ![The activity feed: every story with priority, country, source kind, topics and a translate link](docs/screenshots/news-feed.png)
 
@@ -291,11 +326,12 @@ Everything is in `.env` (created by `make env`) and in plain TOML files under `c
 | Collection interval (1440 = daily at 00:00 UTC, 60 = hourly) | `.env` → `COLLECT_INTERVAL_MINUTES` | `1440` |
 | NVD API key (optional: CVE scores load 10× faster) | `.env` → `NVD_API_KEY` | empty |
 | Korea DART key (optional: Korean company incident filings) | `.env` → `DART_API_KEY` | empty |
-| Sources (RSS, Google News, CERT sites) | `config/sources/<country>.toml` | 700+ |
+| Sources (RSS, Google News, CERT sites, filings, ransomware leak sites) | `config/sources/<country>.toml` | 900+ |
 | Intelligence category of a source (`intel`: incident_response, threat_research, ransomware_intelligence, vulnerability_research, vendor_psirt, threat_hunting, government_advisory, company_filing, internet_observatory) | the source's `intel` field | officials and filings get one automatically |
 | Topic keywords, 49 languages | `config/keywords/<lang>.toml` | |
-| Watched companies and their aliases | `config/watchlist.toml` | about 2,000 companies |
-| CVE vendors and their home countries | `config/vendors.toml` | |
+| Watched companies and their aliases | `config/watchlist.toml` | about 2,200 companies |
+| CVE vendors, their home countries and their watched company (`entity`) | `config/vendors.toml` | 260 vendors |
+| Ransomware groups: aliases, leak-site names, `context` for names that are ordinary words | `config/actors.toml` | 50 groups |
 | Retention, rate limits, user agent | `config/settings.toml` | 365 days |
 
 The config is baked into the image. After editing it, run:
@@ -303,7 +339,7 @@ The config is baked into the image. After editing it, run:
 ```bash
 make validate          # check the files
 make up                # rebuild and restart
-make reclassify        # re-apply keywords and watchlist to stored articles
+make reclassify        # re-apply keywords, watchlist and ransomware groups to stored articles
 make check ARGS="de-heise"   # test a single source without storing anything
 ```
 
@@ -335,15 +371,16 @@ cache never touch the internet, and only the collector is allowed out.
 
 ```
                     ┌──────────────── internet (egress network: collector only) ─────────────────┐
-                    │  883 sources: RSS · Google News (local language) · CERT/government pages ·  │
-                    │  CISA KEV · NVD · stock-exchange filings (TWSE/TPEx MOPS, SEC EDGAR, DART)  │
+                    │  908 sources: RSS · Google News (local language) · CERT/government pages ·  │
+                    │  CISA KEV · NVD · filings (MOPS, SEC EDGAR, DART) · ransomware.live         │
                     └──────────────────────────────────▲──────────────────────────────────────────┘
                                                        │ polite: per-host pacing, ETag/304, back-off
   config/*.toml ──► collector (Python) ──fetch──────────┘
-  (sources, 49     │ classify → score → CVE → vendor → country → watchlist match
+  (sources, 49     │ classify → score → CVE → vendor → country → watchlist + ransomware group match
    keyword files,  ▼
    watchlist,    PostgreSQL 17 ◄──── migrate (one-shot SQL migrations)
-   vendors)        │  (internal network, no host port)        Redis 7: HTTP cache, host pacing,
+   vendors,        │  (internal network, no host port)        Redis 7: HTTP cache, host pacing,
+   actors)         │
                    ▼                                          run lock, heartbeat, API cache
                api (FastAPI, read-only) ──► nginx (static dashboard + API proxy, micro-cache)
                                                  │  127.0.0.1:8787 only
@@ -355,10 +392,10 @@ cache never touch the internet, and only the collector is allowed out.
 
 | Service | What it does |
 |---|---|
-| **collector** (`cybernews/collector.py`) | Runs on a wall-clock schedule (daily at 00:00 UTC by default). Fetches sources in a thread pool with one fetcher per type (`cybernews/fetchers/`: RSS, Google News, HTML, KEV, MOPS, EDGAR, DART). Every item is classified, scored, linked to CVEs, vendors and watched companies, then stored. Google News runs last because it is one rate-limited host. A Postgres advisory lock keeps it to one run at a time |
-| **PostgreSQL 17** | `sources`, `articles` (headline, snippet, link, topics, keywords, CVEs, entities, score, severity; never full text), `kev`, `cve_meta`, `fetch_log`, `collection_runs`. GIN indexes on the arrays and a `pg_trgm` index for substring search in any script. Schema changes are numbered SQL files in `migrations/` |
+| **collector** (`cybernews/collector.py`) | Runs on a wall-clock schedule (daily at 00:00 UTC by default). Fetches sources in a thread pool with one fetcher per type (`cybernews/fetchers/`: RSS, Google News, HTML, KEV, MOPS, EDGAR, DART, ransomware.live). Every item is classified, scored, linked to CVEs, vendors and watched companies, then stored. Google News runs last because it is one rate-limited host. A Postgres advisory lock keeps it to one run at a time |
+| **PostgreSQL 17** | `sources`, `articles` (headline, snippet, link, topics, keywords, CVEs, entities (watched companies), actors (ransomware groups), score, severity; never full text), `kev`, `cve_meta`, `fetch_log`, `collection_runs`. GIN indexes on the arrays and a `pg_trgm` index for substring search in any script. Schema changes are numbered SQL files in `migrations/` |
 | **Redis 7** | Cache only, no persistence: raw HTTP bodies with ETag/Last-Modified, per-host pacing (2 s, Google News 4 s), the run lock heartbeat, and API responses keyed by a data version that every collection bumps |
-| **api** (`cybernews/api.py`, `insights.py`) | FastAPI, GET only. Each dashboard panel has one endpoint (`/api/overview`, `/countries`, `/watch`, `/cves`, `/pulse`, `/keywords`, `/sources`, `/articles` …) that turns the shared filters into one SQL query. Responses are cached in Redis for 5–60 minutes |
+| **api** (`cybernews/api.py`, `insights.py`) | FastAPI, GET only. Each dashboard panel has one endpoint (`/api/overview`, `/countries`, `/watch`, `/cves`, `/actors`, `/companies`, `/pulse`, `/keywords`, `/sources`, `/articles` …) that turns the shared filters into one SQL query. Responses are cached in Redis for 5–60 minutes |
 | **web** (nginx) | Serves the static dashboard and proxies `/api` with a 30-second micro-cache and stale-while-revalidate. Sends a strict Content-Security-Policy. The only published port, bound to `127.0.0.1` |
 | **migrate** | Applies migrations and syncs the source list from `config/`, then exits |
 
@@ -374,6 +411,13 @@ warning, or one passing mention.
 
 **CVEs** are extracted from every story, scored from NVD, flagged from CISA KEV, and mapped to a vendor (from KEV, the
 NVD CPE slug, the description or the headline, in that order) and the vendor's home country (`config/vendors.toml`).
+A vendor with an `entity` links its CVEs to that watched company, so the Company filter shows the CVEs in its products.
+
+**Ransomware groups** (`config/actors.toml`) are tagged like companies, with one more rule: a name that is also an
+ordinary word only counts in a ransomware story. A leak-site post names only its own group, and its snippet (the
+group's own text, which often names the victim's clients) is never used to tag companies. Leak-site claims are filed
+under the victim's country with the confidence level *claimed*; ransomware.live is paced at one request per 20
+seconds.
 
 **Reliability:** per-request retries with jittered back-off (honouring `Retry-After`), a circuit breaker per source,
 a catch-up run after the computer wakes from sleep, health checks on every container, and Prometheus metrics.
@@ -385,13 +429,13 @@ The dashboard (`web/`) is **one static page with no build step and no framework*
 `app.js` (state, filters, API calls, panels) and `viz3d.js` (the 3D scenes). It loads nothing from third parties: no
 CDN, no fonts, no analytics.
 
-* **State in the URL.** Every filter (time window, region, country, topic, source type, intelligence category,
-  priority, severity, search) lives in the query string, so any view can be bookmarked or shared, and the back button
+* **State in the URL.** Every filter (time window, region, country, company, ransomware group, topic, source type,
+  intelligence category, priority, severity, search) lives in the query string, so any view can be bookmarked or shared, and the back button
   works.
 * **One request per panel.** Each panel calls its own endpoint with the same filters. Identical requests within 60
   seconds are answered from memory, concurrent duplicates share one fetch, and responses to an outdated filter are
   discarded.
-* **3D without WebGL.** The globe, incident lanes, CVE rings, topic terrain and signal stream are drawn on a 2D canvas
+* **3D without WebGL.** The globe, incident lanes, CVE rings, ransomware attack map, topic terrain and signal stream are drawn on a 2D canvas
   with a small hand-written projection. That keeps the page light, works in every browser and needs no GPU.
 * **Built for reading.** Each visual answers one question, and every number links to the stories behind it. Click a
   country, topic, keyword, CVE or company to filter the whole page.
@@ -411,7 +455,8 @@ More detail (caching layers, adding sources, operations, the incident rules) is 
 ## Data and etiquette
 
 THOTH stores only the **headline, a short snippet and the link** of each story, never the full article, and every
-item links back to the publisher. It identifies itself with a plain user agent, honours per-host delays and HTTP
+item links back to the publisher. For ransomware leak-site claims it stores the group, the victim, the sector and the
+dates, linked to ransomware.live; never the group's onion link or its ransom note. It identifies itself with a plain user agent, honours per-host delays and HTTP
 caching, and backs off from sources that fail. Respect each source's terms of use if you add your own.
 
 ## Contributing

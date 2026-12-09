@@ -358,3 +358,16 @@ gl = "IN"
 every_hours = 2
 focus = "Cyber incidents at Tata units, Reliance Group, state firms and large mid-cap Indian companies"
 verified = true
+
+# ---------- Ransomware leak-site claims against organisations here (issue #15) ----------
+[[source]]
+id = "in-ransomwarelive"
+name = "ransomware.live leak-site claims (IN)"
+country = "IN"
+language = "en"
+priority = 2
+kind = "community"
+intel = "ransomware_intelligence"
+type = "ransomwarelive"
+url = "https://api.ransomware.live/v2/countryvictims/IN"
+focus = "Ransomware groups claiming victims in this country (unverified until confirmed)"

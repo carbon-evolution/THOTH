@@ -12,7 +12,7 @@ from datetime import timedelta
 from functools import lru_cache
 
 from .classify import EntityMatcher, norm
-from .config import COUNTRY_NAMES, INTEL, POLITICAL_REGIONS, REGIONS, SUBREGIONS, Config, load_watchlist
+from .config import COUNTRY_NAMES, INTEL, POLITICAL_REGIONS, REGIONS, SUBREGIONS, Config, load_actors, load_watchlist
 from .vendors import resolve as resolve_vendor
 from .vendors import vendors as vendor_list
 
@@ -20,6 +20,11 @@ from .vendors import vendors as vendor_list
 @lru_cache(maxsize=1)
 def watchlist() -> tuple[dict, ...]:
     return tuple(load_watchlist())
+
+
+@lru_cache(maxsize=1)
+def actor_list() -> tuple[dict, ...]:
+    return tuple(load_actors())
 
 
 @lru_cache(maxsize=1)
@@ -136,6 +141,9 @@ def _filters(p: dict, days_offset: float = 0, companies: bool = False) -> tuple[
     if p.get("entity"):
         where.append("%s = ANY(a.entities)")
         args.append(p["entity"])
+    if p.get("actor") and p["actor"] in {a["id"] for a in actor_list()}:  # the Group filter (ransomware group)
+        where.append("%s = ANY(a.actors)")
+        args.append(p["actor"])
     company = company_of({"company": p.get("company")}) if p.get("company") else None
     if company:  # the Company filter: that company's tagged reports, in every script
         where.append("%s = ANY(a.entities)")
@@ -557,13 +565,85 @@ def one_card_per_company(incidents: list[dict]) -> list[dict]:
     return list(cards.values())
 
 
+def _actors_named(rows: list[dict]) -> list[dict]:
+    names = {a["id"]: a["name"] for a in actor_list()}
+    n: dict[str, int] = {}
+    for r in rows:
+        for a in r.get("actors") or ():
+            n[a] = n.get(a, 0) + 1
+    return [{"id": a, "name": names.get(a, a), "reports": k} for a, k in sorted(n.items(), key=lambda x: -x[1])]
+
+
+LEAK_VICTIM = re.compile(r"(?:ransomware group claims (.+) on its leak site|has just published a new victim\s*:\s*(.+))$")
+LEAK_GROUP = re.compile(r"^\W*(.+?) has just published a new victim", re.I)
+
+
+def actors(c, p: dict) -> dict:
+    """Ransomware groups (config/actors.toml) in the filtered range: leak-site claims (unverified: a group posting a
+    victim) and news reports naming the group, the victims' countries and latest victims. The place filter is the
+    victim's country for claims (ransomware.live per-country sources) and the outlet's for news. Claims by groups
+    not in actors.toml are counted under `unlisted`, so a group worth adding shows up."""
+    where, args = _filters({**p, "actor": ""}, companies=True)
+    rows = c.execute(
+        f"""SELECT a.actors, (s.intel = %s) AS claim, a.country, a.title, a.url, a.published_at, a.entities
+            FROM articles a JOIN sources s ON s.id = a.source_id
+            WHERE {where} AND (a.actors <> '{{}}' OR s.intel = %s)
+            ORDER BY a.published_at DESC""", [LEAK_SITE, *args, LEAK_SITE]).fetchall()
+    known = {a["id"]: a for a in actor_list()}
+    out = {aid: {"id": aid, "name": a["name"], "note": a["note"], "claims": 0, "news": 0, "countries": {},
+                 "victims": [], "last_seen": None} for aid, a in known.items()}
+    unlisted: dict[str, int] = {}
+    claims = news = 0
+    for r in rows:
+        m = LEAK_VICTIM.search(r["title"] or "")
+        if r["claim"] and m:
+            claims += 1
+            if not r["actors"]:
+                g = LEAK_GROUP.match(r["title"]) or re.match(r"^(.+?) ransomware group claims", r["title"])
+                if g:
+                    unlisted[g.group(1)] = unlisted.get(g.group(1), 0) + 1
+        elif r["actors"]:
+            news += 1
+        for aid in r["actors"]:
+            if aid not in out:
+                continue
+            x = out[aid]
+            x["last_seen"] = x["last_seen"] or r["published_at"]
+            if r["claim"] and m:
+                x["claims"] += 1
+                if r["country"] != "INT":
+                    x["countries"][r["country"]] = x["countries"].get(r["country"], 0) + 1
+                if len(x["victims"]) < 6:
+                    x["victims"].append({"name": (m.group(1) or m.group(2)).strip(), "country": r["country"],
+                                         "url": r["url"], "published_at": r["published_at"],
+                                         "entities": r["entities"]})
+            else:
+                x["news"] += 1
+    groups = sorted((x for x in out.values() if x["claims"] or x["news"]),
+                    key=lambda x: (-x["claims"] - x["news"], x["name"]))
+    for x in groups:
+        x["countries"] = dict(sorted(x["countries"].items(), key=lambda kv: -kv[1]))
+    # ransomware incidents at watched companies, by the incident cards' own confidence (watch()): confirmed
+    # (filing, official, company-confirmed) vs only claimed by a group vs reported by the press without either
+    inc = [i for i in watch(c, {**p, "actor": ""})["incidents"] if "ransomware" in i["topics"]]
+    incidents = {"confirmed": sum(i["level"] in VERIFIED for i in inc),
+                 "claimed": sum(i["level"] == "claimed" for i in inc),
+                 "reported": sum(i["level"] in ("reported", "corroborated") for i in inc)}
+    return {"days": float(p.get("days") or 7), "claims": claims, "news": news, "groups": groups, "incidents": incidents,
+            "unlisted": [{"name": k, "claims": v} for k, v in sorted(unlisted.items(), key=lambda kv: -kv[1])[:12]],
+            "all": [{"id": a["id"], "name": a["name"]} for a in actor_list()],
+            # victim countries' regions and names, for the 3D view (countries grouped by region)
+            "places": {cc: {"region": REGIONS.get(cc, "Other"), "name": COUNTRY_NAMES.get(cc, cc)}
+                       for cc in {cc for g in groups for cc in g["countries"]}}}
+
+
 def watch(c, p: dict) -> dict:
     """Security incidents at watched companies: reports grouped per company and time, confidence, trusted sources."""
     days = max(float(p.get("days") or 7), 14)
     ents = {e["id"]: e for e in watchlist()}
     rows = c.execute(
         """SELECT a.id, a.url, a.title, a.title_en, a.publisher, a.country, a.region, a.language, a.kind, a.priority, a.score,
-                  a.severity, a.categories, a.entities, a.cves, a.published_at, a.story_key, s.name AS source_name,
+                  a.severity, a.categories, a.entities, a.actors, a.cves, a.published_at, a.story_key, s.name AS source_name,
                   s.type AS source_type, s.intel AS source_intel
            FROM articles a JOIN sources s ON s.id = a.source_id
            WHERE (a.entities <> '{}' OR s.type = ANY(%s) OR a.title LIKE '%%(適時開示)%%')
@@ -581,8 +661,8 @@ def watch(c, p: dict) -> dict:
             continue  # a new security officer, not an attack
         if not (set(r["categories"]) & INCIDENT_TOPICS or r["kind"] in ("gov", "cert") or r["source_type"] == "tdnet"):
             continue
-        if r["source_intel"] == "vendor_psirt":
-            continue  # a product advisory names the vendor whose product is affected, not a victim
+        if r["source_intel"] == "vendor_psirt" or r["source_type"] == "kev":
+            continue  # a product advisory (or a CISA KEV entry) names the vendor whose product is affected, not a victim
         eids = list(r["entities"])
         if r["source_type"] in FILING_TYPES:
             # The filer is the victim: it gets its own card even when the filing also names a watched company (its
@@ -653,17 +733,21 @@ def watch(c, p: dict) -> dict:
                                 "outlet": r["publisher"] or r["source_name"], "kind": r["kind"],
                                 "tier": TIER.get(r["kind"], 3), "language": r["language"], "country": r["country"],
                                 "published_at": r["published_at"], "filing": r["source_type"] in FILING_TYPES,
-                                "about_attack": about_attack(r)})
+                                "about_attack": about_attack(r), "leak": r["source_intel"] == LEAK_SITE})
             if level not in ("filing", "official") and not any(x["about_attack"] and VICTIM.search(x["title"]) for x in sources):
                 continue  # commentary or defence stories that name the company: nothing happened to it
             if level not in ("filing", "official") and sum(x["about_attack"] for x in sources) < 2 and not single:
                 continue  # press only: at least two outlets must report an attack (not a product story naming the company)
             # headline: a report about the attack itself (not a patch advisory that names the company), from a
             # trusted source, naming the company early in the title
-            lead = sorted(sources, key=lambda x: (not x["about_attack"], x["tier"] > 1, x["country"] != home,
+            # a leak-site post leads only when no outlet reported the attack (it is the group's word)
+            lead = sorted(sources, key=lambda x: (not x["about_attack"], x["leak"], x["tier"] > 1, x["country"] != home,
                                                   _alias_pos(x["title"], ents[eid]), x["tier"]))
             en = [x for x in lead if x["language"] == "en"]
-            english = [x for x in en if x["about_attack"] and x["tier"] <= 1] or [x for x in en if x["about_attack"]] or \
+            english = [x for x in en if x["about_attack"] and x["tier"] <= 1 and not x["leak"]] or \
+                [x for x in en if x["about_attack"] and not x["leak"]] or \
+                [x for x in lead if x["about_attack"] and not x["leak"]][:1] or \
+                [x for x in en if x["about_attack"] and x["tier"] <= 1] or [x for x in en if x["about_attack"]] or \
                 [x for x in en if x["tier"] <= 1] or en or lead
             topics: dict[str, int] = {}
             for r in g:
@@ -680,6 +764,8 @@ def watch(c, p: dict) -> dict:
                 "first_seen": first["published_at"], "first_outlet": first["publisher"] or first["source_name"],
                 "last_seen": g[-1]["published_at"],
                 "topics": sorted(topics, key=lambda t: -topics[t]),
+                # ransomware groups named in its reports, most named first (a claim or attribution, not proof)
+                "actors": _actors_named(g),
                 "severity": max((r["severity"] for r in g), key=lambda v: sev_rank.get(v, 0)),
                 # one point per report (headline + link only), for the spread view
                 "timeline": [{"t": r["published_at"], "tier": TIER.get(r["kind"], 3), "url": r["url"], "title": r["title"][:180],
@@ -711,9 +797,11 @@ def watch(c, p: dict) -> dict:
                 cv["reports"] += i["reports"]
                 cv["local_reports"] += len(loc)
                 cv["outlets"] |= {r["publisher"] or r["source_name"] for r in loc}
+                cv.setdefault("actors", set()).update(a["id"] for a in i["actors"])
         covered = sorted(by_co.values(), key=lambda x: -x["local_reports"])
         for cv in covered:
             cv["outlets"] = sorted(cv["outlets"])[:4]
+            cv["actors"] = sorted(cv.get("actors", ()))
         incidents = [i for i in incidents if based(i)]
         for i in incidents:  # matched through an operating country, not the home country: say where
             home = i["entity"].get("country", "")
@@ -730,6 +818,9 @@ def watch(c, p: dict) -> dict:
     # company name or report headlines contain it (the same rule as the article search)
     q = (p.get("q") or "").strip()
     picked = company_of({"company": p.get("company")}) if p.get("company") else None
+    if p.get("actor"):  # the Group filter: incidents whose reports name that ransomware group
+        incidents = [i for i in incidents if any(a["id"] == p["actor"] for a in i["actors"])]
+        covered = [x for x in covered if p["actor"] in x.get("actors", ())]
     if picked:  # the Company filter
         incidents = [i for i in incidents if i["entity"]["id"] == picked]
         covered = [x for x in covered if x["entity"]["id"] == picked]
@@ -814,6 +905,7 @@ def meta(c, cfg: Config) -> dict:
         "languages": sorted(cfg.keywords),
         "kinds": ["gov", "cert", "news", "mainstream", "vendor", "community"],
         "intel": [{"id": k, "label": v} for k, v in INTEL.items()],
+        "actors": [{"id": a["id"], "name": a["name"]} for a in cfg.actors],  # ransomware groups, Group filter
         # only subregions with at least one source country; the dashboard filters by their member countries
         "subregions": [{"name": n, "countries": [x for x in cs if x in present]} for n, cs in SUBREGIONS.items()
                        if any(x in present for x in cs)],

@@ -151,3 +151,16 @@ hl = "en-PH"
 gl = "PH"
 focus = "Inquirer national desk cyber stories"
 verified = true
+
+# ---------- Ransomware leak-site claims against organisations here (issue #15) ----------
+[[source]]
+id = "ph-ransomwarelive"
+name = "ransomware.live leak-site claims (PH)"
+country = "PH"
+language = "en"
+priority = 2
+kind = "community"
+intel = "ransomware_intelligence"
+type = "ransomwarelive"
+url = "https://api.ransomware.live/v2/countryvictims/PH"
+focus = "Ransomware groups claiming victims in this country (unverified until confirmed)"

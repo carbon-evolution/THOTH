@@ -175,3 +175,16 @@ url = "https://amanz.my/feed/"
 filter = true
 focus = "Malay-language tech news, cyber stories by keyword"
 verified = true
+
+# ---------- Ransomware leak-site claims against organisations here (issue #15) ----------
+[[source]]
+id = "my-ransomwarelive"
+name = "ransomware.live leak-site claims (MY)"
+country = "MY"
+language = "en"
+priority = 2
+kind = "community"
+intel = "ransomware_intelligence"
+type = "ransomwarelive"
+url = "https://api.ransomware.live/v2/countryvictims/MY"
+focus = "Ransomware groups claiming victims in this country (unverified until confirmed)"

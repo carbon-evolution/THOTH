@@ -32,3 +32,16 @@ focus = "EconomyNext, Daily FT, Daily Mirror, Ada Derana, Sunday Times"
 every_hours = 6
 verified = true
 
+
+# ---------- Ransomware leak-site claims against organisations here (issue #15) ----------
+[[source]]
+id = "lk-ransomwarelive"
+name = "ransomware.live leak-site claims (LK)"
+country = "LK"
+language = "en"
+priority = 2
+kind = "community"
+intel = "ransomware_intelligence"
+type = "ransomwarelive"
+url = "https://api.ransomware.live/v2/countryvictims/LK"
+focus = "Ransomware groups claiming victims in this country (unverified until confirmed)"

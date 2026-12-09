@@ -35,6 +35,18 @@ type = "rss"
 url = "https://www.ransomware.live/rss.xml"
 focus = "Ransomware leak-site victims"
 
+[[source]]
+id = "int-ransomwarelive-api"
+name = "ransomware.live leak-site claims (worldwide)"
+country = "INT"
+language = "en"
+priority = 2
+kind = "community"
+intel = "ransomware_intelligence"
+type = "ransomwarelive"
+url = "https://api.ransomware.live/v2/recentvictims"
+focus = "Latest ransomware leak-site claims worldwide, filed under each victim's country (issue #15)"
+
 # --- Added 2026-12-03 from the source registry ---
 
 [[source]]

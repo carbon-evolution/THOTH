@@ -275,3 +275,16 @@ url = "https://www.cnbcindonesia.com/tech/rss"
 filter = true
 focus = "Business-news tech desk: bank, fintech and corporate breaches, filtered to cyber"
 verified = true
+
+# ---------- Ransomware leak-site claims against organisations here (issue #15) ----------
+[[source]]
+id = "id-ransomwarelive"
+name = "ransomware.live leak-site claims (ID)"
+country = "ID"
+language = "en"
+priority = 2
+kind = "community"
+intel = "ransomware_intelligence"
+type = "ransomwarelive"
+url = "https://api.ransomware.live/v2/countryvictims/ID"
+focus = "Ransomware groups claiming victims in this country (unverified until confirmed)"

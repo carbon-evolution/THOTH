@@ -361,3 +361,16 @@ gl = "KR"
 every_hours = 2
 focus = "Cyber incidents at major Korean companies (company is the victim), from any outlet Google News indexes in Korea"
 verified = true
+
+# ---------- Ransomware leak-site claims against organisations here (issue #15) ----------
+[[source]]
+id = "kr-ransomwarelive"
+name = "ransomware.live leak-site claims (KR)"
+country = "KR"
+language = "en"
+priority = 2
+kind = "community"
+intel = "ransomware_intelligence"
+type = "ransomwarelive"
+url = "https://api.ransomware.live/v2/countryvictims/KR"
+focus = "Ransomware groups claiming victims in this country (unverified until confirmed)"
