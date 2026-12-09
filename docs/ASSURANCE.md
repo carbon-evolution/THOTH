@@ -106,7 +106,7 @@ are not yet green.
 2. **No size limit on fetched bodies.** `HttpCache.get` calls `r.read()` and then `gzip.decompress` / `zlib.decompress`
    with no cap, and `dart.text_of` reads every ZIP member in full. A hostile source could exhaust the collector's 512 MB
    memory limit with a large or highly compressed response (CWE-400, CWE-409). The container limit contains the damage
-   to the collector, but the run fails. Tracked in #42.
+   to the collector, but the run fails. Tracked in [#43](https://github.com/carbon-evolution/THOTH/issues/43).
 3. **API query bounds.** `days` is any float and `offset` any non-negative integer. Huge values cause expensive or
    failing queries (a 500 instead of a 400). Caching in nginx and Redis softens this, but a cache-busting visitor
    can still load the database. Also tracked in [#43](https://github.com/carbon-evolution/THOTH/issues/43).
