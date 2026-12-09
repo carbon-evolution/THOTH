@@ -54,7 +54,7 @@ make logs S=collector
 | `migrate` | app image | One-shot: applies `migrations/*.sql`, syncs sources | exits 0 |
 | `collector` | app image | `cybernews scheduler`: daily at 00:00 UTC (+0–120 s jitter; `COLLECT_INTERVAL_MINUTES`), NVD enrichment, daily prune | Redis heartbeat < 3 min old |
 | `api` | app image | FastAPI on :8000 (internal) | `/healthz` |
-| `web` | nginx-unprivileged 1.30 + Alpine updates (`deploy/nginx/Dockerfile`) | Dashboard + reverse proxy, the only published port (127.0.0.1) | `/nginx-health` |
+| `web` | nginx-unprivileged 1.31 + Alpine updates (`deploy/nginx/Dockerfile`) | Dashboard + reverse proxy, the only published port (127.0.0.1) | `/nginx-health` |
 
 Optional profiles:
 
