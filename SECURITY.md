@@ -29,6 +29,14 @@ What to expect:
 
 Supported versions: the latest release and `main`.
 
+## Threat model and assurance case
+
+[docs/ASSURANCE.md](docs/ASSURANCE.md) lists the assets, actors, trust boundaries and entry points, the design
+principles applied, how common weaknesses (OWASP Top 10 / CWE) are countered, with links to the code, and the known
+gaps.
+
+Conduct reports can use the same private channel (see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)).
+
 ## Hardening already in place
 
 - PostgreSQL and Redis sit on an internal Docker network with no host ports.

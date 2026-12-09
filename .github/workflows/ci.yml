@@ -12,8 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Lint + unit tests (Dockerfile test stage)
-        run: docker build --target test -t cybernews:test .
+      - name: Lint + unit tests + statement coverage (Dockerfile test stage)
+        # --progress=plain keeps the pytest-cov report readable in the job log
+        run: docker build --progress=plain --target test -t cybernews:test .
 
   fuzz:
     # Atheris (coverage-guided) harnesses in fuzz/; atheris ships linux x86_64 wheels only, so it runs here and not in

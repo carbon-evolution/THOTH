@@ -1,6 +1,7 @@
 # Contributing to THOTH
 
-Thanks for helping. The most useful contributions are **new local-language sources**, **better keywords** and
+Thanks for helping. Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md), and
+[GOVERNANCE.md](GOVERNANCE.md) explains how decisions are made and how contributors become maintainers. The most useful contributions are **new local-language sources**, **better keywords** and
 **watchlist companies**, because they extend what THOTH can see. THOTH started with a focus on **APAC**, so sources,
 keywords and companies for **Europe, the Americas, Africa and the Middle East** are especially welcome. If you'd rather
 not edit TOML, open an issue with a list of sources (name, URL, language) or companies (name, local-script name,
@@ -66,7 +67,10 @@ When a harness finds a crash: fix the code, add the input to `fuzz/corpus/<targe
 
 ```bash
 make validate   # configs
-make test       # ruff + pytest (the same as CI)
+make test       # ruff + pytest with statement coverage (the same as CI)
 ```
+
+`make test` prints the statement coverage of `cybernews/` per file. No minimum is enforced yet, but new code should
+come with tests that keep the total from falling.
 
 Describe what you changed and why, and for new sources include the `make check` output. Never commit `.env` or API keys.
