@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Security
+
+* Article links must be absolute `http`/`https` URLs with a host. Anything else from a feed (`javascript:`, `data:`,
+  `vbscript:`, relative paths, mixed-case or control-character disguises) is dropped at ingest with a
+  `non-http(s) link, skipped` log line, and the dashboard renders any such stored link as plain text instead of an
+  `href` ([#42](https://github.com/carbon-evolution/THOTH/issues/42)). Before this change the CSP was the only defence.
+  To check rows stored earlier, run `SELECT id, source_id, url FROM articles WHERE url !~* '^https?://[^/]';` in
+  `make psql`; no migration is needed (the dashboard already renders them as text). On the maintainer's instance it
+  returned 0 of 45,514 rows.
+
 ## v1.0.0 — 2026-12-06
 
 First public release.

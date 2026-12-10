@@ -7,13 +7,14 @@ The run is derandomized (fixed seed) and bounded, so CI is deterministic and fas
 import re
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from urllib.parse import urlsplit
 from xml.sax.saxutils import escape
 
 import pytest
 from hypothesis import HealthCheck, example, given, settings
 from hypothesis import strategies as st
 
-from cybernews.classify import canonical_url, norm, story_key
+from cybernews.classify import canonical_url, norm, story_key, web_url
 from cybernews.fetchers.feed import clean, parse, parse_date
 
 settings.register_profile(
@@ -170,3 +171,46 @@ def test_canonical_url_same_article_same_key(url):
 def test_canonical_url_keeps_real_parameters():
     assert canonical_url("https://x.test/a?b=1&utm_source=x&c=2#t") == "https://x.test/a?b=1&c=2"
     assert canonical_url("https://x.test/a?utm_source=fb&id=3#top") == "https://x.test/a?id=3"
+
+
+# #42: link schemes. A browser strips leading C0 controls and spaces, and removes tabs and newlines anywhere, before it
+# reads the scheme; so "\x01 Java\tScript:..." is still javascript:. Build such disguises and check none gets through.
+BAD_SCHEMES = st.sampled_from(["javascript", "data", "vbscript", "file", "ftp", "blob", "about", "filesystem"])
+C0 = st.text(alphabet=[chr(c) for c in range(0x21)], max_size=3)
+HOSTS = st.from_regex(r"\A[a-z0-9]([a-z0-9-]{0,20}[a-z0-9])?(\.[a-z0-9]{1,10}){0,3}\Z")
+
+
+@st.composite
+def disguised(draw, scheme):
+    chars = [c.upper() if draw(st.booleans()) else c for c in scheme]  # mixed case
+    for _ in range(draw(st.integers(0, 2))):  # a tab or newline inside the scheme
+        chars.insert(draw(st.integers(0, len(chars))), draw(st.sampled_from(["\t", "\n", "\r"])))
+    return draw(C0) + "".join(chars) + ":" + draw(st.text(max_size=40))
+
+
+@given(BAD_SCHEMES.flatmap(disguised))
+@example("javascript:alert(1)")
+@example(" \x00JaVa\tScRiPt:alert(1)")
+@example("data:text/html,<script>alert(1)</script>")
+def test_web_url_rejects_non_http_schemes(url):
+    assert web_url(url) is None
+    assert web_url(canonical_url(url)) is None
+
+
+@given(st.text(max_size=200))
+@example("https://[::1/a")  # ValueError from urlsplit: rejected, not raised
+@example("HTTP://x.test/a")
+def test_web_url_accepts_only_absolute_http_links(url):
+    out = web_url(url)
+    if out is None:
+        return
+    parts = urlsplit(out)
+    assert parts.scheme in ("http", "https") and parts.hostname
+    assert not re.search(r"[\x00-\x1f\x7f]", out) and out == out.strip()
+    assert web_url(out) == out  # idempotent: stored links pass the check again
+
+
+@given(st.sampled_from(["http", "https", "HTTP", "Https"]), HOSTS, st.text(alphabet="abcXYZ019-_./?=&", max_size=30))
+def test_web_url_keeps_ordinary_links(scheme, host, path):
+    url = f"{scheme}://{host}/{path}"
+    assert web_url(url) == scheme.lower() + url[len(scheme):]

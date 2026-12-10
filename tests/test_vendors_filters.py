@@ -235,3 +235,38 @@ def test_leak_site_posts_and_listed_company_disclosures():
     m = EntityMatcher(watchlist())
     assert "ae-landmark-group" in m.find("Shukran members’ personal data accessed in data breach, but card details safe")
     assert "ae-landmark-group" not in m.find("Shukran! Thank you for reading")
+
+
+def test_store_skips_non_http_links():
+    # #42: a feed's <link>javascript:alert(1)</link> must never be stored (and so never reach an href)
+    from datetime import datetime, timedelta, timezone
+    from types import SimpleNamespace
+
+    from cybernews import collector
+
+    stored = []
+    now = datetime.now(timezone.utc)
+    src = SimpleNamespace(id="t", name="t", country="TW", region="APAC", language="en", kind="news",
+                          priority=2, needs_filter=False, type="rss")
+    urls = ["javascript:alert(1)", " JaVaScRiPt:alert(1)", "data:text/html,<script>alert(1)</script>",
+            "vbscript:msgbox(1)", "/relative/path", "HTTPS://x.test/ok?utm_source=a#top"]
+    items = [{"url": u, "title": "Company hit by ransomware", "summary": "", "published": now} for u in urls]
+    orig = collector.db.insert_article
+    collector.db.insert_article = lambda c, row, upgrade_int=False: stored.append(row["url"]) or True
+    orig_score = collector._score_row
+    collector._score_row = lambda *a: (1.0, "low")
+    try:
+        clf = SimpleNamespace(classify=lambda t, s: SimpleNamespace(relevant=True, categories=[], keywords=[], cves=[]))
+        ents = SimpleNamespace(find=lambda t, s: [], actors=SimpleNamespace(find=lambda t, s, c: []))
+        new, kept = collector._store(None, src, items, clf, ents, set(), {}, now - timedelta(days=1), now)
+    finally:
+        collector._score_row = orig_score
+        collector.db.insert_article = orig
+    assert stored == ["https://x.test/ok"] and (new, kept) == (1, 1)
+
+
+def test_rejected_link_log_shows_only_the_scheme():
+    from cybernews.collector import _scheme
+
+    assert _scheme("javascript:alert(document.cookie)") == "javascript:"
+    assert _scheme("/news/1") == "(relative)"

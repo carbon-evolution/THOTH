@@ -15,6 +15,7 @@ import hashlib
 import re
 import unicodedata
 from dataclasses import dataclass
+from urllib.parse import urlsplit
 
 CVE_RE = re.compile(r"\bCVE-(\d{4})-(\d{4,7})\b", re.I)
 # Categories that on their own are too generic to prove an article is about security.
@@ -237,3 +238,27 @@ def canonical_url(url: str) -> str:
     url = TRACKING.sub(r"\1", url.split("#", 1)[0].strip())
     url = re.sub(r"&{2,}", "&", re.sub(r"\?&+", "?", url))  # what a removed parameter leaves: "?&id=3", "a=1&&b=2"
     return re.sub(r"[?&\s]+$", "", url)
+
+
+WEB_SCHEMES = {"http", "https"}
+URL_CONTROL = re.compile(r"[\x00-\x1f\x7f]")  # C0 controls and DEL: browsers drop tabs/newlines inside a URL ("java\tscript:")
+
+
+def web_url(url: str) -> str | None:
+    """`url` if it is an absolute http(s) link with a host, with the scheme in lower case, else None (#42).
+
+    Feeds are untrusted: a `<link>javascript:alert(1)</link>`, `data:` or `vbscript:` link must never reach an href.
+    Leading and trailing spaces and C0 controls are stripped as a browser would; a control character left inside
+    (which browsers silently remove, so "java\nscript:" is "javascript:") rejects the link instead of being trusted.
+    """
+    u = url.strip("".join(map(chr, range(0x21))))
+    if not u or URL_CONTROL.search(u):
+        return None
+    try:
+        parts = urlsplit(u)
+        host = parts.hostname
+    except ValueError:  # e.g. an unbalanced "[" in the host
+        return None
+    if parts.scheme.lower() not in WEB_SCHEMES or not host:
+        return None
+    return parts.scheme.lower() + u[len(parts.scheme):]

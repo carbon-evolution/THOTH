@@ -1,6 +1,6 @@
 import unittest
 
-from cybernews.classify import Classifier, EntityMatcher, canonical_url, story_key
+from cybernews.classify import Classifier, EntityMatcher, canonical_url, story_key, web_url
 from cybernews.config import load
 
 
@@ -43,6 +43,26 @@ class ClassifierTest(unittest.TestCase):
     def test_url_and_story_helpers(self):
         self.assertEqual(canonical_url("https://x.tw/a?utm_source=fb&id=3#top"), "https://x.tw/a?id=3")
         self.assertEqual(story_key("駭客攻擊！醫院 當機"), story_key("駭客攻擊 醫院當機"))
+
+
+class WebUrlTest(unittest.TestCase):
+    """#42: only absolute http(s) links with a host are stored and become an href."""
+
+    def test_keeps_http_and_https(self):
+        self.assertEqual(web_url("https://x.tw/a?id=3"), "https://x.tw/a?id=3")
+        self.assertEqual(web_url("http://x.tw/"), "http://x.tw/")
+        self.assertEqual(web_url("  HTTPS://X.tw/A  "), "https://X.tw/A")  # scheme lower-cased, the rest kept
+        self.assertEqual(web_url("https://[2001:db8::1]:8443/a"), "https://[2001:db8::1]:8443/a")
+
+    def test_rejects_other_schemes_and_tricks(self):
+        for bad in ["javascript:alert(1)", "JaVaScRiPt:alert(1)", " javascript:alert(1)", "\x01javascript:alert(1)",
+                    "java\tscript:alert(1)", "java\nscript:alert(1)", "jav&#x09;ascript:alert(1)",
+                    "data:text/html;base64,PHNjcmlwdD4=", "vbscript:msgbox(1)", "file:///etc/passwd",
+                    "ftp://x.tw/a", "mailto:a@x.tw", "//x.tw/a", "/news/1", "news/1", "", "   ",
+                    "https:", "https://", "https:///a", "http:\\\\x.tw", "https://[::1/a", "https://x.tw/a\x00b",
+                    "https://x.tw/\x7f", "\u00a0javascript:alert(1)"]:
+            with self.subTest(url=bad):
+                self.assertIsNone(web_url(bad))
 
 
 if __name__ == "__main__":
