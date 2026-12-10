@@ -40,13 +40,13 @@ that hide inside common words (for example 台電 inside 一台電腦). Then `ma
 * Schema changes go in a new `migrations/NNNN_name.sql`; never edit an applied migration.
 * If you change `web/styles.css`, `web/app.js` or `web/viz3d.js`, bump the `?v=` tag in `web/index.html`.
 * Store only headline, snippet and link: never full article text.
-* Parsers of untrusted input (`cybernews/fetchers/feed.py`, `classify.story_key` / `canonical_url`) have Hypothesis
+* Parsers of untrusted input (`cybernews/fetchers/feed.py`, `classify.story_key` / `canonical_url` / `web_url`) have Hypothesis
   properties in `tests/test_fuzz.py`. When one finds a crash, fix the parser and pin the case with `@example`.
 
 ## Fuzzing (Atheris)
 
 `fuzz/fuzz_feed.py` (`feed.parse` on raw bytes, `parse_date`, `clean`) and `fuzz/fuzz_classify.py` (`norm`,
-`story_key`, `canonical_url`) are coverage-guided [Atheris](https://github.com/google/atheris) harnesses that assert the
+`story_key`, `canonical_url`, `web_url`) are coverage-guided [Atheris](https://github.com/google/atheris) harnesses that assert the
 same invariants as the Hypothesis properties. The CI `fuzz` job runs each for 45 s on every push and pull request and
 uploads any crashing input as the `fuzz-crashes` artifact. Seed inputs live in `fuzz/corpus/<target>/`.
 

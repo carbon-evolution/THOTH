@@ -29,6 +29,10 @@ const REGION_VIEW = { "": [95, 18], APAC: [118, 10], Europe: [10, 42], Americas:
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// #42: only an absolute http(s) link becomes an href. Anything else stored before the ingest check (javascript:, data:,
+// a relative path) renders as plain text: an <a> without href is not a link.
+const isWeb = (u) => { try { return ["http:", "https:"].includes(new URL(String(u ?? "")).protocol); } catch { return false; } };
+const href = (u) => (isWeb(u) ? `href="${esc(u)}"` : "");
 const fmt = (n) => Number(n || 0).toLocaleString();
 const TAU = Math.PI * 2, rad = (d) => (d * Math.PI) / 180;
 const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1003,22 +1007,22 @@ function incidentCard(i, n) {
     const t0 = Date.parse(i.first_seen), t1 = Math.max(Date.parse(i.last_seen), t0 + 3600e3);
     const dots = i.timeline.map((p) => `<i class="t${p.tier}" style="left:${(((Date.parse(p.t) - t0) / (t1 - t0)) * 100).toFixed(1)}%"></i>`).join("");
     const tiers = i.tiers.map((t) => `<div class="tier"><span class="tl">${esc(t.label)}</span><span class="ts">${t.sources.map((x) =>
-      `<a href="${esc(x.url)}" target="_blank" rel="noopener" lang="${esc(x.language)}" title="${esc(x.title)}${x.title_en ? ` (${esc(x.title_en)})` : ""}">${x.filing ? "📄 " : ""}${esc(x.outlet)}</a>`).join("")}${t.more ? `<span class="muted">+${t.more}</span>` : ""}</span></div>`).join("");
+      `<a ${href(x.url)} target="_blank" rel="noopener" lang="${esc(x.language)}" title="${esc(x.title)}${x.title_en ? ` (${esc(x.title_en)})` : ""}">${x.filing ? "📄 " : ""}${esc(x.outlet)}</a>`).join("")}${t.more ? `<span class="muted">+${t.more}</span>` : ""}</span></div>`).join("");
     const filing = i.tiers[0] && i.tiers[0].sources.find((x) => x.filing);
     const langs = i.languages.map((l) => { try { return LANG_NAME.of(l); } catch { return l; } });
     const alias = i.entity.aliases[0];
     return `<article class="incident lv-${esc(i.level)}" style="--i:${n}">
       <div class="top"><span class="co">${COUNTRY_FLAG[i.entity.country] || ""} ${esc(i.entity.name)}${i.entity.ticker ? ` <small>${esc(i.entity.ticker)}</small>` : ""}${i.entity.unwatched ? ` <small title="Not on the watchlist: shown because the company filed an incident">filing</small>` : ""}${i.entity.subregion || (i.entity.political_regions || []).length ? ` <small class="muted" title="${esc((i.entity.political_regions || []).join(" · "))}">${esc(i.entity.subregion || (i.entity.political_regions || []).join(" · "))}</small>` : ""}${(i.operates_in || []).length ? ` <small class="muted" title="Based in ${esc(ccName(i.entity.country))}; shown because it also operates here">operates in ${esc(i.operates_in.map(ccName).join(", "))}</small>` : ""}${i.entity.sanctions ? ` <span class="badge sanctions" title="Based in a country under broad US/EU sanctions programmes: screen before any business use">⚖ Sanctions screening</span>` : ""}</span>
         <span class="conf" title="How sure we are that this happened">${WATCH_LEVEL[i.level]} ${esc(i.confidence)}</span></div>
-      <h3><a href="${esc(i.headline_url)}" target="_blank" rel="noopener" lang="${esc(i.headline_language)}">${esc(i.headline)}</a> <span class="muted">${esc(i.headline_outlet)}</span>
+      <h3><a ${href(i.headline_url)} target="_blank" rel="noopener" lang="${esc(i.headline_language)}">${esc(i.headline)}</a> <span class="muted">${esc(i.headline_outlet)}</span>
         ${i.headline_language !== "en" ? trLink(i.headline, i.headline_language) : ""}</h3>
-      ${filing && filing.url !== i.headline_url ? `<p class="filing">📄 <a href="${esc(filing.url)}" target="_blank" rel="noopener" lang="${esc(filing.language)}">${esc(filing.title)}</a>
+      ${filing && filing.url !== i.headline_url ? `<p class="filing">📄 <a ${href(filing.url)} target="_blank" rel="noopener" lang="${esc(filing.language)}">${esc(filing.title)}</a>
         ${filing.language !== "en" ? `· ${trLink(filing.title, filing.language)}` : ""}</p>` : ""}
       <div class="stats">${plural(i.reports, "report")} · ${plural(i.outlets, "outlet")} · ${plural(i.languages.length, "language")} · ${plural(i.countries, "country").replace("countrys", "countries")}
         <span class="muted" title="${esc(langs.join(", "))}">· first: ${esc(i.first_outlet)}, ${when(i.first_seen)} · latest ${timeAgo(i.last_seen)}</span></div>
       <div class="spread" role="img" aria-label="Reports over time, coloured by source tier">${dots}</div>
       ${i.others && i.others.length ? `<p class="earlier"><span class="tl">Other incidents</span> ${i.others.slice(0, 4).map((e) =>
-        `<a href="${esc(e.headline_url)}" target="_blank" rel="noopener" title="${esc(e.headline)}">${new Date(e.first_seen).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} · ${plural(e.reports, "report")}</a>`).join("")}${i.others.length > 4 ? `<span class="muted">+${i.others.length - 4}</span>` : ""}</p>` : ""}
+        `<a ${href(e.headline_url)} target="_blank" rel="noopener" title="${esc(e.headline)}">${new Date(e.first_seen).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} · ${plural(e.reports, "report")}</a>`).join("")}${i.others.length > 4 ? `<span class="muted">+${i.others.length - 4}</span>` : ""}</p>` : ""}
       <div class="tiers">${tiers}</div>
       ${i.actors && i.actors.length ? `<div class="inc-actors" title="Ransomware groups named in its reports: a claim or attribution, not proof">🏴 ${i.actors.map((a) =>
         `<button type="button" data-actor="${esc(a.id)}">${esc(a.name)}</button>`).join("")}</div>` : ""}
@@ -1059,7 +1063,7 @@ function storyHtml(a) {
       ${a.copies > 1 ? `<span title="Same headline from other sources">+${a.copies - 1} similar</span>` : ""}
       <span class="actions"><a href="#" data-detail="${a.id}">Details</a>${translate}</span>
     </div>
-    <h3><a href="${esc(a.url)}" target="_blank" rel="noopener" lang="${esc(a.language)}">${esc(a.title)}</a></h3>
+    <h3><a ${href(a.url)} target="_blank" rel="noopener" lang="${esc(a.language)}">${esc(a.title)}</a></h3>
     ${a.title_en ? `<p><b>EN:</b> ${esc(a.title_en)}</p>` : a.summary ? `<p lang="${esc(a.language)}">${esc(a.summary)}</p>` : ""}
     <div class="tags">${cats}${cves}</div>
   </article>`;
@@ -1083,13 +1087,13 @@ async function openDetail(id) {
     <td class="num">${c.cvss_score != null ? `<span class="sev sev-${esc((c.severity || "").toLowerCase())}">${c.cvss_score}</span>` : "—"}</td>
     <td>${c.in_kev ? `<span class="badge kev">KEV${c.due_date ? ` · due ${esc(c.due_date)}` : ""}</span>` : ""}</td>
     <td class="muted">${esc((c.description || c.nvd_status || "").slice(0, 220))}</td></tr>`).join("");
-  const related = d.related.map((r) => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>
+  const related = d.related.map((r) => `<li><a ${href(r.url)} target="_blank" rel="noopener">${esc(r.title)}</a>
     <span class="muted">${COUNTRY_FLAG[r.country] || ""} ${esc(r.publisher || "")} · ${timeAgo(r.published_at)}</span></li>`).join("");
   $("#detail-body").innerHTML = `
     <div class="meta"><span class="sev sev-${esc(a.severity)}">${esc(a.severity)}</span>
       <span>${COUNTRY_FLAG[a.country] || ""} ${esc(a.publisher || a.source_name)}</span><span>${esc(a.published_at.slice(0, 16).replace("T", " "))} UTC</span>
       <span>score ${a.score}</span></div>
-    <h3 lang="${esc(a.language)}"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a></h3>
+    <h3 lang="${esc(a.language)}"><a ${href(a.url)} target="_blank" rel="noopener">${esc(a.title)}</a></h3>
     ${a.summary ? `<p lang="${esc(a.language)}">${esc(a.summary)}</p>` : ""}
     <div class="tags">${a.categories.map((c) => `<span class="badge" style="border-color:${topicColor(c)}">${esc(CAT_LABEL[c] || c)}</span>`).join("")}
       ${a.keywords.map((k) => `<span class="badge muted">${esc(k)}</span>`).join("")}</div>
@@ -1117,7 +1121,7 @@ async function renderGroups() {
       <div><div class="bar" style="width:${(100 * g.claims / max).toFixed(1)}%"></div>
         <span class="cnt">${fmt(g.claims)} claim${g.claims === 1 ? "" : "s"} · ${fmt(g.news)} news</span></div>
       <div class="cc" title="${esc(cc.map(([c, n]) => `${ccName(c)} ${n}`).join(", "))}">${cc.slice(0, 7).map(([c, n]) => `${COUNTRY_FLAG[c] || c}<small>${n}</small>`).join(" ") || '<span class="muted">—</span>'}</div>
-      <div class="vic">${g.victims.slice(0, 3).map((v) => `${COUNTRY_FLAG[v.country] || ""} <a href="${esc(v.url)}" target="_blank" rel="noopener" title="${esc(when(v.published_at))}">${esc(v.name)}</a>`).join(" · ")}</div>
+      <div class="vic">${g.victims.slice(0, 3).map((v) => `${COUNTRY_FLAG[v.country] || ""} <a ${href(v.url)} target="_blank" rel="noopener" title="${esc(when(v.published_at))}">${esc(v.name)}</a>`).join(" · ")}</div>
     </div>`;
   }).join("") : `<p class="muted">No ransomware group named in this range${filterPlace() ? ` for ${esc(filterPlace())}` : ""}.</p>`;
   drawGroupsView();
@@ -1279,7 +1283,7 @@ async function init() {
       tipRow("Confidence", esc(inc.confidence)) + tipRow("Spread", `${fmt(inc.reports)} reports · ${fmt(inc.outlets)} outlets · ${inc.languages.length} languages`) +
       `<div class="muted">Click to show the incident</div>`),
     leave: hideTip,
-    open: (p) => { hideTip(); window.open(p.url, "_blank", "noopener"); },
+    open: (p) => { hideTip(); if (isWeb(p.url)) window.open(p.url, "_blank", "noopener"); },
     select: (n) => showIncident(n),
   });
   document.querySelectorAll("#watch-view button").forEach((b) => {

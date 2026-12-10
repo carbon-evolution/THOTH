@@ -26,7 +26,7 @@ from datetime import datetime, timedelta, timezone
 import psycopg
 
 from . import cache, db, nvd
-from .classify import ActorMatcher, Classifier, EntityMatcher, canonical_url, severity, story_key
+from .classify import ActorMatcher, Classifier, EntityMatcher, canonical_url, severity, story_key, web_url
 from .config import REGIONS, Config, Source
 from .fetchers import FETCHERS, feed, gnews, kev, mops
 
@@ -137,6 +137,12 @@ def _rescore(c, clf: Classifier, cfg: Config, where: str = "TRUE", args=(), drop
 
 
 # ---------- one collection run ----------
+def _scheme(url: str) -> str:
+    """What a rejected link starts with, for the log line (never the whole link: it is untrusted text)."""
+    head = url.strip()[:16]
+    return head.split(":", 1)[0].lower()[:12] + ":" if ":" in head else "(relative)"
+
+
 def _store(c, source: Source, items: list[dict], clf: Classifier, ents: EntityMatcher, kev_set: set, cvss: dict,
            cutoff: datetime, started: datetime) -> tuple[int, int]:
     """Classify, score and insert fetched items (headline + snippet + link only). Returns (new, kept)."""
@@ -148,7 +154,10 @@ def _store(c, source: Source, items: list[dict], clf: Classifier, ents: EntityMa
         pub = it["published"] or started
         if pub < cutoff:
             continue
-        url = canonical_url(it["url"])
+        url = web_url(canonical_url(it["url"]))
+        if url is None:  # javascript:, data:, a relative path...: never stored, never an href (#42)
+            log.warning("non-http(s) link, skipped", extra={"source": source.id, "scheme": _scheme(it["url"])})
+            continue
         if len(url.encode()) > MAX_URL_BYTES:  # the unique url index cannot hold it (btree row limit ~2.7 kB)
             log.warning("url too long, skipped", extra={"source": source.id, "bytes": len(url.encode())})
             continue
