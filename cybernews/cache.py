@@ -13,7 +13,6 @@ Keys: cn:http:body:<sha1>, cn:http:meta:<sha1>, cn:http:fresh:<sha1>, cn:host:<h
 from __future__ import annotations
 
 import functools
-import gzip
 import hashlib
 import json
 import os
@@ -36,6 +35,57 @@ _client: redis.Redis | None = None
 STALE_KEEP = 7 * 86400  # keep bodies a week for conditional requests
 RETRY_STATUS = {429, 500, 502, 503, 504}
 MAX_ATTEMPTS = 3
+# Untrusted responses are bounded (#43): the largest real body (KEV, ransomware.live) is a few MB, and up to
+# max_workers fetches run at once inside the collector's 512 MB.
+MAX_BODY_BYTES = 20 * 1024 * 1024     # bytes read from the socket
+MAX_DECODED_BYTES = 20 * 1024 * 1024  # after gzip / deflate: a compression bomb stops here
+READ_CHUNK = 64 * 1024
+READ_DEADLINE_FACTOR = 6  # a whole body must arrive within 6x the socket timeout (a slow drip can't hold a worker)
+
+
+class BodyTooLarge(Exception):
+    """A response, or its decompressed form, is over the cap. Fails that source only; the message names the host
+    and the limit, never the URL (query strings can hold API keys)."""
+
+
+def read_body(r, host: str, limit: int = MAX_BODY_BYTES, deadline: float | None = None) -> bytes:
+    """Read a response in chunks, stopping as soon as it is over `limit` bytes or past `deadline` (time.monotonic)."""
+    declared = (r.headers.get("Content-Length") or "").strip()
+    if declared.isdigit() and int(declared) > limit:
+        raise BodyTooLarge(f"response from {host} declares {int(declared)} bytes, over the {limit}-byte limit")
+    buf = bytearray()
+    while chunk := r.read(READ_CHUNK):
+        buf += chunk
+        if len(buf) > limit:
+            raise BodyTooLarge(f"response from {host} is over the {limit}-byte limit")
+        if deadline is not None and time.monotonic() > deadline:
+            raise TimeoutError(f"response from {host} took too long to arrive ({len(buf)} bytes so far)")
+    return bytes(buf)
+
+
+def decode_body(raw: bytes, encoding: str, host: str, limit: int = MAX_DECODED_BYTES) -> bytes:
+    """Undo Content-Encoding gzip / deflate, stopping at `limit` output bytes. Like gzip.decompress, a gzip body may
+    hold several members; a truncated stream is an error, as before."""
+    enc = (encoding or "").strip().lower()
+    if enc in ("gzip", "x-gzip"):
+        wbits = 16 + zlib.MAX_WBITS
+    elif enc == "deflate":
+        wbits = zlib.MAX_WBITS
+    else:
+        return raw
+    if not raw:
+        return raw  # an empty body labelled gzip (as gzip.decompress(b"") allowed)
+    out, data = bytearray(), raw
+    while True:
+        d = zlib.decompressobj(wbits)
+        out += d.decompress(data, limit + 1 - len(out))
+        if len(out) > limit or d.unconsumed_tail:
+            raise BodyTooLarge(f"response from {host} decompresses to over the {limit}-byte limit")
+        if not d.eof:
+            raise EOFError(f"compressed response from {host} ended before the end of the stream")
+        data = d.unused_data
+        if wbits == zlib.MAX_WBITS or not data:
+            return bytes(out)
 
 
 def backoff_delay(attempt: int, retry_after: str | None = None, base: float = 2.0, cap: float = 60.0) -> float:
@@ -142,18 +192,20 @@ class HttpCache:
                 time.sleep(backoff_delay(attempt))
         raise RuntimeError("unreachable")
 
+    def _read(self, r, req: urllib.request.Request, timeout: float | None) -> bytes:
+        """The decoded body, capped in size (raw and decompressed) and in total time."""
+        host = urlsplit(req.full_url).hostname or "?"
+        deadline = time.monotonic() + READ_DEADLINE_FACTOR * (timeout or self.timeout)
+        raw = read_body(r, host, MAX_BODY_BYTES, deadline)
+        return decode_body(raw, r.headers.get("Content-Encoding", ""), host, MAX_DECODED_BYTES)
+
     def post_json(self, url: str, payload: dict, timeout: float | None = None) -> Response:
         """POST a JSON body (never cached; same per-host pacing and retries as `get`)."""
         req = urllib.request.Request(url, data=json.dumps(payload).encode(), method="POST", headers={
             "User-Agent": self.ua, "Content-Type": "application/json", "Accept": "application/json",
             "Accept-Encoding": "gzip, deflate"})
         with self._open(req, timeout or self.timeout) as r:
-            raw = r.read()
-            enc = r.headers.get("Content-Encoding", "")
-            if enc == "gzip":
-                raw = gzip.decompress(raw)
-            elif enc == "deflate":
-                raw = zlib.decompress(raw)
+            raw = self._read(r, req, timeout)
             self._local.last = Response(url, r.status, raw, False, r.headers.get("Content-Type", ""))
         return self._local.last
 
@@ -183,12 +235,7 @@ class HttpCache:
 
         try:
             with self._open(req, timeout or self.timeout) as r:
-                raw = r.read()
-                enc = r.headers.get("Content-Encoding", "")
-                if enc == "gzip":
-                    raw = gzip.decompress(raw)
-                elif enc == "deflate":
-                    raw = zlib.decompress(raw)
+                raw = self._read(r, req, timeout)
                 status, headers = r.status, r.headers
         except urllib.error.HTTPError as e:
             if e.code == 304 and have_body:

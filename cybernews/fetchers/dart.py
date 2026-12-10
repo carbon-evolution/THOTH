@@ -23,6 +23,14 @@ RETAIN = 14 * 86400
 CYBER = re.compile(r"해킹|사이버\s?(공격|침해|보안\s?사고)|침해\s?사고|개인정보\s?(유출|침해)|정보\s?유출|고객\s?정보\s?유출|"
                    r"랜섬웨어|악성\s?코드|디도스|DDoS|보안\s?사고|무단\s?접근|해커")
 MATTERS = re.compile(r"기타경영사항|주요경영사항")
+# A filing document is a few hundred kB of XML. Members are checked against these caps before they are read (#43).
+MAX_MEMBERS = 50
+MAX_MEMBER_BYTES = 10 * 1024 * 1024
+MAX_DOCUMENT_BYTES = 20 * 1024 * 1024
+
+
+class DocumentTooLarge(Exception):
+    """A DART document ZIP is over the member-count or size caps (a compression bomb, or not a filing)."""
 
 
 def _key() -> str:
@@ -41,7 +49,24 @@ def text_of(zipped: bytes) -> str | None:
     if zipped[:2] != b"PK":
         return None
     zf = zipfile.ZipFile(io.BytesIO(zipped))
-    raw = " ".join(zf.read(n).decode("utf-8", "ignore") for n in zf.namelist())
+    members = [i for i in zf.infolist() if not i.is_dir()]
+    if len(members) > MAX_MEMBERS:
+        raise DocumentTooLarge(f"DART document has {len(members)} files, over the limit of {MAX_MEMBERS}")
+    declared = 0
+    for info in members:
+        declared += info.file_size
+        if info.file_size > MAX_MEMBER_BYTES or declared > MAX_DOCUMENT_BYTES:
+            raise DocumentTooLarge(f"DART document is over the size limit ({MAX_MEMBER_BYTES} bytes a file, "
+                                   f"{MAX_DOCUMENT_BYTES} in all)")
+    parts = []
+    for info in members:
+        # the header's file_size is the attacker's word: read at most one byte past it, so a lie can't inflate more
+        with zf.open(info) as f:
+            data = f.read(info.file_size + 1)
+        if len(data) > info.file_size:
+            raise DocumentTooLarge("DART document file is larger than its ZIP header says")
+        parts.append(data.decode("utf-8", "ignore"))
+    raw = " ".join(parts)
     raw = re.sub(r"<style.*?</style>", " ", raw, flags=re.S | re.I)
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw)).strip()
 

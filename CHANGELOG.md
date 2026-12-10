@@ -11,6 +11,12 @@
   To check rows stored earlier, run `SELECT id, source_id, url FROM articles WHERE url !~* '^https?://[^/]';` in
   `make psql`; no migration is needed (the dashboard already renders them as text). On the maintainer's instance it
   returned 0 of 45,514 rows.
+* Fetched bodies are capped (#43): responses are read in chunks and refused past 20 MB, or within 6× the socket
+  timeout in total, and gzip/deflate output stops at 20 MB, so an oversized response or a compression bomb fails only
+  that source with a clear error that names the host. DART document ZIPs are checked for member count and size before
+  they are read ([#43](https://github.com/carbon-evolution/THOTH/issues/43)).
+* The API answers 400 instead of running an expensive query or failing with a 500 when `days` isn't a finite number
+  in (0, 365] or `offset` is outside 0–100,000 ([#43](https://github.com/carbon-evolution/THOTH/issues/43)).
 
 ## v1.0.0 — 2026-12-06
 

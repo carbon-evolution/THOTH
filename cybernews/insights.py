@@ -5,6 +5,7 @@ days, country, region, category, kind, language, priority, source, q, cve.
 """
 from __future__ import annotations
 
+import math
 import os
 import re
 import unicodedata
@@ -59,7 +60,7 @@ def company_of(p: dict) -> str | None:
 def companies(c, p: dict) -> dict:
     """Every watched company, for the Company filter's type-ahead (id, name, country, sector, ticker, a few aliases),
     with how many CVEs in the range are linked to it (its own products, vendors.toml) or named in its reports."""
-    days = float(p.get("days") or 30)
+    days = days_of(p, 30)
     window = c.execute("""SELECT x.cve, array_agg(DISTINCT e) FILTER (WHERE e IS NOT NULL) AS ents,
                                  (array_agg(a.title ORDER BY a.score DESC, a.published_at DESC))[1:5] AS titles
                           FROM articles a CROSS JOIN unnest(a.cves) AS x(cve) LEFT JOIN unnest(a.entities) AS e ON true
@@ -98,13 +99,32 @@ def in_place(e: dict, countries=(), regions=()) -> bool:
         (not regions or any(REGIONS.get(c) in regions for c in cs))
 
 
+MAX_DAYS = 365  # settings.toml retention_days: nothing older is stored
+MAX_OFFSET = 100_000  # deep enough for a year of articles; deeper pages are a scan, not a dashboard view
+
+
+def days_of(p: dict, default: float) -> float:
+    """The `days` window from the query, checked (#43): a finite number with 0 < days <= MAX_DAYS. Anything else is a
+    ValueError, which the API answers with 400 (it used to reach Postgres as an interval and fail with a 500)."""
+    raw = p.get("days")
+    if raw in (None, "", 0):
+        return float(default)
+    try:
+        days = float(raw)
+    except (TypeError, ValueError):
+        raise ValueError("days must be a number") from None
+    if not (math.isfinite(days) and 0 < days <= MAX_DAYS):
+        raise ValueError(f"days must be more than 0 and at most {MAX_DAYS}")
+    return days
+
+
 def _filters(p: dict, days_offset: float = 0, companies: bool = False) -> tuple[str, list]:
     """WHERE clause shared by every endpoint. days_offset shifts the window back (comparisons).
 
     The country / region filter matches the outlet's country. companies=True (the sections that list or count news)
     also keeps articles about watched companies based there, wherever the outlet is (Reuters on Asahi). Maps and
     per-country breakdowns leave it off, so foreign outlets do not appear on them."""
-    days = float(p.get("days") or 7)
+    days = days_of(p, 7)
     where = ["a.published_at >= now() - make_interval(secs => %s)",
              "a.published_at <  now() - make_interval(secs => %s)"]
     args: list = [(days + days_offset) * 86400, days_offset * 86400]
@@ -203,7 +223,9 @@ def cve_details(c, cves: list[str], titles: dict[str, list[str]] | None = None) 
 def articles(c, p: dict) -> dict:
     where, args = _filters(p, companies=True)
     limit = max(1, min(int(p.get("limit", 50)), 500))
-    offset = max(0, int(p.get("offset", 0)))
+    offset = int(p.get("offset", 0))
+    if not 0 <= offset <= MAX_OFFSET:
+        raise ValueError(f"offset must be between 0 and {MAX_OFFSET}")
     order = "a.score DESC, a.published_at DESC" if p.get("sort") == "score" else "a.published_at DESC"
     total = c.execute(f"SELECT count(*) AS n FROM articles a WHERE {where}", args).fetchone()["n"]
     rows = c.execute(
@@ -244,7 +266,7 @@ def _via_company(p: dict):
 
 def overview(c, p: dict) -> dict:
     where, args = _filters(p, companies=True)
-    pwhere, pargs = _filters(p, days_offset=float(p.get("days") or 7), companies=True)
+    pwhere, pargs = _filters(p, days_offset=days_of(p, 7), companies=True)
     cur = c.execute(
         f"""SELECT count(*) AS articles,
                    count(*) FILTER (WHERE a.score >= 8) AS high_priority,
@@ -379,7 +401,7 @@ def cves(c, p: dict) -> dict:
 def keywords(c, p: dict) -> dict:
     """Top keywords in this window vs the previous window of equal length."""
     where, args = _filters(p, companies=True)
-    pwhere, pargs = _filters(p, days_offset=float(p.get("days") or 7), companies=True)
+    pwhere, pargs = _filters(p, days_offset=days_of(p, 7), companies=True)
     cur = c.execute(f"""SELECT kw, count(*) AS n FROM articles a, unnest(a.keywords) kw
                         WHERE {where} GROUP BY kw ORDER BY n DESC, kw LIMIT 30""", args).fetchall()
     prev = {r["kw"]: r["n"] for r in c.execute(
@@ -392,7 +414,7 @@ def pulse(c, p: dict) -> dict:
     """Data for the live views: volume per time bucket, severity per topic and per country, and
     links between countries that report the same CVE or the same story (drawn as arcs on the globe)."""
     where, args = _filters(p)
-    days = float(p.get("days") or 7)
+    days = days_of(p, 7)
     minutes = 15 if days <= 1 else 60 if days <= 7 else 240 if days <= 30 else 720
     buckets = c.execute(
         f"""SELECT date_bin(make_interval(mins => %s), a.published_at, TIMESTAMPTZ '2000-01-01 00:00+00') AS t,
@@ -431,7 +453,7 @@ def sources(c, p: dict) -> dict:
                       WHERE published_at >= now() - make_interval(secs => %s) GROUP BY source_id) n ON n.source_id = s.id
            WHERE (%s::text[] IS NULL OR s.country = ANY(%s)) AND (%s::text[] IS NULL OR s.region = ANY(%s))
            ORDER BY s.country, s.priority, s.name""",
-        [float(p.get("days") or 7) * 86400, cc := (_list(p["country"]) if p.get("country") else None), cc,
+        [days_of(p, 7) * 86400, cc := (_list(p["country"]) if p.get("country") else None), cc,
          rg := (_list(p["region"]) if p.get("region") else None), rg]).fetchall()
     return {"rows": rows}
 
@@ -629,7 +651,7 @@ def actors(c, p: dict) -> dict:
     incidents = {"confirmed": sum(i["level"] in VERIFIED for i in inc),
                  "claimed": sum(i["level"] == "claimed" for i in inc),
                  "reported": sum(i["level"] in ("reported", "corroborated") for i in inc)}
-    return {"days": float(p.get("days") or 7), "claims": claims, "news": news, "groups": groups, "incidents": incidents,
+    return {"days": days_of(p, 7), "claims": claims, "news": news, "groups": groups, "incidents": incidents,
             "unlisted": [{"name": k, "claims": v} for k, v in sorted(unlisted.items(), key=lambda kv: -kv[1])[:12]],
             "all": [{"id": a["id"], "name": a["name"]} for a in actor_list()],
             # victim countries' regions and names, for the 3D view (countries grouped by region)
@@ -639,7 +661,7 @@ def actors(c, p: dict) -> dict:
 
 def watch(c, p: dict) -> dict:
     """Security incidents at watched companies: reports grouped per company and time, confidence, trusted sources."""
-    days = max(float(p.get("days") or 7), 14)
+    days = max(days_of(p, 7), 14)
     ents = {e["id"]: e for e in watchlist()}
     rows = c.execute(
         """SELECT a.id, a.url, a.title, a.title_en, a.publisher, a.country, a.region, a.language, a.kind, a.priority, a.score,

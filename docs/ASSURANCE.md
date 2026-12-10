@@ -82,7 +82,7 @@ maintainer-reviewed and treated as trusted.
 
 | Weakness | Countermeasure | Where |
 |---|---|---|
-| **SQL injection** (CWE-89, OWASP A03) | All values are bound parameters (`%s`). The f-strings only splice in column names and `WHERE` fragments written in the code. `sort` picks one of two fixed `ORDER BY` strings. `limit` and `offset` go through `int()`, and `limit` is clamped to 1–500. `q` either escapes `\`, `%` and `_` before `ILIKE`, or, when it is a 2–5 character `[A-Z0-9&]` acronym, becomes a word-bounded regex built from those characters only. | [insights.py](../cybernews/insights.py) `_filters`, `articles`, `_search_pattern` |
+| **SQL injection** (CWE-89, OWASP A03) | All values are bound parameters (`%s`). The f-strings only splice in column names and `WHERE` fragments written in the code. `sort` picks one of two fixed `ORDER BY` strings. `limit` and `offset` go through `int()`, `limit` is clamped to 1–500, and an `offset` outside 0–100,000 or a `days` that isn't a finite number in (0, 365] is answered with 400 (`days_of`). `q` either escapes `\`, `%` and `_` before `ILIKE`, or, when it is a 2–5 character `[A-Z0-9&]` acronym, becomes a word-bounded regex built from those characters only. | [insights.py](../cybernews/insights.py) `_filters`, `days_of`, `articles`, `_search_pattern` |
 | **Cross-site scripting** (CWE-79, A03) | The dashboard escapes every interpolated value with `esc()` before `innerHTML`, or uses `textContent`. Article links are checked twice: `classify.web_url` drops any link that isn't an absolute `http`/`https` URL with a host before it is stored (`javascript:`, `data:`, `vbscript:`, relative paths, mixed case and control-character disguises such as `java\tscript:`), and `app.js` only turns an `http:`/`https:` URL into an `href` (`isWeb` / `href`), rendering anything else as plain text. Hypothesis and Atheris check the scheme rule. CSP `script-src 'self'` with no `unsafe-inline` blocks injected and `javascript:` script, plus `frame-ancestors 'none'` and `base-uri 'none'`. | [classify.py](../cybernews/classify.py) `web_url`; [collector.py](../cybernews/collector.py) `_store`; [web/app.js](../web/app.js) `esc`, `href`; [security-headers.inc](../deploy/nginx/security-headers.inc) |
 | **XML attacks** (CWE-611 XXE, CWE-776 entity expansion) | `xml.etree.ElementTree` never resolves external entities. The bundled expat (2.9.0 in the image) has billion-laughs protection. Atheris and Hypothesis fuzz `feed.parse` on raw bytes. | [feed.py](../cybernews/fetchers/feed.py); [fuzz/fuzz_feed.py](../fuzz/fuzz_feed.py); [tests/test_fuzz.py](../tests/test_fuzz.py) |
 | **Parser crashes / ReDoS** (CWE-20, CWE-1333) | Parsers of untrusted input carry Hypothesis properties and Atheris harnesses in CI. Crashers are pinned as `@example`. A failing source is recorded per source and doesn't stop the run. | [tests/test_fuzz.py](../tests/test_fuzz.py); [fuzz/](../fuzz/); `_fetch_one` in [collector.py](../cybernews/collector.py) |
@@ -92,6 +92,7 @@ maintainer-reviewed and treated as trusted.
 | **Vulnerable components** (A06) | Hash-pinned locks (`pip-compile --generate-hashes`, `--require-hashes` installs). The Python and nginx base images are pinned by digest. Every CI action is pinned by commit SHA. Dependabot covers pip, Docker, docker-compose and Actions. CodeQL and Scorecard run on the repository. | [requirements.txt](../requirements.txt); [Dockerfile](../Dockerfile); [ci.yml](../.github/workflows/ci.yml); [dependabot.yml](../.github/dependabot.yml) |
 | **Integrity of data in transit** (A08) | Certificate verification stays on (`ssl.create_default_context`). Extra roots are only vetted intermediates committed in `config/ca/`. | [cache.py](../cybernews/cache.py) `tls_context` |
 | **Content and legal risk** (R5) | Snippets are capped at 600 characters (`clean`). DART snippets are 360 characters. Leak-site entries are labelled "Unverified claim", and their link is only kept if it points to `https://www.ransomware.live/`. | [feed.py](../cybernews/fetchers/feed.py) `clean`; [dart.py](../cybernews/fetchers/dart.py); [ransomwarelive.py](../cybernews/fetchers/ransomwarelive.py) |
+| **Resource exhaustion** (CWE-400, CWE-409) | Bodies are read in 64 kB chunks and refused past 20 MB (a larger `Content-Length` fails before any read), within a total deadline of 6× the socket timeout. gzip and deflate are undone with `zlib.decompressobj(max_length)` and stop at 20 MB of output, so a compression bomb fails only that source with an error that names the host, never the URL. DART ZIPs are checked against the member count (50), each `ZipInfo.file_size` (10 MB) and the total (20 MB) before reading, and no member is read past its declared size. API `days` and `offset` are bounded (above). Unit tests and Hypothesis properties use oversize bodies and gzip, deflate and ZIP bombs. | [cache.py](../cybernews/cache.py) `read_body`, `decode_body`; [dart.py](../cybernews/fetchers/dart.py) `text_of`; [tests/test_limits.py](../tests/test_limits.py) |
 | **Abusing sources** (R7) | Per-host delays, shared through Redis across processes; ETag and Last-Modified conditional requests; at most 3 attempts with exponential back-off and jitter that honours `Retry-After`. | [cache.py](../cybernews/cache.py) `backoff_delay`, `_open`, `get` |
 
 ## 5. Known gaps and residual risks
@@ -99,27 +100,20 @@ maintainer-reviewed and treated as trusted.
 These are real, and they are why parts of the OpenSSF silver table in the [README](../README.md#openssf-best-practices)
 are not yet green.
 
-1. **No size limit on fetched bodies.** `HttpCache.get` calls `r.read()` and then `gzip.decompress` / `zlib.decompress`
-   with no cap, and `dart.text_of` reads every ZIP member in full. A hostile source could exhaust the collector's 512 MB
-   memory limit with a large or highly compressed response (CWE-400, CWE-409). The container limit contains the damage
-   to the collector, but the run fails. Tracked in [#43](https://github.com/carbon-evolution/THOTH/issues/43).
-2. **API query bounds.** `days` is any float and `offset` any non-negative integer. Huge values cause expensive or
-   failing queries (a 500 instead of a 400). Caching in nginx and Redis softens this, but a cache-busting visitor
-   can still load the database. Also tracked in [#43](https://github.com/carbon-evolution/THOTH/issues/43).
-3. **No authentication of its own.** The dashboard relies on binding to localhost. `make public` puts it on the
+1. **No authentication of its own.** The dashboard relies on binding to localhost. `make public` puts it on the
    internet with HTTPS but no login, and [SECURITY.md](../SECURITY.md) asks the operator to add one. Grafana falls back
    to `admin` / `change-me` when `GRAFANA_ADMIN_PASSWORD` is unset (localhost-bound, `monitoring` profile only).
-4. **One database role.** The API connects as the same Postgres owner role that runs migrations. The API is read-only
+2. **One database role.** The API connects as the same Postgres owner role that runs migrations. The API is read-only
    in code, not in the database. A read-only role for the API would turn R2 into a database-enforced guarantee.
-5. **Service images pinned by tag, not digest.** `postgres:17-alpine`, `redis:8.8-alpine`, Prometheus, Grafana and Caddy
+3. **Service images pinned by tag, not digest.** `postgres:17-alpine`, `redis:8.8-alpine`, Prometheus, Grafana and Caddy
    in [docker-compose.yml](../docker-compose.yml) use tags; Dependabot watches them, but a retagged image would be
    pulled unseen.
-6. **`/readyz` error text.** On failure it returns the exception message, which can include host names. It is
+4. **`/readyz` error text.** On failure it returns the exception message, which can include host names. It is
    reachable only from private ranges.
-7. **`style-src 'unsafe-inline'`** is allowed for chart colour attributes. It allows CSS injection but not script.
-8. **Test coverage is 44% of statements** (measured by `pytest-cov` in the Dockerfile `test` stage). The API handlers,
+5. **`style-src 'unsafe-inline'`** is allowed for chart colour attributes. It allows CSS injection but not script.
+6. **Test coverage is 50% of statements** (measured by `pytest-cov` in the Dockerfile `test` stage). The API handlers,
    the CLI and most database code are only exercised by the end-to-end smoke test, not by unit tests.
-9. **Bus factor 1** (see [GOVERNANCE.md](../GOVERNANCE.md)): no second reviewer, and no independent security review yet.
+7. **Bus factor 1** (see [GOVERNANCE.md](../GOVERNANCE.md)): no second reviewer, and no independent security review yet.
 
 ## 6. Keeping this current
 
