@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Sources
+
+* Singapore coverage gaps found while checking the Changi Airport Group breach ([#52](https://github.com/carbon-evolution/THOTH/issues/52)):
+  new `sg-cna-singapore` (CNA's Singapore desk; the general CNA search hit Google News' 100-item cap) and
+  `sg-corp-infra` (Changi Airport, SATS, PSA, SP Group, SMRT, SBS Transit, SingPost, ST Engineering, NCS);
+  `sg-pdpc` now searches news about PDPC decisions (`site:pdpc.gov.sg` returned nothing since April);
+  `sg-mothership` disabled (one stale item per run, and its `/feed/` is a sitemap). Simplified Chinese keywords gain
+  Singapore / Hong Kong wording (资料外泄, 资料被窃, 网安事故…), so Zaobao's 护照资料被窃 headline is no longer dropped.
+
 ### Security
 
 * Article links must be absolute `http`/`https` URLs with a host. Anything else from a feed (`javascript:`, `data:`,
