@@ -43,6 +43,8 @@ def main(argv=None) -> int:
     bf.add_argument("--country")
     bf.add_argument("--only")
     bf.add_argument("--delay", type=float, default=6.0, help="seconds between Google News requests (min 4)")
+    bf.add_argument("--range", action="append", metavar="FROM:TO",
+                    help="only these dates, e.g. 2026-12-03:2026-12-07 (repeatable; replaces --days)")
     for name in ("scheduler", "reclassify", "prune", "stats"):
         sub.add_parser(name)
     ex = sub.add_parser("export")
@@ -102,7 +104,8 @@ def _run(args, cfg) -> int:
     elif args.cmd == "backfill":
         t = collector.backfill(cfg, days=args.days, window_days=args.window,
                                countries=args.country.split(",") if args.country else None,
-                               only=args.only.split(",") if args.only else None, delay=max(4.0, args.delay))
+                               only=args.only.split(",") if args.only else None, delay=max(4.0, args.delay),
+                               ranges=[collector.parse_range(r) for r in args.range] if args.range else None)
         print(json.dumps(t, indent=2))
     elif args.cmd == "collect":
         with collector.run_lock() as got:

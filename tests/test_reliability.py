@@ -92,3 +92,22 @@ def test_every_source_country_has_a_name_and_region():
     from cybernews.countries import COUNTRY_NAMES, REGIONS
     for s in config.load_sources([]):
         assert s.country in REGIONS and s.country in COUNTRY_NAMES, s.id
+
+
+def test_backfill_explicit_ranges_replace_days_back():
+    from datetime import date
+
+    import pytest
+
+    from cybernews.collector import backfill_windows, parse_range
+    assert parse_range("2026-12-03:2026-12-07") == (date(2026, 12, 3), date(2026, 12, 7))
+    with pytest.raises(ValueError):
+        parse_range("2026-12-07:2026-12-03")
+    with pytest.raises(ValueError):
+        parse_range("2026-12-03")
+    today = date(2026, 12, 16)
+    # Google's after:/before: are exclusive: widen each range by a day on both sides, oldest first
+    got = backfill_windows(today, 90, 30, [parse_range("2026-12-11:2026-12-16"), parse_range("2026-12-03:2026-12-07")])
+    assert got == [(date(2026, 12, 2), date(2026, 12, 8)), (date(2026, 12, 10), date(2026, 12, 17))]
+    # without ranges: unchanged days-back windows ending tomorrow
+    assert backfill_windows(today, 10, 30) == [(date(2026, 12, 7), date(2026, 12, 17))]
