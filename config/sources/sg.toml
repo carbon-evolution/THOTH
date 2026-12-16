@@ -11,16 +11,21 @@ type = "gnews"
 site = "csa.gov.sg"
 focus = "Alerts, advisories, Cyber Trust mark"
 
+# site:pdpc.gov.sg returned 0-1 items (PDPC pages are barely in Google News; nothing
+# stored since 2026-04-22, issue #52). Search news ABOUT PDPC decisions instead.
+# probe 2026-12-16: items=16 over 30 days (incl. Changi passport-data guidance)
 [[source]]
 id = "sg-pdpc"
-name = "PDPC (data protection)"
+name = "PDPC (data protection) decisions in the news"
 country = "SG"
 language = "en"
 priority = 2
-kind = "gov"
+kind = "news"
 type = "gnews"
-site = "pdpc.gov.sg"
-focus = "Breach decisions"
+query = "(\"Personal Data Protection Commission\" OR PDPC) (fined OR breach OR \"data breach\" OR \"personal data\")"
+hl = "en-SG"
+gl = "SG"
+focus = "Breach decisions and PDPC actions, as reported"
 
 [[source]]
 id = "sg-straitstimes"
@@ -57,8 +62,11 @@ focus = "Chinese-language coverage"
 
 # --- Local media, added 2026-12-03 (country catalogue) ---
 
+# Disabled (issue #52): site:mothership.sg returns one item per run in Google News,
+# nothing new since 2026-09-28, and mothership.sg/feed/ serves a sitemap, not RSS.
 [[source]]
 id = "sg-mothership"
+enabled = false
 name = "Mothership"
 country = "SG"
 language = "en"
@@ -206,3 +214,40 @@ intel = "ransomware_intelligence"
 type = "ransomwarelive"
 url = "https://api.ransomware.live/v2/countryvictims/SG"
 focus = "Ransomware groups claiming victims in this country (unverified until confirmed)"
+
+# --- Added 2026-12-16 (issue #52): CNA's Singapore desk and Singapore infrastructure ---
+# The general sg-cna keyword search hits Google News' 100-item cap for the week, so
+# local stories (Changi Airport Group breach, 10 Dec) fell outside it.
+# probe 2026-12-16: items=12, 2 Changi stories
+[[source]]
+id = "sg-cna-singapore"
+name = "CNA Singapore desk (cyber)"
+country = "SG"
+language = "en"
+priority = 2
+kind = "mainstream"
+type = "gnews"
+site = "channelnewsasia.com/singapore"
+query = "cyberattack OR hackers OR hacked OR \"data breach\" OR ransomware OR \"data leak\" OR scam"
+hl = "en-SG"
+gl = "SG"
+every_hours = 2
+focus = "CNA's Singapore section only, so local incidents are not crowded out"
+verified = true
+
+# Watchlist companies that no query named (airport, port, power, transport, post, defence/IT).
+# probe 2026-12-16: items=75, 71 about the Changi breach
+[[source]]
+id = "sg-corp-infra"
+name = "Singapore airport, port, utilities, transport and government IT (cyber)"
+country = "SG"
+language = "en"
+priority = 2
+kind = "news"
+type = "gnews"
+query = "(\"Changi Airport\" OR \"Changi Airport Group\" OR SATS OR \"PSA International\" OR \"SP Group\" OR SMRT OR \"SBS Transit\" OR SingPost OR \"ST Engineering\" OR \"NCS Group\") (\"data breach\" OR hack OR hacked OR cyberattack OR ransomware OR \"data leak\")"
+hl = "en-SG"
+gl = "SG"
+every_hours = 2
+focus = "Cyber incidents at Singapore critical-infrastructure operators (company is the victim)"
+verified = true
