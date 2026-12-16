@@ -307,6 +307,7 @@ from the Google News sources:
 ```bash
 make backfill ARGS="--days 90"                 # every country: several hours
 make backfill ARGS="--days 90 --country DE,JP" # just some countries
+make backfill ARGS="--range 2026-12-03:2026-12-07"  # only these dates (repeatable)
 ```
 
 `--only tw-twse-mops` backfills Taiwan listed/OTC cyber filings from MOPS day by day (one request per day, 3 s apart, all boards at once; `--days 365` takes about 20 minutes).

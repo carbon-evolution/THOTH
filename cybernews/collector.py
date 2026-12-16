@@ -21,7 +21,7 @@ import uuid
 import zlib
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import contextmanager
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import psycopg
 
@@ -347,8 +347,31 @@ def _backfill_mops(c, source, http, days: int, clf, ents, kev_set, cvss, cutoff,
     return new_total, requests
 
 
+def parse_range(text: str) -> tuple[date, date]:
+    """'2026-12-03:2026-12-07' -> (2026-12-03, 2026-12-07), both days inclusive (pure)."""
+    a, sep, b = text.partition(":")
+    if not sep:
+        raise ValueError(f"range must be FROM:TO (YYYY-MM-DD:YYYY-MM-DD), got {text!r}")
+    after, before = date.fromisoformat(a.strip()), date.fromisoformat(b.strip())
+    if before < after:
+        raise ValueError(f"range ends before it starts: {text!r}")
+    return after, before
+
+
+def backfill_windows(today: date, days: int, window_days: int,
+                     ranges: list[tuple[date, date]] | None = None) -> list[tuple[date, date]]:
+    """Google News date windows to search (pure). Explicit `ranges` replace the days-back windows; each range is
+    searched as after:FROM-1 before:TO+1, because Google's after:/before: are exclusive."""
+    if ranges:
+        return [(a - timedelta(days=1), b + timedelta(days=1)) for a, b in sorted(ranges)]
+    end = today + timedelta(days=1)
+    return [(end - timedelta(days=min(days, d + window_days)), end - timedelta(days=d))
+            for d in range(0, days, window_days)]
+
+
 def backfill(cfg: Config, days: int = 90, window_days: int = 30, countries: list[str] | None = None,
-             only: list[str] | None = None, delay: float = 6.0) -> dict:
+             only: list[str] | None = None, delay: float = 6.0,
+             ranges: list[tuple[date, date]] | None = None) -> dict:
     """Re-run every Google News source over past date windows, and page through the history feed of RSS sources
     that name one (`archive`, e.g. Blogger sites), and walk MOPS's per-day listing of material-information filings
     (cyber ones only, TWSE + TPEx); other RSS feeds keep no history and are skipped.
@@ -369,9 +392,9 @@ def backfill(cfg: Config, days: int = 90, window_days: int = 30, countries: list
     if countries:
         sources = [s for s in sources if s.country in countries]
     totals = {"sources": len(sources), "requests": 0, "seen": 0, "new": 0, "failed": 0, "split": 0}
-    end = now.date() + timedelta(days=1)
-    base = [(end - timedelta(days=min(days, d + window_days)), end - timedelta(days=d))
-            for d in range(0, days, window_days)]
+    base = backfill_windows(now.date(), days, window_days, ranges)
+    if ranges:  # archive / MOPS walkers go back to the earliest requested day
+        days = (now.date() - min(a for a, _ in ranges)).days + 1
     with db.conn() as c:
         kev_set = {r["cve"] for r in c.execute("SELECT cve FROM kev")}
         cvss = {r["cve"]: r["cvss_score"] for r in c.execute("SELECT cve, cvss_score FROM cve_meta")}
