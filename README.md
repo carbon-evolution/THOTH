@@ -373,9 +373,20 @@ its own. `make monitoring` adds Prometheus and Grafana on http://127.0.0.1:3001.
 THOTH is one Docker Compose stack of six small services. The collector writes and the API reads; the database and the
 cache never touch the internet, and only the collector is allowed out.
 
+### Network diagram
+
+![THOTH network diagram: browser, nginx, API, Postgres, Redis, collector, optional Caddy, Prometheus and Grafana, and the outside sources, with ports](docs/img/network-diagram.png)
+
+The dashboard is served by nginx on port 8787, which passes API calls to the read-only FastAPI service. The collector is
+the only service that fetches from the 909 enabled sources. Dashed lines are optional: Caddy (the `public` profile),
+Prometheus and Grafana (the `monitoring` profile), the backup script, and the incident export used by
+[Horus](https://github.com/carbon-evolution/horus).
+
+### Data flow
+
 ```
                     ┌──────────────── internet (egress network: collector only) ─────────────────┐
-                    │  908 sources: RSS · Google News (local language) · CERT/government pages ·  │
+                    │  909 sources: RSS · Google News (local language) · CERT/government pages ·  │
                     │  CISA KEV · NVD · filings (MOPS, SEC EDGAR, DART) · ransomware.live         │
                     └──────────────────────────────────▲──────────────────────────────────────────┘
                                                        │ polite: per-host pacing, ETag/304, back-off
@@ -385,7 +396,7 @@ cache never touch the internet, and only the collector is allowed out.
    watchlist,    PostgreSQL 17 ◄──── migrate (one-shot SQL migrations)
    vendors,        │  (internal network, no host port)        Redis 8: HTTP cache, host pacing,
    actors)         │
-                   ▼                                          run lock, heartbeat, API cache
+                   ▼                                          heartbeat, API cache
                api (FastAPI, read-only) ──► nginx (static dashboard + API proxy, micro-cache)
                                                  │  127.0.0.1:8787 only
                                                  ▼
@@ -398,7 +409,7 @@ cache never touch the internet, and only the collector is allowed out.
 |---|---|
 | **collector** (`cybernews/collector.py`) | Runs on a wall-clock schedule (daily at 00:00 UTC by default). Fetches sources in a thread pool with one fetcher per type (`cybernews/fetchers/`: RSS, Google News, HTML, KEV, MOPS, EDGAR, DART, ransomware.live). Every item is classified, scored, linked to CVEs, vendors and watched companies, then stored. Google News runs last because it is one rate-limited host. A Postgres advisory lock keeps it to one run at a time |
 | **PostgreSQL 17** | `sources`, `articles` (headline, snippet, link, topics, keywords, CVEs, entities (watched companies), actors (ransomware groups), score, severity; never full text), `kev`, `cve_meta`, `fetch_log`, `collection_runs`. GIN indexes on the arrays and a `pg_trgm` index for substring search in any script. Schema changes are numbered SQL files in `migrations/` |
-| **Redis 8** | Cache only, no persistence: raw HTTP bodies with ETag/Last-Modified, per-host pacing (2 s, Google News 4 s), the run lock heartbeat, and API responses keyed by a data version that every collection bumps |
+| **Redis 8** | Cache only, no persistence: raw HTTP bodies with ETag/Last-Modified, per-host pacing (2 s, Google News 4 s), the collector heartbeat, and API responses keyed by a data version that every collection bumps |
 | **api** (`cybernews/api.py`, `insights.py`) | FastAPI, GET only. Each dashboard panel has one endpoint (`/api/overview`, `/countries`, `/watch`, `/cves`, `/actors`, `/companies`, `/pulse`, `/keywords`, `/sources`, `/articles` …) that turns the shared filters into one SQL query. Responses are cached in Redis for 5–60 minutes |
 | **web** (nginx) | Serves the static dashboard and proxies `/api` with a 30-second micro-cache and stale-while-revalidate. Sends a strict Content-Security-Policy. The only published port, bound to `127.0.0.1` |
 | **migrate** | Applies migrations and syncs the source list from `config/`, then exits |
