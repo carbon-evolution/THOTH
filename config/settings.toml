@@ -11,7 +11,7 @@ retention_days = 365            # articles older than this are pruned by `prune`
 user_agent = "THOTH/0.2 (+threat news research; RSS reader)"
 timeout_seconds = 20
 max_workers = 8                 # parallel source fetches
-max_items_per_source = 100
+max_items_per_source = 2000     # newest first; a Microsoft patch day is ~1,500 items and runs are daily
 # Politeness: minimum seconds between two requests to the same host.
 per_host_delay_seconds = 2
 # Slower hosts (Google News rate-limits bursts with HTTP 429).

@@ -143,11 +143,26 @@ def _scheme(url: str) -> str:
     return head.split(":", 1)[0].lower()[:12] + ":" if ":" in head else "(relative)"
 
 
+def storable(text: str) -> str:
+    """`text` without what PostgreSQL cannot hold: NUL, and lone surrogates (JSON "\\ud800"), which have no UTF-8 form."""
+    return text.replace("\x00", "").encode("utf-8", "ignore").decode("utf-8")
+
+
+def newest(items: list[dict], limit: int) -> list[dict]:
+    """The `limit` most recent items. Feeds are not always newest first (#59). Undated items count as new."""
+    if len(items) <= limit:
+        return items
+    latest = datetime.max.replace(tzinfo=timezone.utc)
+    return sorted(items, key=lambda it: it["published"] or latest, reverse=True)[:limit]
+
+
 def _store(c, source: Source, items: list[dict], clf: Classifier, ents: EntityMatcher, kev_set: set, cvss: dict,
            cutoff: datetime, started: datetime) -> tuple[int, int]:
     """Classify, score and insert fetched items (headline + snippet + link only). Returns (new, kept)."""
     new = kept = 0
     for it in items:
+        it = {**it, "title": storable(it["title"]), "summary": storable(it["summary"] or ""),
+              "publisher": storable(it.get("publisher") or "")}
         m = clf.classify(it["title"], it["summary"])
         if source.needs_filter and not m.relevant:
             continue
@@ -155,7 +170,8 @@ def _store(c, source: Source, items: list[dict], clf: Classifier, ents: EntityMa
         if pub < cutoff:
             continue
         url = web_url(canonical_url(it["url"]))
-        if url is None:  # javascript:, data:, a relative path...: never stored, never an href (#42)
+        # javascript:, data:, a relative path, a lone surrogate...: never stored, never an href (#42)
+        if url is None or url != storable(url):
             log.warning("non-http(s) link, skipped", extra={"source": source.id, "scheme": _scheme(it["url"])})
             continue
         if len(url.encode()) > MAX_URL_BYTES:  # the unique url index cannot hold it (btree row limit ~2.7 kB)
@@ -180,6 +196,16 @@ def _store(c, source: Source, items: list[dict], clf: Classifier, ents: EntityMa
         if db.insert_article(c, row, upgrade_int=source.type == "ransomwarelive"):
             new += 1
     return new, kept
+
+
+def _store_kev(c, rows: list[tuple]) -> None:
+    with c.cursor() as cur:
+        cur.executemany(
+            """INSERT INTO kev VALUES (%s,%s,%s,%s,%s,%s,%s)
+               ON CONFLICT (cve) DO UPDATE SET vendor=EXCLUDED.vendor, product=EXCLUDED.product,
+                 name=EXCLUDED.name, date_added=EXCLUDED.date_added,
+                 due_date=EXCLUDED.due_date, ransomware_use=EXCLUDED.ransomware_use""",
+            [(r[0], r[1], r[2], r[3], r[4] or None, r[5] or None, r[6]) for r in rows])
 
 
 def is_due(source, now: datetime, every_minutes: int = 60) -> bool:
@@ -233,17 +259,21 @@ def run(cfg: Config, only: list[str] | None = None, countries: list[str] | None 
             for fut in as_completed(futures):
                 source, items, error, ms, not_modified = fut.result()
                 started = datetime.now(timezone.utc)
-                if source.type == "kev" and kev.fetch.kev_rows:
-                    with c.cursor() as cur:
-                        cur.executemany(
-                            """INSERT INTO kev VALUES (%s,%s,%s,%s,%s,%s,%s)
-                               ON CONFLICT (cve) DO UPDATE SET vendor=EXCLUDED.vendor, product=EXCLUDED.product,
-                                 name=EXCLUDED.name, date_added=EXCLUDED.date_added,
-                                 due_date=EXCLUDED.due_date, ransomware_use=EXCLUDED.ransomware_use""",
-                            [(r[0], r[1], r[2], r[3], r[4] or None, r[5] or None, r[6]) for r in kev.fetch.kev_rows])
-                    kev_set = {r[0] for r in kev.fetch.kev_rows}
-                new, kept = _store(c, source, items[: co["max_items_per_source"]], clf, ents, kev_set, cvss,
-                                   cutoff, started)
+                recent = newest(items, co["max_items_per_source"])
+                if len(recent) < len(items):
+                    log.warning("item cap reached, oldest items dropped",
+                                extra={"source": source.id, "dropped": len(items) - len(recent)})
+                new = kept = 0
+                try:  # a savepoint: what one source cannot store is rolled back and fails only that source (#58)
+                    with c.transaction():
+                        if source.type == "kev" and kev.fetch.kev_rows:
+                            _store_kev(c, kev.fetch.kev_rows)
+                            kev_set = {r[0] for r in kev.fetch.kev_rows}
+                        new, kept = _store(c, source, recent, clf, ents, kev_set, cvss, cutoff, started)
+                except Exception as exc:
+                    log.exception("storing failed", extra={"source": source.id})
+                    error = f"{type(exc).__name__}: {exc}"[:500]
+                error = storable(error) if error else None
                 status = "error" if error else ("ok" if items else "empty")
                 n_fail = failures.get(source.id, 0) + 1 if error else 0
                 db.record_fetch(c, run_id, source.id, started, ms, status, len(items), new, error,
