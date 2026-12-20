@@ -24,6 +24,14 @@
   `sg-mothership` disabled (one stale item per run, and its `/feed/` is a sitemap). Simplified Chinese keywords gain
   Singapore / Hong Kong wording (资料外泄, 资料被窃, 网安事故…), so Zaobao's 护照资料被窃 headline is no longer dropped.
 
+### API
+
+* CVE, company and ransomware-group filters use their GIN indexes, a null character in a filter is a 400 instead of a
+  500, and an answer read while a collection run ends is no longer cached as the new data
+  ([#61](https://github.com/carbon-evolution/THOTH/issues/61)).
+* nginx limits each client to 10 API requests a second with a burst of 60, then answers 429. Behind Caddy the limit
+  uses the visitor's own address ([#61](https://github.com/carbon-evolution/THOTH/issues/61)).
+
 ### Security
 
 * Article links must be absolute `http`/`https` URLs with a host. Anything else from a feed (`javascript:`, `data:`,
