@@ -7,6 +7,11 @@
 * **CVEs in the news** shows every severity at 30 and 90 days. Critical CVEs used to fill the whole list, so medium and
   high ones disappeared, and the totals counted only the CVEs that were sent
   ([#78](https://github.com/carbon-evolution/THOTH/issues/78)).
+* **Watchlist incidents** follow the 24h and 7d ranges; they always covered at least 14 days. The confirmed, claimed
+  and reported incidents under **Ransomware groups** do too
+  ([#80](https://github.com/carbon-evolution/THOTH/issues/80)).
+* **Changes against the previous period** appear only when THOTH was already collecting then. A new installation used to
+  show rises of several hundred percent ([#80](https://github.com/carbon-evolution/THOTH/issues/80)).
 
 ## v1.1.1 — 2026-12-20
 
