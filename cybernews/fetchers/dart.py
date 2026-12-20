@@ -15,6 +15,8 @@ import urllib.parse
 import zipfile
 from datetime import date, datetime, timedelta, timezone
 
+from .feed import strip_tags
+
 API = "https://opendart.fss.or.kr/api"
 KST = timezone(timedelta(hours=9))
 LOOKBACK_DAYS = 3
@@ -66,9 +68,14 @@ def text_of(zipped: bytes) -> str | None:
         if len(data) > info.file_size:
             raise DocumentTooLarge("DART document file is larger than its ZIP header says")
         parts.append(data.decode("utf-8", "ignore"))
-    raw = " ".join(parts)
-    raw = re.sub(r"<style.*?</style>", " ", raw, flags=re.S | re.I)
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw)).strip()
+    return plain(" ".join(parts))
+
+
+def plain(raw: str) -> str:
+    """Text of a filing. Nothing after the last </style> can be a style block, so unclosed ones aren't rescanned."""
+    last = max((m.end() for m in re.finditer(r"</style>", raw, re.I)), default=0)
+    raw = re.sub(r"<style.*?</style>", " ", raw[:last], flags=re.S | re.I) + raw[last:]
+    return re.sub(r"\s+", " ", strip_tags(raw)).strip()
 
 
 def snippet(text: str, m: re.Match, width: int = 150) -> str:
@@ -92,7 +99,8 @@ def fetch(source, http, cfg) -> list[dict]:
     try:
         return _fetch(http, source)
     except Exception as exc:  # never let the key reach logs or the dashboard
-        raise type(exc)(str(exc).replace(key, "<DART_API_KEY>")) from None
+        # A new RuntimeError, not type(exc)(...): HTTPError and others can't be rebuilt from one argument.
+        raise RuntimeError(f"{type(exc).__name__}: {exc}".replace(key, "<DART_API_KEY>")) from None
 
 
 def _fetch(http, source) -> list[dict]:
