@@ -83,25 +83,27 @@ def metrics():
 
 @app.get("/api/meta")
 def meta():
-    cached = cache.api_cache_get("meta", {})
+    version = cache.api_cache_version()
+    cached = cache.api_cache_get("meta", {}, version)
     if cached is None:
         with db.conn() as c:
             cached = insights.meta(c, CFG)
-        cache.api_cache_set("meta", {}, cached, ttl=TTL["meta"])
+        cache.api_cache_set("meta", {}, cached, version, ttl=TTL["meta"])
     return JSONResponse(cached, headers={"Cache-Control": CACHE_CONTROL})
 
 
 @app.get("/api/article/{article_id}")
 def article_detail(article_id: int):
     key = {"id": article_id}
-    cached = cache.api_cache_get("article", key)
+    version = cache.api_cache_version()
+    cached = cache.api_cache_get("article", key, version)
     if cached is None:
         with db.conn() as c:
             cached = insights.article(c, article_id)
         if cached is None:
             raise HTTPException(404, "article not found")
         cached = _jsonable(cached)
-        cache.api_cache_set("article", key, cached, ttl=TTL["article"])
+        cache.api_cache_set("article", key, cached, version, ttl=TTL["article"])
     return JSONResponse(cached, headers={"Cache-Control": CACHE_CONTROL})
 
 
@@ -110,7 +112,10 @@ def endpoint(name: str, request: Request):
     if name not in ENDPOINTS:
         raise HTTPException(404, "unknown endpoint")
     params = {k: v for k, v in request.query_params.items() if k in ALLOWED}
-    cached = cache.api_cache_get(name, params)
+    if any("\x00" in v for v in params.values()):  # PostgreSQL text can't hold one
+        raise HTTPException(400, "parameters must not contain a null character")
+    version = cache.api_cache_version()
+    cached = cache.api_cache_get(name, params, version)
     if cached is not None:
         return JSONResponse(cached, headers={"X-Cache": "HIT", "Cache-Control": CACHE_CONTROL})
     try:
@@ -119,7 +124,7 @@ def endpoint(name: str, request: Request):
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
     data = _jsonable(data)
-    cache.api_cache_set(name, params, data, ttl=TTL.get(name, 300))
+    cache.api_cache_set(name, params, data, version, ttl=TTL.get(name, 300))
     return JSONResponse(data, headers={"X-Cache": "MISS", "Cache-Control": CACHE_CONTROL})
 
 

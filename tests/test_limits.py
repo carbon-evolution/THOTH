@@ -217,7 +217,7 @@ def test_api_answers_400_for_out_of_range_parameters(monkeypatch):
         yield None
 
     monkeypatch.setattr(api.db, "conn", no_db)
-    monkeypatch.setattr(api.cache, "api_cache_get", lambda name, params: None)
+    monkeypatch.setattr(api.cache, "api_cache_get", lambda name, params, version: None)
     client = TestClient(api.app)
     for path in ("/api/articles?days=1e308", "/api/articles?days=nan", "/api/articles?offset=999999999",
                  "/api/timeline?days=-5", "/api/watch?days=100000", "/api/companies?days=inf"):

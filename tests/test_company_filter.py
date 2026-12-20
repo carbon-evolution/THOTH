@@ -11,6 +11,6 @@ def test_company_of_prefers_the_company_filter():
 
 def test_company_filter_keeps_the_company_reports():
     where, args = I._filters({"days": 30, "company": "tsmc"})
-    assert "%s = ANY(a.entities)" in where and "tsmc" in args
+    assert "a.entities @> ARRAY[%s]::text[]" in where and "tsmc" in args
     where, args = I._filters({"days": 30, "company": "'; drop table articles; --"})
     assert "tsmc" not in args and "ANY(a.entities)" not in where  # unknown ids are ignored, never interpolated
