@@ -52,7 +52,7 @@ services:
     networks: [backend]
 
   redis:
-    image: redis:8.8-alpine
+    image: redis:8.12-alpine
     restart: unless-stopped
     # Pure cache: no persistence. volatile-lru evicts only keys with a TTL (cached bodies and
     # API responses), never the data-version counter or locks.
