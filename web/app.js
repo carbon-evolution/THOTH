@@ -1068,15 +1068,27 @@ function storyHtml(a) {
     <div class="tags">${cats}${cves}</div>
   </article>`;
 }
+let feedRequest = 0;
 async function renderFeed(append = false) {
+  const request = ++feedRequest;  // only the latest request may draw: a sort or filter change can overtake an append
   if (!append) state.offset = 0;
   const data = await api("articles", { limit: 25, offset: state.offset, ...(state.sort ? { sort: state.sort } : {}) });
+  if (request !== feedRequest) return;
   const box = $("#feed");
   const html = data.items.map(storyHtml).join("");
   box.innerHTML = append ? box.innerHTML + html : html || `<div class="empty">No stories match these filters</div>`;
   $("#feed-count").textContent = `(${fmt(data.total)})`;
   state.offset += data.items.length;
   $("#more").hidden = state.offset >= data.total;
+}
+/* One page per click: the button is off until the page it asked for has arrived. */
+async function loadMore() {
+  const more = $("#more");
+  if (more.disabled) return;
+  more.disabled = true;
+  try { await renderFeed(true); more.textContent = "Load more"; }
+  catch (e) { if (e !== STALE) { console.error(e); more.textContent = "Could not load more. Try again"; } }
+  finally { more.disabled = false; }
 }
 
 /* ---------- story details ---------- */
@@ -1239,13 +1251,28 @@ function markSearch() {
   });
 }
 
+/* What each request fills. A section that failed to load is hidden: its old content belongs to the previous filters. */
+const SECTIONS = [[renderKpis, "#kpis"], [renderWatch, "#watch"], [renderHero, ".hero"], [renderStream, "#stream"],
+  [renderSpectrum, "#spectrum"], [renderFlow, "#flow"], [renderWaves, "#waves"], [renderCves, "#cve-panel"],
+  [renderGroups, "#groups-panel"], [renderSources, "#src-health"], [renderKeywords, "#keywords"], [renderFeed, "#feed"]];
+function showLoadError(text) {
+  $("#load-error").hidden = !text;
+  $("#load-error span").textContent = text;
+}
 async function refresh() {
-  GEN++;
+  const gen = ++GEN;
   markSearch();
-  const jobs = [renderKpis(), renderWatch(), renderHero(), renderStream(), renderSpectrum(), renderFlow(), renderWaves(),
-    renderCves(), renderGroups(), renderSources(), renderKeywords(), renderFeed()];
-  const results = await Promise.allSettled(jobs);
-  results.filter((r) => r.status === "rejected" && r.reason !== STALE).forEach((r) => console.error(r.reason));
+  const results = await Promise.allSettled(SECTIONS.map(([render]) => render()));
+  if (gen !== GEN) return;  // a newer refresh draws the page
+  let failed = 0;
+  results.forEach((r, i) => {
+    const bad = r.status === "rejected" && r.reason !== STALE;
+    if (bad) { failed++; console.error(r.reason); }
+    const el = $(SECTIONS[i][1]);
+    (el.closest(".panel") || el).classList.toggle("load-failed", bad);
+  });
+  showLoadError(!failed ? "" : failed === SECTIONS.length ? "Could not load the dashboard data."
+    : `Could not load ${failed} of ${SECTIONS.length} sections.`);
 }
 
 async function init() {
@@ -1256,7 +1283,7 @@ async function init() {
   if (RANGES.includes(savedDays)) state.days = savedDays;
   for (const [k, v] of new URLSearchParams(location.search)) if (k in state) state[k] = k === "days" ? +v : v;
 
-  META = await (await fetch("/api/meta")).json();
+  META = await getJSON("/api/meta");
   META.categories.forEach((c) => { CAT_LABEL[c.id] = c.label; });
   (META.intel || []).forEach((x) => { SRC_GROUPS.intel.name[x.id] = x.label; SRC_GROUPS.intel.order.push(x.id); });
   SRC_GROUPS.intel.order.push("general");
@@ -1346,7 +1373,7 @@ async function init() {
   let t; $("#f-q").addEventListener("input", (e) => { clearTimeout(t); t = setTimeout(() => setFilter("q", e.target.value.trim()), 350); });
   // Reset clears the filters; the remembered time range is a view preference and stays
   $("#reset").addEventListener("click", () => { Object.assign(state, { days: RANGES.includes(+localStorage.getItem("thoth-days")) ? +localStorage.getItem("thoth-days") : 7, region: "", country: "", category: "", kind: "", intel: "", priority: "", severity: "", q: "", sort: "", company: "", actor: "" }); syncControls(); refresh(); });
-  $("#more").addEventListener("click", () => renderFeed(true));
+  $("#more").addEventListener("click", loadMore);
   $("#theme").addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
     document.documentElement.dataset.theme = next; localStorage.setItem("cno-theme", next);
@@ -1356,6 +1383,9 @@ async function init() {
     renderStream(); renderSpectrum(); renderWaves(); renderSources(); const f = $("#flow"); if (f._redraw) f._redraw();
   }, 200); });
   syncControls();
+  ready = true;
   refresh();
 }
-init();
+let ready = false;  // until the first load succeeds there is nothing to refresh, so a retry starts over
+$("#load-error button").addEventListener("click", () => (ready ? refresh() : location.reload()));
+init().catch((e) => { console.error(e); showLoadError("Could not load the dashboard. The THOTH API did not answer."); });
