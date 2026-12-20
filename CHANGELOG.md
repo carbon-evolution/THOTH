@@ -1,5 +1,22 @@
 # Changelog
 
+## v1.1.1 — 2026-12-20
+
+Dependency updates only; THOTH itself works as in v1.1.0.
+
+### Upgrading
+
+* Set `VERSION=1.1.1` in `.env`, then run `make up`. If you use the monitoring dashboards, also run `make monitoring`.
+* Coming from v1.0.0? Follow the v1.1.0 upgrade steps too.
+
+### Updated
+
+* Prometheus 3.17.0, which includes security fixes, and Redis 8.12
+  ([#68](https://github.com/carbon-evolution/THOTH/pull/68), [#69](https://github.com/carbon-evolution/THOTH/pull/69)).
+* fastapi 0.168.1, uvicorn 0.58.0 and the Redis client 8.2.1
+  ([#76](https://github.com/carbon-evolution/THOTH/pull/76)).
+* Development and CI tools: ruff 0.17.7, hypothesis 6.177.1 and the CodeQL upload action 4.39.7.
+
 ## v1.1.0 — 2026-12-20
 
 ### Upgrading
