@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+* **CVEs in the news** shows every severity at 30 and 90 days. Critical CVEs used to fill the whole list, so medium and
+  high ones disappeared, and the totals counted only the CVEs that were sent
+  ([#78](https://github.com/carbon-evolution/THOTH/issues/78)).
+
 ## v1.1.1 — 2026-12-20
 
 Dependency updates only; THOTH itself works as in v1.1.0.

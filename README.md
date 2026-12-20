@@ -142,7 +142,8 @@ incident: it names the maker of a flawed product, not a victim.
 ![CVEs in the news: 3D rings by severity, vendor-country wedges and a patch-first list](docs/screenshots/cves.png)
 
 * **Tiles:** CVEs exploited in the wild, used by ransomware, critical but not yet exploited, new in the last 48 hours,
-  and all CVEs mentioned in the news.
+  and all CVEs mentioned in the news. They count every CVE in the range; the views below show the most reported ones of
+  each severity (up to 200 exploited and 60 of each other group).
 * **Vendor based in:** chips filter by the vendor's home country (or open source).
 * **3D view:** the inner ring holds CVEs exploited in the wild (CISA KEV), then CVSS 9+, then CVSS 7–8.9. Pin height is
   severity, size is the number of news stories, and wedges are vendor countries. A pulse means exploited; a double

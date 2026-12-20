@@ -779,11 +779,13 @@ function drawCves() {
   const all = data.rows;
   const box = $("#cves"), sum = $("#cve-summary"), vbox = $("#cve-vendors");
   if (cveCountry && !vc.some((b) => b.country === cveCountry)) cveCountry = "";
-  vbox.innerHTML = vc.length ? `<span class="vl">Vendor based in</span>` + [{ country: "", name: "All", cves: all.length, exploited: all.filter((r) => r.in_kev).length, vendors: [] }, ...vc].map((b) =>
+  vbox.innerHTML = vc.length ? `<span class="vl">Vendor based in</span>` + [{ country: "", name: "All", cves: total, exploited: data.counts.kev, vendors: [] }, ...vc].map((b) =>
     `<button class="vc${b.country === cveCountry ? " on" : ""}" data-cc="${esc(b.country)}" title="${esc(b.vendors.map((v) => `${v.name} ${v.cves}`).join(" · "))}">
       ${b.country && b.country !== "?" ? vendorFlag(b.country) + " " : ""}${esc(b.country === "?" ? "Not identified" : b.country === "OSS" ? "Open source" : b.country ? b.name : "All")}
       <span class="n">${b.cves}</span>${b.exploited ? `<span class="x" title="exploited in the wild">${b.exploited}</span>` : ""}</button>`).join("") : "";
   vbox.querySelectorAll("button.vc").forEach((b) => b.addEventListener("click", () => { cveCountry = b.dataset.cc; drawCves(); }));
+  // totals for the whole range: the API sends only the most reported CVEs of each severity
+  const counts = cveCountry ? vc.find((b) => b.country === cveCountry).counts : data.counts;
   const rows = cveCountry ? all.filter((r) => (r.vendor_country || "?") === cveCountry) : all;
   const is3d = cveView === "3d";
   const place = filterPlace();
@@ -805,20 +807,19 @@ function drawCves() {
   for (const r of rows) lanes.find((l) => l.test(r)).rows.push(r);
   lanes.forEach((l) => l.rows.sort((a, b) => b.mentions - a.mentions || (b.cvss_score ?? 0) - (a.cvss_score ?? 0)));
   const maxM = Math.max(...rows.map((r) => r.mentions));
-  const n = (f) => rows.filter(f).length;
   const tiles = [
-    [n((r) => r.in_kev), "exploited in the wild", "var(--critical)"],
-    [n((r) => r.ransomware_use === "Known"), "used by ransomware", "var(--critical)"],
-    [n((r) => !r.in_kev && (r.cvss_score ?? 0) >= 9), "critical, not yet exploited", "var(--serious)"],
-    [n((r) => r.first_seen && Date.now() - Date.parse(r.first_seen) < 2 * 86400e3), "new in the last 48 h", "var(--accent)"],
-    [total ?? rows.length, "CVEs in the news", "var(--text-dim)"],
+    [counts.kev, "exploited in the wild", "var(--critical)"],
+    [counts.ransomware, "used by ransomware", "var(--critical)"],
+    [counts.crit, "critical, not yet exploited", "var(--serious)"],
+    [counts.new, "new in the last 48 h", "var(--accent)"],
+    [CVE_LANES.reduce((sum, l) => sum + counts[l.id], 0), "CVEs in the news", "var(--text-dim)"],
   ];
   sum.innerHTML = tiles.map(([v, l, c]) => `<div class="tile" style="--c:${c}"><b>${fmt(v)}</b><span>${l}</span></div>`).join("");
   box.innerHTML = lanes.filter((l) => l.rows.length).map((l) => {
     const open = cveOpen.has(l.id), cap = 6, shown = open ? l.rows : l.rows.slice(0, cap);
     return `<div class="lane" style="--lane:${l.color}">
-      <div class="lh"><b>${esc(l.label)}</b><span class="cnt">${l.rows.length}</span><small>${esc(l.sub)}</small>
-        ${l.rows.length > cap ? `<button class="ghost more" data-lane="${l.id}">${open ? "Show fewer" : `Show all ${l.rows.length}`}</button>` : ""}</div>
+      <div class="lh"><b>${esc(l.label)}</b><span class="cnt">${fmt(counts[l.id])}</span><small>${esc(l.sub)}${counts[l.id] > l.rows.length ? ` · the ${l.rows.length} most reported are listed` : ""}</small>
+        ${l.rows.length > cap ? `<button class="ghost more" data-lane="${l.id}">${open ? "Show fewer" : `Show ${counts[l.id] > l.rows.length ? "" : "all "}${l.rows.length}`}</button>` : ""}</div>
       <div class="cards">${shown.map((r) => cveCard(r, maxM)).join("")}</div></div>`;
   }).join("");
   const byId = Object.fromEntries(rows.map((r) => [r.cve, r]));

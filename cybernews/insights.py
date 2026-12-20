@@ -9,7 +9,7 @@ import math
 import os
 import re
 import unicodedata
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 from functools import lru_cache
 
 from .classify import EntityMatcher, norm
@@ -316,6 +316,37 @@ def countries(c, p: dict) -> dict:
     return {"rows": [r | {"name": COUNTRY_NAMES.get(r["country"], r["country"])} for r in rows]}
 
 
+# How many CVEs of each severity the dashboard gets. Each has its own places, so a long range full of critical
+# CVEs does not push the medium and high ones out. Exploited ones get the most: they are the ones to patch first.
+CVE_LANE_LIMITS = {"kev": 200, "crit": 60, "high": 60, "rest": 60}
+
+
+def cve_lane(r: dict) -> str:
+    """The dashboard's severity group: exploited, CVSS 9+, CVSS 7 to 8.9, and the rest (lower or not scored yet)."""
+    score = r["cvss_score"] or 0
+    return "kev" if r["in_kev"] else "crit" if score >= 9 else "high" if score >= 7 else "rest"
+
+
+def shortlist(rows: list[dict]) -> list[dict]:
+    """The most reported CVEs of every severity group."""
+    out = []
+    for lane, limit in CVE_LANE_LIMITS.items():
+        group = [r for r in rows if cve_lane(r) == lane]
+        group.sort(key=lambda r: (r["mentions"], r["cvss_score"] or 0, r["last_seen"]), reverse=True)
+        out += group[:limit]
+    return out
+
+
+def cve_counts(rows: list[dict], now: datetime) -> dict[str, int]:
+    """Totals over every CVE in the range, not only the ones in the shortlist."""
+    counts = dict.fromkeys(CVE_LANE_LIMITS, 0) | {"ransomware": 0, "new": 0}
+    for r in rows:
+        counts[cve_lane(r)] += 1
+        counts["ransomware"] += r["ransomware_use"] == "Known"
+        counts["new"] += now - r["first_seen"] < timedelta(days=2)
+    return counts
+
+
 def cves(c, p: dict) -> dict:
     """CVEs in the news. With a country filter: CVEs reported in that country's news (or in reports about a watched
     company based there), or in products made by vendors based there (each row says which: `here` = news | vendor |
@@ -348,7 +379,7 @@ def cves(c, p: dict) -> dict:
                      m.cvss_score, m.severity, m.nvd_status, m.description
             ORDER BY in_kev DESC, m.cvss_score DESC NULLS LAST, mentions DESC, last_seen DESC LIMIT %s""",
         [[company or ""], list(local_entities(frozenset(only))) if only else []] + args
-        + [2000]).fetchall()  # all of them feed the per-country vendor summary
+        + [10000]).fetchall()  # all of them feed the totals and the per-country vendor summary
     total = None if wide else c.execute(
         f"SELECT count(DISTINCT x.cve) AS n FROM articles a, unnest(a.cves) AS x(cve) WHERE {where}", args).fetchone()["n"]
     ents = {e["id"]: e["name"] for e in watchlist()}
@@ -371,7 +402,7 @@ def cves(c, p: dict) -> dict:
                 continue
             r["here"] = "both" if news and made else "news" if news else "vendor"
         kept.append(r)
-    rows = kept[:200]
+    rows = shortlist(kept)
     if wide:
         total = len(kept)
     for r in rows:
@@ -381,22 +412,26 @@ def cves(c, p: dict) -> dict:
             r["product"] = ((r.pop("cpe_products") or [None])[0] or "").replace("_", " ") or None
         else:
             r.pop("cpe_products")
-    for r in kept:  # the summary counts every CVE in scope, not only the 200 listed
+    for r in kept:  # the summary counts every CVE in scope, not only those listed
         k = r["vendor_country"] or "?"  # this row's vendor (not the loop variable of the resolve pass)
         b = by_country.setdefault(k, {"country": k, "name": COUNTRY_NAMES.get(k, "Open source" if k == "OSS" else
                                                                          "Vendor not identified"),
-                                      "cves": 0, "exploited": 0, "critical": 0, "vendors": {}})
+                                      "cves": 0, "exploited": 0, "critical": 0, "vendors": {}, "rows": []})
+        b["rows"].append(r)
         b["cves"] += 1
         b["exploited"] += int(bool(r["in_kev"]))
         b["critical"] += int((r["cvss_score"] or 0) >= 9)
         if r["vendor_name"]:
             b["vendors"][r["vendor_name"]] = b["vendors"].get(r["vendor_name"], 0) + 1
     countries = sorted(by_country.values(), key=lambda b: (b["country"] == "?", -b["exploited"], -b["cves"]))
+    now = datetime.now(UTC)
     for b in countries:
+        b["counts"] = cve_counts(b.pop("rows"), now)
         b["vendors"] = [{"name": n, "cves": k} for n, k in sorted(b["vendors"].items(), key=lambda x: -x[1])[:6]]
     scope = {"news": sum(1 for r in kept if r.get("here") in ("news", "both")),
              "vendor": sum(1 for r in kept if r.get("here") in ("vendor", "both"))} if only else None
-    return {"rows": rows, "total": total, "vendor_countries": countries, "scope": scope}
+    return {"rows": rows, "total": total, "counts": cve_counts(kept, now), "vendor_countries": countries,
+            "scope": scope}
 
 
 def keywords(c, p: dict) -> dict:

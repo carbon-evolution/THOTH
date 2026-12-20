@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
+from redis import RedisError
 
 from . import __version__, cache, db, insights
 from .config import ROOT, load
@@ -25,6 +26,10 @@ CFG = load()
 @asynccontextmanager
 async def lifespan(_app):
     db.pool()  # open the pool early so readiness reflects the database
+    try:
+        cache.bump_data_version()  # answers cached by the previous release may have another shape
+    except RedisError:
+        pass  # the cache is an optimisation: start without it
     yield
     db.pool().close()
 
