@@ -14,6 +14,9 @@
 * `backfill --range FROM:TO` (repeatable) searches only the given dates instead of counting back from today, e.g.
   `make backfill ARGS="--range 2026-12-03:2026-12-07 --range 2026-12-11:2026-12-16"` to fill gaps in Topic Momentum
   without re-querying the days in between ([#54](https://github.com/carbon-evolution/THOTH/issues/54)).
+* A malformed HTML page or feed item parses in time proportional to its size (a broken 192 KB page took 7 s), a feed
+  followed by junk that repeats its closing tag keeps its items, and a failed Korea DART request is recorded as what it
+  was, still without the key ([#62](https://github.com/carbon-evolution/THOTH/issues/62)).
 
 ### Sources
 
@@ -29,6 +32,14 @@
 * A section that can't load is hidden instead of keeping the previous filters' stories, with a message and **Try again**;
   the same message replaces the blank page when the API is down on first load. **Load more** adds each page once, however
   quickly it is clicked ([#63](https://github.com/carbon-evolution/THOTH/issues/63)).
+
+### API
+
+* CVE, company and ransomware-group filters use their GIN indexes, a null character in a filter is a 400 instead of a
+  500, and an answer read while a collection run ends is no longer cached as the new data
+  ([#61](https://github.com/carbon-evolution/THOTH/issues/61)).
+* nginx limits each client to 10 API requests a second with a burst of 60, then answers 429. Behind Caddy the limit
+  uses the visitor's own address ([#61](https://github.com/carbon-evolution/THOTH/issues/61)).
 
 ### Security
 

@@ -155,24 +155,25 @@ def _filters(p: dict, days_offset: float = 0, companies: bool = False) -> tuple[
     if p.get("severity"):
         where.append("a.severity = ANY(%s)")
         args.append(_list(p["severity"]))
+    # `@>` is served by the GIN index on each array column; `value = ANY(column)` is not and scans the window.
     if p.get("cve"):
-        where.append("%s = ANY(a.cves)")
+        where.append("a.cves @> ARRAY[%s]::text[]")
         args.append(p["cve"].upper())
     if p.get("entity"):
-        where.append("%s = ANY(a.entities)")
+        where.append("a.entities @> ARRAY[%s]::text[]")
         args.append(p["entity"])
     if p.get("actor") and p["actor"] in {a["id"] for a in actor_list()}:  # the Group filter (ransomware group)
-        where.append("%s = ANY(a.actors)")
+        where.append("a.actors @> ARRAY[%s]::text[]")
         args.append(p["actor"])
     company = company_of({"company": p.get("company")}) if p.get("company") else None
     if company:  # the Company filter: that company's tagged reports, in every script
-        where.append("%s = ANY(a.entities)")
+        where.append("a.entities @> ARRAY[%s]::text[]")
         args.append(company)
     q = (p.get("q") or "").strip()
     if q:
         eid = entity_for(q)
         if eid:  # a watched company: its tagged reports in every script ("SAP" must not find "WhatsApp")
-            where.append("%s = ANY(a.entities)")
+            where.append("a.entities @> ARRAY[%s]::text[]")
             args.append(eid)
         else:  # trigram index serves 3+ characters; shorter CJK terms fall back to a scan
             op, pattern = _search_pattern(q)

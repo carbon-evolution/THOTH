@@ -273,17 +273,31 @@ def bump_data_version() -> None:
     client().incr("cn:data_version")
 
 
-def api_cache_get(name: str, params: dict):
+def api_cache_version() -> str | None:
+    """The data version a request starts with, or None when Redis is down. Read it before querying and pass it to
+    both api_cache_get and api_cache_set: an answer read before a collection run ends must not be stored under the
+    version that run creates."""
     try:
-        raw = client().get(f"cn:api:{data_version()}:{_h(name + json.dumps(params, sort_keys=True))}")
+        return data_version()
+    except redis.RedisError:
+        return None
+
+
+def api_cache_get(name: str, params: dict, version: str | None):
+    if version is None:
+        return None
+    try:
+        raw = client().get(f"cn:api:{version}:{_h(name + json.dumps(params, sort_keys=True))}")
         return json.loads(raw) if raw else None
     except redis.RedisError:
         return None  # cache is an optimisation, never a dependency
 
 
-def api_cache_set(name: str, params: dict, value, ttl: int = 300) -> None:
+def api_cache_set(name: str, params: dict, value, version: str | None, ttl: int = 300) -> None:
+    if version is None:
+        return
     try:
-        client().set(f"cn:api:{data_version()}:{_h(name + json.dumps(params, sort_keys=True))}",
+        client().set(f"cn:api:{version}:{_h(name + json.dumps(params, sort_keys=True))}",
                      json.dumps(value, default=str), ex=ttl)
     except redis.RedisError:
         pass
