@@ -1,6 +1,24 @@
 # Changelog
 
-## Unreleased
+## v1.1.0 — 2026-12-20
+
+### Upgrading
+
+* Set `VERSION=1.1.0` in `.env`, then run `make up`.
+* Collection now runs once a day at 00:00 UTC by default. An existing `.env` keeps its own
+  `COLLECT_INTERVAL_MINUTES`; set it to `1440` for daily or `60` for hourly.
+* Run `make reclassify` once, so stored articles get ransomware groups and the new company matches.
+
+### New
+
+* **Ransomware groups:** a panel and a filter for the groups behind attacks, with leak-site claims per victim country
+  from ransomware.live, always marked as unverified claims ([#15](https://github.com/carbon-evolution/THOTH/issues/15)).
+* **Company filter:** type a name, an alias in any script or a ticker, and every panel narrows to that company. More
+  APAC vendors' CVEs are linked to their companies ([#13](https://github.com/carbon-evolution/THOTH/issues/13)).
+* **More APAC incidents:** 135 more watched organisations, better use of company filings, and matching of full-width
+  names ([#10](https://github.com/carbon-evolution/THOTH/issues/10)).
+* **Every incident card is listed**, biggest first, and each leads with the company's most significant incident
+  ([#8](https://github.com/carbon-evolution/THOTH/issues/8)).
 
 ### Collection
 
