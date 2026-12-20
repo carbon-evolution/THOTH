@@ -27,6 +27,12 @@
   `sg-mothership` disabled (one stale item per run, and its `/feed/` is a sitemap). Simplified Chinese keywords gain
   Singapore / Hong Kong wording (资料外泄, 资料被窃, 网安事故…), so Zaobao's 护照资料被窃 headline is no longer dropped.
 
+### Dashboard
+
+* A section that can't load is hidden instead of keeping the previous filters' stories, with a message and **Try again**;
+  the same message replaces the blank page when the API is down on first load. **Load more** adds each page once, however
+  quickly it is clicked ([#63](https://github.com/carbon-evolution/THOTH/issues/63)).
+
 ### API
 
 * CVE, company and ransomware-group filters use their GIN indexes, a null character in a filter is a 400 instead of a
