@@ -92,7 +92,8 @@ the URL, so you can bookmark or share a view.
 
 ![THOTH overview: region tabs, filter bar, KPI tiles, country list and the 3D threat globe](docs/screenshots/overview.png)
 
-* **KPI tiles:** total articles in the window (with the change against the previous window and a sparkline),
+* **KPI tiles:** total articles in the window (with a sparkline, and the change against the previous window once THOTH has
+  collected for that long),
   **critical** stories (exploited CVEs, CVSS 9+ or score 11+), **high-priority** stories, **exploited CVEs in the
   news** (listed in CISA KEV), how many **countries** are reporting, and **source health** (healthy feeds out of all
   enabled feeds).

@@ -265,6 +265,13 @@ def _via_company(p: dict):
     return via
 
 
+def has_previous_period(c, days: float) -> bool:
+    """Was THOTH already collecting during the whole period before this one? Articles from before its first run are
+    only what the sources still listed then, so a comparison with them would always show a large rise."""
+    first = c.execute("SELECT min(fetched_at) AS t FROM articles").fetchone()["t"]
+    return first is not None and first <= datetime.now(UTC) - timedelta(days=2 * days)
+
+
 def overview(c, p: dict) -> dict:
     where, args = _filters(p, companies=True)
     pwhere, pargs = _filters(p, days_offset=days_of(p, 7), companies=True)
@@ -274,7 +281,9 @@ def overview(c, p: dict) -> dict:
                    count(*) FILTER (WHERE a.severity = 'critical') AS critical,
                    count(DISTINCT a.country) AS countries
             FROM articles a WHERE {where}""", args).fetchone()
-    prev = c.execute(f"SELECT count(*) AS n FROM articles a WHERE {pwhere}", pargs).fetchone()["n"]
+    prev = None
+    if has_previous_period(c, days_of(p, 7)):
+        prev = c.execute(f"SELECT count(*) AS n FROM articles a WHERE {pwhere}", pargs).fetchone()["n"]
     kev_news = c.execute(
         f"""SELECT count(DISTINCT cve) AS n FROM articles a, unnest(a.cves) AS cve
             WHERE {where} AND cve IN (SELECT cve FROM kev)""", args).fetchone()["n"]
@@ -435,11 +444,13 @@ def cves(c, p: dict) -> dict:
 
 
 def keywords(c, p: dict) -> dict:
-    """Top keywords in this window vs the previous window of equal length."""
+    """Top keywords in this window vs the previous window of equal length (`prev` is None when there is none)."""
     where, args = _filters(p, companies=True)
     pwhere, pargs = _filters(p, days_offset=days_of(p, 7), companies=True)
     cur = c.execute(f"""SELECT kw, count(*) AS n FROM articles a, unnest(a.keywords) kw
                         WHERE {where} GROUP BY kw ORDER BY n DESC, kw LIMIT 30""", args).fetchall()
+    if not has_previous_period(c, days_of(p, 7)):
+        return {"rows": [{"keyword": r["kw"], "n": r["n"], "prev": None} for r in cur]}
     prev = {r["kw"]: r["n"] for r in c.execute(
         f"""SELECT kw, count(*) AS n FROM articles a, unnest(a.keywords) kw
             WHERE {pwhere} AND kw = ANY(%s) GROUP BY kw""", pargs + [[r["kw"] for r in cur]])}
@@ -697,7 +708,7 @@ def actors(c, p: dict) -> dict:
 
 def watch(c, p: dict) -> dict:
     """Security incidents at watched companies: reports grouped per company and time, confidence, trusted sources."""
-    days = max(days_of(p, 7), 14)
+    days = days_of(p, 7)
     ents = {e["id"]: e for e in watchlist()}
     rows = c.execute(
         """SELECT a.id, a.url, a.title, a.title_en, a.publisher, a.country, a.region, a.language, a.kind, a.priority, a.score,

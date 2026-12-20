@@ -59,6 +59,7 @@ async function getJSON(url) {
    so a slow answer for the previous country or range never paints over the current one. */
 let GEN = 0;
 const STALE = new Error("stale response (filters changed)");
+const rangeName = (days) => (days <= 1 ? "24 hours" : `${days} days`);
 const api = (name, extra, omit) => {
   const g = GEN;
   return getJSON(`/api/${name}?${params(extra, omit)}`).then((d) => { if (g !== GEN) throw STALE; return d; });
@@ -121,7 +122,7 @@ async function renderKpis() {
   const delta = o.previous >= 20 ? Math.round(((o.articles - o.previous) / o.previous) * 100) : null;
   const tiles = [
     { key: "articles", label: "Articles", n: o.articles, color: "var(--seq-5)", spark: series.map((b) => b.n),
-      sub: delta === null ? "collecting history" : `${delta >= 0 ? "▲" : "▼"} ${Math.abs(delta)}% vs previous ${state.days}d` },
+      sub: o.previous === null ? `no earlier ${rangeName(state.days)} to compare yet` : delta === null ? "too few earlier stories to compare" : `${delta >= 0 ? "▲" : "▼"} ${Math.abs(delta)}% vs previous ${rangeName(state.days)}` },
     { key: "critical", label: "Critical", n: o.critical, color: "var(--critical)", spark: series.map((b) => b.critical),
       sub: "exploited, CVSS 9+ or score 11+", filter: ["severity", "critical"] },
     { key: "high", label: "High priority", n: o.high_priority, color: "var(--serious)", spark: series.map((b) => b.high),
@@ -798,7 +799,7 @@ function drawCves() {
   }
   if (!rows.length) {
     sum.innerHTML = ""; box.hidden = false;
-    box.innerHTML = `<div class="empty">${place ? `No CVEs in ${esc(place)}'s news, and none in products by vendors based there, in the last ${state.days} days.
+    box.innerHTML = `<div class="empty">${place ? `No CVEs in ${esc(place)}'s news, and none in products by vendors based there, in the last ${rangeName(state.days)}.
       <button class="ghost wide-out" id="cve-all">Show CVEs from every country</button>` : "No CVEs mentioned in this range"}</div>`;
     const b = $("#cve-all"); if (b) b.addEventListener("click", () => setFilter("country", ""));
     return;
@@ -922,10 +923,11 @@ async function renderSources() {
 async function renderKeywords() {
   const { rows } = await api("keywords");
   const box = $("#keywords");
+  $("#keywords-hint").textContent = rows.some((r) => r.prev !== null) ? "vs the previous period · click to search" : "click to search";
   if (!rows.length) { box.innerHTML = `<div class="empty">No keywords yet</div>`; return; }
   box.innerHTML = rows.map((r) => {
     const d = r.n - r.prev;
-    const trend = r.prev === 0 ? `<span class="up">new</span>` : d > 0 ? `<span class="up">▲${d}</span>` : d < 0 ? `<span class="down">▼${-d}</span>` : "";
+    const trend = r.prev === null ? "" : r.prev === 0 ? `<span class="up">new</span>` : d > 0 ? `<span class="up">▲${d}</span>` : d < 0 ? `<span class="down">▼${-d}</span>` : "";
     return `<span class="chip" data-k="${esc(r.keyword)}">${esc(r.keyword)} <span class="n">${r.n}</span>${trend}</span>`;
   }).join("");
   box.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => { state.q = c.dataset.k; syncControls(); refresh(); }));
@@ -955,11 +957,11 @@ function drawWatch() {
     prof.innerHTML = `${COUNTRY_FLAG[e.country] || ""} <b>${esc(e.name)}</b>${e.ticker ? ` <small>${esc(e.ticker)}</small>` : ""}` +
       `${e.sector ? ` · ${esc(e.sector)}` : ""} · ${plural(d.incidents.length ? 1 + (d.incidents[0].others || []).length : 0, "incident")} · ` +
       `${plural(d.company.cves, "CVE")} (${fmt(d.company.product_cves)} in its products, the rest named in its reports)` +
-      `${d.company.exploited ? ` · <b>${d.company.exploited}</b> exploited` : ""} in the last ${d.days} days` +
+      `${d.company.exploited ? ` · <b>${d.company.exploited}</b> exploited` : ""} in the last ${rangeName(d.days)}` +
       ` · <a href="#cve-panel">CVEs below ↓</a>`;
   }
   const shown = is3dView ? Math.min(total, INC_LANES) : d.incidents.length;
-  $("#watch-hint").textContent = `${d.watched} companies watched (config/watchlist.toml) · last ${d.days} days` +
+  $("#watch-hint").textContent = `${d.watched} companies watched (config/watchlist.toml) · last ${rangeName(d.days)}` +
     (state.region === "Global" && !state.country ? " · international sources" : place ? ` · companies based in ${place}` : " · reports grouped per incident, sources in trust order") +
     (state.q ? ` · matching “${state.q}”` : "") +
     (total > shown ? ` · showing ${shown} of ${total} companies${is3dView ? ": Cards lists " + (total > d.incidents.length ? d.incidents.length : "all") : ""}` : "") +
@@ -978,7 +980,7 @@ function drawWatch() {
   if (!d.incidents.length) {
     box.innerHTML = state.region === "Global" && !state.country
       ? `<div class="empty">International sources report on companies from every region: the companies they covered are listed above.<br><small>Pick a region or country to see the incidents at companies based there.</small></div>`
-      : `<div class="empty">No incidents at watched companies${place ? ` based in ${esc(place)}` : ""} in the last ${d.days} days` +
+      : `<div class="empty">No incidents at watched companies${place ? ` based in ${esc(place)}` : ""} in the last ${rangeName(d.days)}` +
       (place && !d.watched_here ? `<br><small>The watchlist has no companies based in ${esc(place)} yet: add them to config/watchlist.toml</small>` : "") + `</div>`;
     return;
   }
