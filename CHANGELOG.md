@@ -4,6 +4,13 @@
 
 ### Collection
 
+* One bad item no longer stops a collection run. NUL and lone surrogates are removed from headlines, snippets and
+  publishers, and any other storage error is recorded as a failure of that source while the run continues
+  ([#58](https://github.com/carbon-evolution/THOTH/issues/58)).
+* Up to 2,000 items per source and run are kept (was 100), newest first whatever the feed's order, and a source that
+  still exceeds it logs `item cap reached, oldest items dropped`. Busy CERT feeds (Microsoft, JVN, CERT-Bund) lost
+  advisories before. The first run after upgrading stores more history from such feeds than usual
+  ([#59](https://github.com/carbon-evolution/THOTH/issues/59)).
 * `backfill --range FROM:TO` (repeatable) searches only the given dates instead of counting back from today, e.g.
   `make backfill ARGS="--range 2026-12-03:2026-12-07 --range 2026-12-11:2026-12-16"` to fill gaps in Topic Momentum
   without re-querying the days in between ([#54](https://github.com/carbon-evolution/THOTH/issues/54)).
