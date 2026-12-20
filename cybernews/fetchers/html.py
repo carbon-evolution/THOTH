@@ -11,13 +11,16 @@ Use only where the site's terms and robots.txt allow it.
 from __future__ import annotations
 
 import re
+from collections.abc import Iterator
 from datetime import datetime, timezone
 from urllib.parse import urljoin
 
 from ..cache import source_headers
 from .feed import clean
 
-A_RE = re.compile(r'<a\b[^>]*?href\s*=\s*["\']([^"\']+)["\'][^>]*>(.*?)</a>', re.S | re.I)
+A_OPEN = re.compile(r"<a\b", re.I)
+A_CLOSE = re.compile(r"</a>", re.I)
+HREF = re.compile(r"""href\s*=\s*["']([^"']+)["']""", re.I)
 DATE_RES = [
     re.compile(r"(?P<y>20\d{2})[-/.](?P<m>\d{1,2})[-/.](?P<d>\d{1,2})"),
     re.compile(r"(?P<y>20\d{2})年(?P<m>\d{1,2})月(?P<d>\d{1,2})日"),
@@ -32,6 +35,27 @@ FR_MONTHS.update({"fevrier": 2, "aout": 8, "decembre": 12})
 FR_DATE = re.compile(r"\b(?P<d>\d{1,2})(?:er)?\s+(?P<fr>%s)\s+(?P<y>20\d{2})\b" % "|".join(sorted(FR_MONTHS, key=len, reverse=True)), re.I)
 LEADING_INDEX = re.compile(r"^\d{1,3}\s+(?=\S)")
 TRAILING_DATE = re.compile(r"\s*(20\d{2}[-/.]\d{1,2}[-/.]\d{1,2})\s*$")
+
+
+def links(page: str) -> Iterator[tuple[int, int, str, str]]:
+    """(start, end, href, inner HTML) of every <a href="…">…</a>.
+
+    Walks the page once. A single regex for the whole element rescans the rest of the page from every <a that is
+    never closed, which took 7 s on a malformed 192 KB page (#62)."""
+    pos = 0
+    while m := A_OPEN.search(page, pos):
+        gt = page.find(">", m.end())
+        if gt < 0:
+            return
+        h = HREF.search(page, m.end(), gt)
+        if not h:
+            pos = gt + 1
+            continue
+        close = A_CLOSE.search(page, gt + 1)
+        if not close:
+            return
+        yield m.start(), close.end(), h[1], page[gt + 1:close.start()]
+        pos = close.end()
 
 
 def _container(page: str, start: int, end: int) -> str:
@@ -65,8 +89,7 @@ def fetch(source, http, cfg) -> list[dict]:
     pattern = re.compile(source.link_pattern)
     custom = re.compile(source.date_pattern) if source.date_pattern else None
     seen, items = set(), []
-    for m in A_RE.finditer(page):
-        href, inner = m.group(1), m.group(2)
+    for start, end, href, inner in links(page):
         if not pattern.search(href):
             continue
         url = urljoin(source.url, href.strip())
@@ -75,7 +98,7 @@ def fetch(source, http, cfg) -> list[dict]:
         if len(title) < 8 or url in seen:
             continue
         seen.add(url)
-        context = clean(_container(page, m.start(), m.end()), 600)
+        context = clean(_container(page, start, end), 600)
         published = date_in_text(raw_title, custom) or date_in_text(context, custom) or \
             (date_in_text(url, custom) if custom else None)  # a date written in the link itself (…/2026-11-01)
         if source.dated_only and not published:

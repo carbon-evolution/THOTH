@@ -14,6 +14,9 @@
 * `backfill --range FROM:TO` (repeatable) searches only the given dates instead of counting back from today, e.g.
   `make backfill ARGS="--range 2026-12-03:2026-12-07 --range 2026-12-11:2026-12-16"` to fill gaps in Topic Momentum
   without re-querying the days in between ([#54](https://github.com/carbon-evolution/THOTH/issues/54)).
+* A malformed HTML page or feed item parses in time proportional to its size (a broken 192 KB page took 7 s), a feed
+  followed by junk that repeats its closing tag keeps its items, and a failed Korea DART request is recorded as what it
+  was, still without the key ([#62](https://github.com/carbon-evolution/THOTH/issues/62)).
 
 ### Sources
 
