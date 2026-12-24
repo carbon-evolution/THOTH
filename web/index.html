@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="img/thoth-64.png">
 <link rel="apple-touch-icon" href="img/thoth-192.png">
 <meta name="description" content="THOTH: Threat Horizon Observation &amp; Tracking Hub. Global threat monitoring from local-language cyber news, CERT alerts and company filings.">
-<link rel="stylesheet" href="styles.css?v=20261210a">
+<link rel="stylesheet" href="styles.css?v=20261224c">
 </head>
 <body>
 <div class="viz-root">
@@ -114,15 +114,15 @@
   <p class="watch-covered" id="watch-covered" hidden></p>
   <div class="inc3d-wrap" id="inc3d-wrap">
     <div class="stage">
-      <div class="cv"><canvas id="inc3d" role="img" aria-label="How each watchlist incident spread: one lane per incident from its first report, one bead per report coloured by source type. The Cards view has the same data."></canvas>
+      <div class="cv"><canvas id="inc3d" role="img" aria-label="How each watchlist incident spread: one step per incident from its first report, one block per report coloured by source type. The Cards view has the same data."></canvas>
         <button id="inc-replay" class="ghost replay" title="Replay how the reports came in">↻ Replay</button></div>
       <aside class="inc3d-side" id="inc3d-side" aria-live="polite"></aside>
     </div>
     <div class="cve3d-legend" aria-hidden="true">
       <span><i class="dot" style="--c: var(--series-1)"></i>Official / filing</span><span><i class="dot" style="--c: var(--series-2)"></i>Security press &amp; research</span>
       <span><i class="dot" style="--c: var(--series-3)"></i>Tech &amp; investigative media</span><span><i class="dot" style="--c: var(--series-4)"></i>National media</span>
-      <span><i class="stem"></i>Column = reports at the same time · 📄 = company filing</span>
-      <span class="muted">Every lane starts at the incident's first report (time on a √ scale) · hover a bead for the report, click to open it · click a company to show its card · drag to tilt</span>
+      <span><i class="stem"></i>Block = one report, stacked when they came together · 📄 = company filing</span>
+      <span class="muted">Every step starts at the incident's first report (time on a √ scale) · hover a block for the report, click to open it · click a company to show its card · drag to tilt</span>
     </div>
   </div>
   <div id="watch" class="watch" hidden></div>
@@ -246,7 +246,7 @@
 </dialog>
 <div id="tip" class="tip" role="tooltip" hidden></div>
 </div>
-<script src="viz3d.js?v=20261210a"></script>
-<script src="app.js?v=20261210a"></script>
+<script src="viz3d.js?v=20261224c"></script>
+<script src="app.js?v=20261224c"></script>
 </body>
 </html>

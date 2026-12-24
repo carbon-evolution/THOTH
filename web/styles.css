@@ -620,7 +620,7 @@ span.sev.sev-critical { box-shadow: 0 0 10px rgba(239,68,68,.25); }
 .cve-panel > header { flex-wrap: wrap; gap: 8px 14px; }
 .cve-panel > header .seg { margin-left: auto; }
 .cve3d-wrap { position: relative; margin: 0 -8px; }
-.cve3d-wrap .stage { position: relative; height: 600px; display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 8px; }
+.cve3d-wrap .stage { position: relative; height: 600px; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) 330px; gap: 8px; }
 .cve3d-wrap .cv { position: relative; min-width: 0; }
 .cve3d-side { overflow: auto; padding: 4px 12px 8px 4px; }
 .cve3d-side h3 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; margin: 6px 0 10px; color: var(--text-primary); }
@@ -644,7 +644,8 @@ span.sev.sev-critical { box-shadow: 0 0 10px rgba(239,68,68,.25); }
 @keyframes pf-in { from { opacity: 0; transform: translateX(10px); } }
 @media (prefers-reduced-motion: reduce) { .cve3d-side li { animation: none; } }
 .cve3d-wrap[hidden] { display: none; }
-.cve3d-wrap canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+/* out of flow: an in-flow canvas stretches the row by its aspect ratio on wide windows */
+.cve3d-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
 .cve3d-wrap canvas.dragging { cursor: grabbing; }
 .cve3d-legend { padding: 4px 12px 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 14px;
   font-size: 11px; color: var(--text-secondary); pointer-events: none; }
@@ -656,7 +657,7 @@ span.sev.sev-critical { box-shadow: 0 0 10px rgba(239,68,68,.25); }
 .cve3d-legend .stem { width: 2px; height: 14px; background: linear-gradient(transparent, var(--accent)); }
 .cve3d-legend .bead { width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, var(--accent) 60%); box-shadow: 0 0 6px var(--accent); }
 .cve3d-legend .pulse { width: 12px; height: 6px; border-radius: 50%; border: 1.5px solid var(--critical); box-shadow: 0 0 0 2px color-mix(in srgb, var(--critical) 25%, transparent); }
-@media (max-width: 1100px) { .cve3d-wrap .stage { grid-template-columns: 1fr; height: auto; } .cve3d-wrap .cv { height: 460px; } .cve3d-side { max-height: 360px; } }
+@media (max-width: 1100px) { .cve3d-wrap .stage { grid-template: none / minmax(0, 1fr); height: auto; } .cve3d-wrap .cv { height: 460px; } .cve3d-side { max-height: 360px; } }
 .cve-lanes[hidden] { display: none; }
 
 /* Incident spread (3D view of the watchlist incidents) */
@@ -664,15 +665,15 @@ span.sev.sev-critical { box-shadow: 0 0 10px rgba(239,68,68,.25); }
 .watch-panel > header .seg { margin-left: auto; }
 .watch[hidden], .inc3d-wrap[hidden] { display: none; }
 .inc3d-wrap { margin: 0 -8px; }
-.inc3d-wrap .stage { height: 560px; display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 10px; }
+.inc3d-wrap .stage { height: clamp(560px, 34vw, max(560px, 78vh)); display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) 420px; gap: 10px; }
 .inc3d-wrap .cv { position: relative; min-width: 0; }
-.inc3d-wrap canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.inc3d-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
 .inc3d-wrap canvas.dragging { cursor: grabbing; }
 .inc3d-wrap .replay { position: absolute; right: 10px; top: 6px; font-size: 12px; }
 .inc3d-side { overflow: auto; padding: 2px 12px 8px 2px; }
 .inc3d-side .incident { animation: pf-in .45s both; }
 .cve3d-legend .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 6px var(--c); }
-@media (max-width: 1100px) { .inc3d-wrap .stage { grid-template-columns: 1fr; height: auto; } .inc3d-wrap .cv { height: 440px; } .inc3d-side { max-height: 520px; } }
+@media (max-width: 1100px) { .inc3d-wrap .stage { grid-template: none / minmax(0, 1fr); height: auto; } .inc3d-wrap .cv { height: 520px; } .inc3d-side { max-height: 520px; } }
 
 .cve-scope { margin: -4px 0 12px; font-size: 12px; color: var(--text-secondary); }
 .cve-scope[hidden] { display: none; }

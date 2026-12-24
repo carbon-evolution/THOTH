@@ -999,14 +999,14 @@ function drawCveViz(ts) {
 function drawSpriteScaled(c, sp, x, y, k) { const R = sp.R * k; c.drawImage(sp.cv, x - R, y - R, R * 2, R * 2); }
 
 /* ---------- Incident spread: 3D replay of how each watchlist incident spread ----------
-   One lane per incident on a glass floor; every lane starts at the incident's first report (x = 0), so lanes compare
-   how fast stories spread. x = time since the first report on a square-root scale (the first hours get room).
-   One bead per report, coloured by source tier; reports close in time stack into columns (bursts rise);
-   a company filing is a tall beacon. A playhead replays the spread; hover a bead for the report, click opens it. */
+   One step of a staircase per incident; every step starts at the incident's first report, so steps compare how fast
+   stories spread. x = time since the first report on a square-root scale (the first hours get room).
+   One block per report, coloured by source tier; reports close in time stack up (bursts rise); a company filing
+   carries a flag. A playhead replays the spread; hover a block for the report, click opens it. */
 const INC_TIER = ["--series-1", "--series-2", "--series-3", "--series-4"];  // same as the cards' tier dots
 const INC_LEVEL = { filing: "--accent", official: "--accent", confirmed: "--seq-6", corroborated: "--seq-4", claimed: "--warning", reported: "--text-dim" };
 const INC_TICKS = [[0, "first report"], [1, "+1 h"], [6, "+6 h"], [24, "+1 day"], [72, "+3 days"], [168, "+7 days"], [336, "+14 days"]];
-const incViz = { el: null, ctx: null, w: 0, h: 0, dpr: 1, lanes: [], beads: [], maxH: 1, yaw: -0.12, pitch: 0.82, drag: null,
+const incViz = { el: null, ctx: null, w: 0, h: 0, dpr: 1, lanes: [], beads: [], yaw: 0.35, pitch: 0.82, drag: null,
   idle: 0, raf: 0, visible: true, play0: 0, hover: null, hoverLane: -1, sel: 0, labelBoxes: [], cb: {}, spanH: 24 };
 const INC_PLAY = 7000;  // ms for one replay
 
@@ -1015,7 +1015,7 @@ function initIncViz(cb) {
   v.ctx = v.el.getContext("2d"); v.cb = cb || {};
   new ResizeObserver(() => {
     const b = v.el.parentElement; v.w = b.clientWidth; v.h = b.clientHeight; v.dpr = Math.min(2, devicePixelRatio || 1);
-    v.el.width = v.w * v.dpr; v.el.height = v.h * v.dpr; incVizKick(true);
+    v.el.width = v.w * v.dpr; v.el.height = v.h * v.dpr; incLayout(); incVizKick(true);
   }).observe(v.el.parentElement);
   new IntersectionObserver(([e]) => {
     const was = v.visible; v.visible = e.isIntersecting;
@@ -1056,7 +1056,7 @@ function incVizKick(redraw) {
   if (!v.raf && v.visible) v.raf = requestAnimationFrame(function loop(ts) {
     v.raf = 0; if (!v.visible) return;
     if (!frameDue(v, ts)) { v.raf = requestAnimationFrame(loop); return; }
-    if (!v.drag && ts > v.idle) v.yaw += (-0.12 + 0.1 * Math.sin(ts / 9000) - v.yaw) * 0.01;  // gentle sway
+    if (!v.drag && ts > v.idle) v.yaw += (0.35 + 0.12 * Math.sin(ts / 9000) - v.yaw) * 0.01;  // gentle sway
     const replaying = v.play0 && ts - v.play0 < INC_PLAY + 1500;
     drawIncViz(ts); if (motionOn() || v.drag || replaying) v.raf = requestAnimationFrame(loop);
   });
@@ -1064,43 +1064,50 @@ function incVizKick(redraw) {
 function incReplay() { incViz.play0 = performance.now(); incVizKick(true); }
 function incSelect(i) { incViz.sel = i; incVizKick(true); }
 
-function setIncViz(incidents, sel) {
-  const v = incViz, now = Date.now();
-  // the span of the axis: the longest incident (first report → now), at least 1 day, at most 14
-  const age = (i) => (now - Date.parse(i.first_seen)) / 3600e3;
-  v.spanH = clamp(Math.max(...incidents.map(age)), 24, 336);
-  const X = (h) => -1.5 + 3.0 * Math.sqrt(clamp(h, 0, v.spanH) / v.spanH);
-  v.X = X;
-  const n = incidents.length, BINS = 56;
-  v.lanes = incidents.map((inc, li) => {
-    const z = n === 1 ? 0 : 0.95 - (1.9 * li) / (n - 1);  // first incident in front
-    return { inc, z, color: INC_LEVEL[inc.level] || "--text-dim", end: X(age(inc)), last: X((Date.parse(inc.last_seen) - Date.parse(inc.first_seen)) / 3600e3) };
-  });
-  // beads, stacked per bin; tier 0 at the bottom of each stack
+/* Geometry: an oblique staircase. Every incident owns one step of equal height (R), biggest at the top; a step is a
+   tread (depth, `dep`) plus a riser (`front`), so the treads and risers join up. u = 0..1 along the time axis. There is
+   no perspective on purpose: rows never bunch up at the back (their names can't collide) and equal times line up. */
+function incLayout() {
+  const v = incViz, n = v.lanes.length; if (!n || !v.w) return;
+  v.LM = Math.round(clamp(v.w * 0.27, 124, 250)); v.x0 = v.LM + 14;
+  v.top = 46; v.R = Math.min(64, (v.h - v.top - 30) / n);
+  v.y0 = v.top + Math.max(0, (v.h - v.top - 30 - v.R * n) / 2);
+  v.W = Math.max(60, v.w - v.x0 - 34);
+  const BINS = clamp(Math.floor(v.W / 11), 16, 90);
+  v.bw = clamp((v.W / BINS) * 0.62, 4, 13);
   v.beads = []; let maxStack = 1;
   v.lanes.forEach((L, li) => {
     const t0 = Date.parse(L.inc.first_seen), bins = {};
     const pts = [...L.inc.timeline].sort((a, b) => a.tier - b.tier || Date.parse(a.t) - Date.parse(b.t));
     for (const p of pts) {
-      const hrs = (Date.parse(p.t) - t0) / 3600e3, x = X(hrs), b = Math.round(((x + 1.5) / 3.0) * BINS);
+      const hrs = (Date.parse(p.t) - t0) / 3600e3, u = v.X(hrs), b = Math.round(u * BINS);
       const k = (bins[b] = (bins[b] || 0) + 1);
       maxStack = Math.max(maxStack, k);
-      v.beads.push({ p, lane: li, x: -1.5 + (3.0 * b) / BINS, z: L.z, k: k - 1, hrs, reveal: Math.sqrt(clamp(hrs, 0, v.spanH) / v.spanH),
-        color: cssVar(INC_TIER[p.tier] || "--text-dim"), ph: hash01(li * 31 + k * 7.1 + hrs) * TAU, sx: 0, sy: 0, sr: 0 });
+      v.beads.push({ p, lane: li, u: b / BINS, k: k - 1, hrs, reveal: u, color: cssVar(INC_TIER[p.tier] || "--text-dim"), sx: 0, sy: 0 });
     }
   });
-  v.step = Math.min(0.07, 0.6 / maxStack);
-  v.maxY = Math.max(0.2, ...v.beads.map((b) => 0.03 + b.k * v.step + (b.p.filing ? 0.42 : 0))) + 0.08;
-  v.sel = clamp(sel || 0, 0, n - 1); v.hover = null; v.hoverLane = -1;
+  v.bh = Math.min(7, (v.R * 0.86) / maxStack);  // the tallest stack stays below the next step's blocks
+  v.hover = null;
+}
+function setIncViz(incidents, sel) {
+  const v = incViz, now = Date.now();
+  // the span of the axis: the longest incident (first report → now), at least 1 day, at most 14
+  const age = (i) => (now - Date.parse(i.first_seen)) / 3600e3;
+  v.spanH = clamp(Math.max(...incidents.map(age)), 24, 336);
+  v.X = (h) => Math.sqrt(clamp(h, 0, v.spanH) / v.spanH);
+  v.lanes = incidents.map((inc) => ({ inc, color: INC_LEVEL[inc.level] || "--text-dim", end: v.X(age(inc)),
+    last: Math.max(0.01, v.X((Date.parse(inc.last_seen) - Date.parse(inc.first_seen)) / 3600e3)) }));
+  incLayout();
+  v.sel = clamp(sel || 0, 0, incidents.length - 1); v.hover = null; v.hoverLane = -1;
   v.play0 = performance.now(); incVizKick(true);
 }
 function incHit(ev) {
   const v = incViz, r = v.el.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top;
   let best = null, bd = 1e9;
   for (const b of v.beads) {
-    if (!b.shown) continue;
-    const d = Math.hypot(b.sx - mx, b.sy - my);
-    if (d < Math.max(7, b.sr + 3) && d < bd) { bd = d; best = b; }
+    if (!b.shown || Math.abs(b.sx - mx) > v.bw / 2 + 3) continue;
+    const d = Math.abs(b.sy - my) + Math.abs(b.sx - mx) * 0.2;
+    if (Math.abs(b.sy - my) < v.bh / 2 + 4 && d < bd) { bd = d; best = b; }
   }
   return best;
 }
@@ -1109,146 +1116,122 @@ function incLaneHit(ev) {
   const l = v.labelBoxes.find((b) => mx >= b.x0 && mx <= b.x1 && my >= b.y0 && my <= b.y1);
   return l ? l.lane : -1;
 }
+function fitText(c, s, w) {  // shorten to w pixels with an ellipsis
+  if (c.measureText(s).width <= w) return s;
+  const ch = Array.from(s); while (ch.length > 1 && c.measureText(ch.join("") + "…").width > w) ch.pop();
+  return ch.join("").trimEnd() + "…";
+}
 
 function drawIncViz(ts) {
   const v = incViz, c = v.ctx;
   if (!c || !v.w) return;
   c.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); c.clearRect(0, 0, v.w, v.h);
-  if (!v.lanes.length) return;
+  if (!v.lanes.length || !(v.R > 0)) return;
   const light = isLight(), accent = cssVar("--accent"), hi = cssVar("--seq-6"), ink = cssVar("--text-secondary"), ink1 = cssVar("--text-primary");
-  const cy = Math.cos(v.yaw), sy = Math.sin(v.yaw), cp = Math.cos(v.pitch), sp = Math.sin(v.pitch), D = 5;
-  const topY = v.maxY;  // headroom: the tallest column or filing beacon
-  // fit: project the floor box corners (+ column headroom) at unit scale, then fit into the canvas (labels need the left)
-  let u0 = 1e9, u1 = -1e9, w0 = 1e9, w1 = -1e9;
-  for (const x of [-1.5, 1.55]) for (const z of [-1.15, 1.15]) for (const y of [0, topY]) {
-    const X = x * cy + z * sy, Z = -x * sy + z * cy, y1 = y * cp - Z * sp, z1 = y * sp + Z * cp, q = D / (D - z1);
-    u0 = Math.min(u0, X * q); u1 = Math.max(u1, X * q); w0 = Math.min(w0, -y1 * q); w1 = Math.max(w1, -y1 * q);
-  }
-  const LM = 215, RM = 20;
-  const k = Math.min((v.w - LM - RM) / (u1 - u0), (v.h - 56) / (w1 - w0)), f = k * D;
-  const ox = LM + (v.w - LM - RM) / 2 - (k * (u0 + u1)) / 2, oy = v.h / 2 - (k * (w0 + w1)) / 2 - 6;
-  const P = (x, y, z) => {
-    const X = x * cy + z * sy, Z = -x * sy + z * cy;
-    const y1 = y * cp - Z * sp, z1 = y * sp + Z * cp, s = f / (D - z1);
-    return [ox + X * s, oy - y1 * s, s / (f / D), z1];
-  };
+  const { R, W, bw, bh } = v, n = v.lanes.length;
+  const dep = R * clamp(0.3 + v.pitch * 0.4, 0.38, 0.74), front = R - dep, skew = clamp(dep * v.yaw * 1.6, -26, 26);
+  // u along time, d into the step (0 = front edge, 1 = back edge), h = pixels above the tread
+  const P = (li, u, d, h = 0) => [v.x0 + u * W + d * skew, v.y0 + li * R + dep - d * dep - h];
   const line = (a, b, col, w) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); };
+  const quad = (q, fill) => { c.beginPath(); q.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.fillStyle = fill; c.fill(); };
+  const down = ([x, y], dy) => [x, y + dy];
   const play = REDUCE ? 1.2 : (ts - v.play0) / INC_PLAY;  // 0 → 1 sweeps the axis; > 1 = done
+  const ticks = INC_TICKS.filter(([h]) => h <= v.spanH * 1.01);
+  const box = (li, u, h, hgt, col, w = bw) => {  // a block standing on the middle of the tread
+    const dx = skew * 0.3, dy = dep * 0.3, [x, y] = P(li, u, 0.32, h), a = x - w / 2, b = x + w / 2, t = y - hgt;
+    c.fillStyle = col; c.fillRect(a, t, w, hgt);
+    const s = dx >= 0 ? b : a;
+    const side = [[s, t], [s + dx, t - dy], [s + dx, y - dy], [s, y]], cap = [[a, t], [b, t], [b + dx, t - dy], [a + dx, t - dy]];
+    quad(side, col); quad(side, "rgba(0,0,0,.42)"); quad(cap, col); quad(cap, "rgba(255,255,255,.32)");
+    return [x, y - hgt / 2];
+  };
 
-  // floor
-  {
-    const q = [P(-1.6, 0, 1.15), P(1.6, 0, 1.15), P(1.6, 0, -1.15), P(-1.6, 0, -1.15)];
-    const g = c.createLinearGradient(0, q[2][1], 0, q[0][1]);
-    g.addColorStop(0, rgba(accent, 0.02)); g.addColorStop(1, rgba(accent, light ? 0.1 : 0.12));
-    c.beginPath(); q.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.fillStyle = g; c.fill();
-    line(q[0], q[1], rgba(hi, light ? 0.55 : 0.6), 1.3); line(q[3], q[2], rgba(hi, 0.18), 1);
-  }
-  // time ticks across the floor
-  c.font = "10px system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "top";
-  let lastLab = -1e9;
-  for (const [h, lab] of INC_TICKS) {
-    if (h > v.spanH * 1.01) continue;
-    const x = v.X(h), a = P(x, 0, 1.15), b = P(x, 0, -1.15);
-    line(a, b, rgba(hi, h === 0 ? 0.5 : light ? 0.2 : 0.14), h === 0 ? 1.4 : 1);
-    const w = c.measureText(lab).width;
-    if (a[0] - w / 2 < lastLab + 8) continue;  // too close to the previous label
-    c.fillStyle = h === 0 ? ink1 : ink; c.fillText(lab, a[0], a[1] + 6); lastLab = a[0] + w / 2;
-  }
-  // playhead
-  if (play >= 0 && play <= 1) {
-    const x = -1.5 + 3.0 * play, a = P(x, 0, 1.15), b = P(x, 0, -1.15), top = P(x, 0.5, -1.15);
-    const g = c.createLinearGradient(a[0], a[1], top[0], top[1]); g.addColorStop(0, rgba(accent, 0.5)); g.addColorStop(1, rgba(accent, 0));
-    c.fillStyle = g; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(top[0], top[1]); c.closePath(); c.fill();
-    line(a, b, rgba(accent, 0.9), 1.6);
-  }
-
-  // lanes: track to "now", a lit fuse over the reporting period with a spark running along it
-  v.lanes.forEach((L, li) => {
-    const col = cssVar(L.color), on = li === v.sel || li === v.hoverLane;
-    const a = P(-1.5, 0, L.z), e = P(L.end, 0, L.z), l = P(Math.max(L.last, -1.47), 0, L.z);
-    if (on) {  // selected lane: a lit strip
-      const q = [P(-1.55, 0, L.z + 0.09), P(L.end + 0.04, 0, L.z + 0.09), P(L.end + 0.04, 0, L.z - 0.09), P(-1.55, 0, L.z - 0.09)];
-      c.beginPath(); q.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.fillStyle = rgba(col, light ? 0.14 : 0.13); c.fill();
+  const tags = [], byLane = v.lanes.map(() => []);
+  for (const b of v.beads) byLane[b.lane].push(b);
+  v.lanes.forEach((L, li) => {  // back (top) step first
+    const col = cssVar(L.color), on = li === v.sel, lit = on || li === v.hoverLane;
+    const f0 = P(li, -0.012, 0), f1 = P(li, 1.012, 0), b1 = P(li, 1.012, 1), b0 = P(li, -0.012, 1);
+    quad([f0, f1, b1, b0], rgba(accent, light ? 0.1 : 0.085));
+    const g = c.createLinearGradient(0, f0[1], 0, f0[1] + front);
+    g.addColorStop(0, rgba(accent, light ? 0.24 : 0.2)); g.addColorStop(1, rgba(accent, light ? 0.13 : 0.05));
+    quad([f0, f1, down(f1, front), down(f0, front)], g);
+    if (lit) quad([f0, f1, b1, b0], rgba(col, light ? 0.18 : 0.14));
+    for (const [h] of ticks) {  // time lines climb the stairs
+      const a = P(li, v.X(h), 0), s = rgba(hi, light ? 0.3 : 0.16); line(a, P(li, v.X(h), 1), s, 1); line(a, down(a, front), s, 1);
     }
-    c.setLineDash([2, 5]); line(a, e, rgba(col, 0.35), 1); c.setLineDash([]);
-    line(a, l, rgba(col, 0.25), 6); line(a, l, rgba(col, on ? 0.95 : 0.7), 1.6);
+    line(f0, f1, rgba(lit ? col : hi, lit ? 0.95 : light ? 0.45 : 0.32), lit ? 1.6 : 1);
+    // the reporting period (first → last report), then dashes up to "now"
+    const y32 = 0.32, a = P(li, 0, y32), l = P(li, L.last, y32), e = P(li, L.end, y32);
+    line(a, l, rgba(col, lit ? 0.5 : 0.28), 4);
+    if (L.end > L.last) { c.setLineDash([2, 5]); line(l, e, rgba(col, 0.45), 1); c.setLineDash([]); }
+    line(P(li, L.end, 0.05), P(li, L.end, 0.95), rgba(ink, 0.8), 1.2);
     if (!REDUCE) {
-      const u = ((ts / 2600) + li * 0.37) % 1, sx = -1.5 + (Math.max(L.last, -1.47) + 1.5) * u, sp1 = P(sx, 0, L.z);
-      drawSpriteScaled(c, glowSprite(col, 4, v.dpr), sp1[0], sp1[1], 0.55 * sp1[2]);
+      const sp = P(li, L.last * (((ts / 2600) + li * 0.37) % 1), y32);
+      drawSpriteScaled(c, glowSprite(col, 4, v.dpr), sp[0], sp[1], 0.5);
     }
-    // "now" marker at the end of the lane
-    const nb = P(L.end, 0, L.z), nt = P(L.end, 0.06, L.z);
-    line(nb, nt, rgba(ink, 0.7), 1);
-    // first-report ripple
-    const ph = REDUCE ? 0.5 : ((ts / 2400) + li * 0.21) % 1, rr = 0.03 + ph * 0.1;
-    const ring = Array.from({ length: 21 }, (_, i) => P(-1.5 + rr * Math.cos((i / 20) * TAU), 0, L.z + rr * 0.6 * Math.sin((i / 20) * TAU)));
-    c.strokeStyle = rgba(col, (1 - ph) * 0.8); c.lineWidth = 1.2; c.beginPath(); ring.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke();
-  });
-
-  // beads, far → near
-  for (const b of v.beads) {
-    const t = REDUCE ? 1 : clamp((play - b.reveal) * INC_PLAY / 450, 0, 1);  // drop-in after the playhead passes
-    b.shown = t > 0;
-    const drop = (1 - easeOut(t)) * 0.35;
-    const y = 0.03 + b.k * v.step + drop + (REDUCE ? 0 : 0.008 * Math.sin(ts / 900 + b.ph));
-    const q = P(b.x, y, b.z); b.sx = q[0]; b.sy = q[1]; b.sr = (b.p.filing ? 6 : 4.2) * q[2]; b.z1 = q[3]; b.t = t; b.base = P(b.x, 0, b.z);
-  }
-  const order = v.beads.filter((b) => b.shown).sort((a, b) => a.z1 - b.z1), tags = [];
-  for (const b of order) {
-    const L = v.lanes[b.lane], dim = v.hoverLane >= 0 && b.lane !== v.hoverLane ? 0.35 : 1;
-    c.globalAlpha = b.t * dim;
-    if (b.k === 0) {  // a column: a faint stem from the floor
-      const top = v.beads.filter((x) => x.lane === b.lane && x.x === b.x).reduce((m, x) => Math.max(m, x.k), 0);
-      if (top > 0) { const tp = P(b.x, 0.03 + top * v.step, b.z); line(b.base, tp, rgba(cssVar(L.color), 0.35), 1); }
+    if (play >= 0 && play <= 1) {
+      const p0 = P(li, play, 0); line(p0, P(li, play, 1), rgba(accent, 0.95), 1.6); line(p0, down(p0, front), rgba(accent, 0.7), 1.6);
     }
-    if (b.p.filing) {  // a filing: a beacon pillar with a document tag
-      const tp = P(b.x, 0.03 + b.k * v.step + 0.4, b.z);
-      const g = c.createLinearGradient(b.base[0], b.base[1], tp[0], tp[1]); g.addColorStop(0, rgba(b.color, 0.9)); g.addColorStop(1, rgba(b.color, 0));
-      c.strokeStyle = g; c.lineWidth = 3; c.beginPath(); c.moveTo(b.base[0], b.base[1]); c.lineTo(tp[0], tp[1]); c.stroke();
-      tags.push([tp[0], tp[1], b.t * dim]);
+    // blocks: neighbours overlap towards the skew, stacks grow upwards
+    c.globalAlpha = v.hoverLane >= 0 && li !== v.hoverLane ? 0.35 : 1;
+    const dim = c.globalAlpha;
+    for (const b of byLane[li].sort((p, q) => (skew >= 0 ? p.u - q.u : q.u - p.u) || p.k - q.k)) {
+      const t = REDUCE ? 1 : clamp((play - b.reveal) * INC_PLAY / 450, 0, 1);  // drop in after the playhead passes
+      b.shown = t > 0; if (!b.shown) continue;
+      c.globalAlpha = t * dim;
+      const drop = (1 - easeOut(t)) * R * 0.8;
+      [b.sx, b.sy] = box(li, b.u, b.k * bh + drop, Math.max(1.5, bh - 0.8), b.color);
+      if (b.p.filing) tags.push([b, t * dim]);
     }
-    const land = REDUCE || b.t >= 1 ? 0 : 1 - b.t;  // landing ripple
-    if (land > 0 && b.k === 0) {
-      const rr = 0.015 + (1 - land) * 0.06, pts = Array.from({ length: 17 }, (_, i) => P(b.x + rr * Math.cos((i / 16) * TAU), 0, b.z + rr * 0.6 * Math.sin((i / 16) * TAU)));
-      c.strokeStyle = rgba(b.color, land); c.lineWidth = 1; c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke();
-    }
-    drawSpriteScaled(c, glowSprite(b.color, 6, v.dpr), b.sx, b.sy, (b.sr / 6) * (b === v.hover ? 1.6 : 1));
     c.globalAlpha = 1;
-  }
-  // filing tags on top of everything
-  c.font = "600 10.5px system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "bottom";
-  for (const [x, y, a] of tags) {
-    c.globalAlpha = a; c.fillStyle = rgba(light ? "#ffffff" : "#081118", 0.8);
-    c.beginPath(); c.roundRect(x - 30, y - 18, 60, 16, 4); c.fill();
-    c.fillStyle = ink1; c.fillText("📄 filing", x, y - 3); c.globalAlpha = 1;
-  }
-  // hovered report: tag
-  if (v.hover) {
-    const b = v.hover, txt = b.p.outlet || "", sub = b.hrs < 1 ? "within the first hour" : `+${b.hrs < 48 ? Math.round(b.hrs) + " h" : Math.round(b.hrs / 24) + " days"} after the first report`;
-    c.font = "600 11px system-ui, sans-serif"; const w = Math.max(c.measureText(txt).width, sub.length * 5.6) + 14, x = b.sx + 12, y = b.sy - 34;
-    line([b.sx, b.sy], [x, y + 14], rgba(b.color, 0.8), 1);
-    c.fillStyle = rgba(light ? "#ffffff" : "#081118", 0.9); c.beginPath(); c.roundRect(x, y, w, 30, 5); c.fill(); c.strokeStyle = rgba(b.color, 0.7); c.stroke();
-    c.textAlign = "left"; c.textBaseline = "middle"; c.fillStyle = ink1; c.fillText(txt, x + 7, y + 10);
-    c.font = "10px system-ui, sans-serif"; c.fillStyle = ink; c.fillText(sub, x + 7, y + 22);
-  }
-  // lane labels at the left end (click to select)
-  v.labelBoxes = [];
-  v.lanes.forEach((L, li) => {
-    const [x, y, sc] = P(-1.62, 0, L.z), inc = L.inc, on = li === v.sel, col = cssVar(L.color);
-    const flag = (typeof COUNTRY_FLAG !== "undefined" && COUNTRY_FLAG[inc.entity.country]) || "";
-    const t1 = `${flag} ${inc.entity.name}`, t2 = `${inc.reports} report${inc.reports === 1 ? "" : "s"} · ${inc.outlets} outlet${inc.outlets === 1 ? "" : "s"} · ${inc.level}`;
-    const fs = clamp(11 * sc, 10, 13.5);
-    c.font = `600 ${fs}px system-ui, sans-serif`; const w1 = c.measureText(t1).width; c.font = "10px system-ui, sans-serif";
-    const w = Math.max(w1, c.measureText(t2).width) + 22, x1 = x - 8, x0 = x1 - w, y0 = y - 16, y1 = y + 16;
-    v.labelBoxes.push({ x0, x1, y0, y1, lane: li });
-    c.fillStyle = rgba(light ? "#ffffff" : "#081118", on ? 0.92 : 0.7); c.strokeStyle = rgba(on ? col : hi, on ? 0.95 : 0.3); c.lineWidth = on ? 1.5 : 1;
-    c.beginPath(); c.roundRect(x0, y0, w, y1 - y0, 7); c.fill(); c.stroke();
-    c.fillStyle = col; c.beginPath(); c.roundRect(x0, y0, 4, y1 - y0, [7, 0, 0, 7]); c.fill();
-    c.textAlign = "left"; c.textBaseline = "middle";
-    c.font = `600 ${fs}px system-ui, sans-serif`; c.fillStyle = ink1; c.fillText(t1, x0 + 12, y - 6);
-    c.font = "10px system-ui, sans-serif"; c.fillStyle = ink; c.fillText(t2, x0 + 12, y + 8);
-    line([x1, y], [x + 2, y], rgba(col, 0.6), 1);
   });
+  // time axis under the last step
+  c.font = "10.5px system-ui, sans-serif"; c.textBaseline = "top";
+  let lastLab = -1e9;
+  for (const [h, lab] of ticks) {
+    const [x, y] = P(n - 1, v.X(h), 0), w = c.measureText(lab).width, x0 = clamp(x - (h ? w / 2 : 0), 0, v.w - w - 2);
+    if (x0 < lastLab + 8) continue;  // too close to the previous label
+    c.textAlign = "left"; c.fillStyle = h === 0 ? ink1 : ink; c.fillText(lab, x0, y + front + 7); lastLab = x0 + w;
+  }
+  // company filings: a flag above the block
+  c.font = "600 10.5px system-ui, sans-serif"; c.textAlign = "left"; c.textBaseline = "middle";
+  for (const [b, a] of tags) {
+    c.globalAlpha = a; const x = Math.min(b.sx, v.w - 62), y = b.sy - Math.min(30, R * 0.62);
+    line([b.sx, b.sy], [b.sx, y], b.color, 1.5);
+    c.fillStyle = rgba(light ? "#ffffff" : "#081118", 0.9); c.strokeStyle = b.color; c.lineWidth = 1;
+    c.beginPath(); c.roundRect(x, y - 8, 58, 16, 4); c.fill(); c.stroke();
+    c.fillStyle = ink1; c.fillText("📄 filing", x + 5, y + 0.5); c.globalAlpha = 1;
+  }
+  // names: one fixed column, one row per step
+  v.labelBoxes = [];
+  const two = R >= 35, lh = Math.min(two ? 36 : 24, R - 3), x1 = v.LM, xa = 6, tw = x1 - xa - 18;
+  v.lanes.forEach((L, li) => {
+    const inc = L.inc, on = li === v.sel, lit = on || li === v.hoverLane, col = cssVar(L.color), y = P(li, 0, 0.32)[1], y0 = y - lh / 2;
+    const flag = (typeof COUNTRY_FLAG !== "undefined" && COUNTRY_FLAG[inc.entity.country]) || "";
+    v.labelBoxes.push({ x0: xa, x1, y0: y - R / 2, y1: y + R / 2, lane: li });
+    c.fillStyle = rgba(light ? "#ffffff" : "#081118", on ? 0.95 : 0.6); c.strokeStyle = rgba(lit ? col : hi, lit ? 0.95 : 0.22); c.lineWidth = on ? 1.5 : 1;
+    c.beginPath(); c.roundRect(xa, y0, x1 - xa, lh, 7); c.fill(); c.stroke();
+    c.fillStyle = col; c.beginPath(); c.roundRect(xa, y0, 4, lh, [7, 0, 0, 7]); c.fill();
+    c.font = "600 12px system-ui, sans-serif"; c.fillStyle = ink1; c.fillText(fitText(c, `${flag} ${inc.entity.name}`, tw), xa + 12, two ? y - 7 : y + 0.5);
+    if (two) {
+      const s = (k, w) => `${k} ${w}${k === 1 ? "" : "s"}`;
+      c.font = "10.5px system-ui, sans-serif"; c.fillStyle = ink;
+      const parts = [s(inc.reports, "report"), s(inc.outlets, "outlet"), inc.level];
+      while (parts.length > 1 && c.measureText(parts.join(" · ")).width > tw) parts.pop();  // narrow column: drop, don't cut
+      c.fillText(parts.join(" · "), xa + 12, y + 8);
+    }
+    line([x1, y], P(li, 0, 0.32), rgba(col, 0.55), 1);
+  });
+  // hovered report: outline + tag, kept inside the canvas
+  if (v.hover && v.hover.shown) {
+    const b = v.hover, txt = b.p.outlet || "", sub = b.hrs < 1 ? "within the first hour" : `+${b.hrs < 48 ? Math.round(b.hrs) + " h" : Math.round(b.hrs / 24) + " days"} after the first report`;
+    c.strokeStyle = ink1; c.lineWidth = 1.5; c.strokeRect(b.sx - bw / 2 - 1, b.sy - bh / 2 - 1, bw + 2, bh + 2);
+    c.font = "10px system-ui, sans-serif"; const ws = c.measureText(sub).width; c.font = "600 11px system-ui, sans-serif";
+    const w = Math.max(c.measureText(txt).width, ws) + 14, x = clamp(b.sx + 12, 2, v.w - w - 2), y = Math.max(2, b.sy - 40);
+    c.fillStyle = rgba(light ? "#ffffff" : "#081118", 0.94); c.strokeStyle = rgba(b.color, 0.8); c.lineWidth = 1;
+    c.beginPath(); c.roundRect(x, y, w, 30, 5); c.fill(); c.stroke();
+    c.fillStyle = ink1; c.fillText(txt, x + 7, y + 10); c.font = "10px system-ui, sans-serif"; c.fillStyle = ink; c.fillText(sub, x + 7, y + 22);
+  }
 }
 
 MOTION.kicks.push(() => terrainKick(), () => streamKick(), () => cveVizKick(), () => incVizKick(), () => requestRender());
