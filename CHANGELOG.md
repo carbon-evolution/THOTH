@@ -2,8 +2,16 @@
 
 ## Unreleased
 
+### Changed
+
+* **Watchlist incidents** in 3D is now a staircase: one step per company with its name in a fixed column, and one block
+  per report. Company names no longer overlap in smaller windows
+  ([#82](https://github.com/carbon-evolution/THOTH/issues/82)).
+
 ### Fixed
 
+* The 3D views of **Watchlist incidents** and **CVEs in the news** stay inside their panels on wide windows
+  ([#82](https://github.com/carbon-evolution/THOTH/issues/82)).
 * **CVEs in the news** shows every severity at 30 and 90 days. Critical CVEs used to fill the whole list, so medium and
   high ones disappeared, and the totals counted only the CVEs that were sent
   ([#78](https://github.com/carbon-evolution/THOTH/issues/78)).
