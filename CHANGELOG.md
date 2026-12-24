@@ -10,6 +10,8 @@
 
 ### Fixed
 
+* Company names that end in PLC ("Barclays PLC") are no longer filed under **OT / ICS security**. Run `make reclassify`
+  to correct stored articles ([#85](https://github.com/carbon-evolution/THOTH/issues/85)).
 * The 3D views of **Watchlist incidents** and **CVEs in the news** stay inside their panels on wide windows
   ([#82](https://github.com/carbon-evolution/THOTH/issues/82)).
 * **CVEs in the news** shows every severity at 30 and 90 days. Critical CVEs used to fill the whole list, so medium and

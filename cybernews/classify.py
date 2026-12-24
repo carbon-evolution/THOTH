@@ -21,6 +21,25 @@ CVE_RE = re.compile(r"\bCVE-(\d{4})-(\d{4,7})\b", re.I)
 # Categories that on their own are too generic to prove an article is about security.
 WEAK = {"cloud", "identity", "network", "regulation", "ai"}
 
+# "PLC" is a programmable logic controller, and also the suffix of British-style company names ("Barclays PLC").
+PLC_RE = re.compile(r"(?<![A-Za-z0-9])PLC(?![A-Za-z0-9])")
+_NAME_BEFORE = re.compile(r"[A-Z][A-Za-z0-9&'’.\-]*[ \u00a0]+$")
+_CONTROLLER_AFTER = re.compile(
+    r"\W{0,3}(?:flaw|vulnerab|bug|firmware|malware|exploit|program|logic|device|controller|variable|code|network)", re.I)
+_INDUSTRIAL = re.compile(
+    r"\b(?:industrial|controllers?|automation|SCADA|ICS|OT|HMIs?|Modbus|DNP3|PROFINET|CODESYS|SIMATIC|S7|PLCs|"
+    r"Siemens|Rockwell|Allen-Bradley|Schneider|Modicon|Unitronics|Omron|Mitsubishi|Beckhoff|WAGO|Phoenix Contact|"
+    r"water (?:system|utilit|treatment)\w*)\b|工控|工業控制|工业控制|制御|산업", re.I)
+
+
+def plc_is_controller(text: str) -> bool:
+    """Does "PLC" mean a controller here? Not when every PLC follows a capitalised name and nothing in the text is
+    industrial: that is a company."""
+    if _INDUSTRIAL.search(text):
+        return True
+    return any(not _NAME_BEFORE.search(text[max(0, m.start() - 80):m.start()]) or _CONTROLLER_AFTER.match(text, m.end())
+               for m in PLC_RE.finditer(text))
+
 
 @dataclass
 class Match:
@@ -67,6 +86,8 @@ class Classifier:
             n = 0
             for term, rx, needle in rules:
                 if (rx.search(text) if rx else needle in low):
+                    if term == "PLC" and not plc_is_controller(text):
+                        continue
                     n += 1
                     kws.append(term)
                     if cat not in WEAK and term not in self.ambiguous:
