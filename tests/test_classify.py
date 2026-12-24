@@ -27,6 +27,16 @@ class ClassifierTest(unittest.TestCase):
         self.assertNotIn("identity", self.clf.classify("New spam filter launched").categories)
         self.assertIn("ot", self.clf.classify("SCADA systems at water utility hit").categories)
 
+    def test_plc_company_suffix_is_not_a_controller(self):
+        for title in ("Barclays PLC reports a data breach", "Fidelity Bank Ghana PLC lists on GSE",
+                      "Inception ransomware group claims AstraZeneca PLC on its leak site",
+                      "Jet2 PLC (JET2.L) | Stock Price & Latest News"):
+            self.assertNotIn("ot", self.clf.classify(title).categories, title)
+        for title in ("Hackers hit Rockwell PLC at a plant", "AI-Assisted Intrusions and PLC Vulnerabilities",
+                      "Critical PLC flaws found", "逾2,000臺PLC遭鎖定", "ソフトウェアPLCへの攻撃", "소프트웨어 PLC 공격",
+                      "Barclays PLC invests in SCADA security"):
+            self.assertIn("ot", self.clf.classify(title).categories, title)
+
     def test_cve_extraction(self):
         m = self.clf.classify("Patch now: cve-2026-12345 exploited")
         self.assertEqual(m.cves, ["CVE-2026-12345"])

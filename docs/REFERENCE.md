@@ -226,7 +226,8 @@ from the text ("Published date: 22 November 2026"); non-standard date formats ar
 
 Keywords: each `config/keywords/<lang>.toml` holds the 12 topic ids plus an `_ambiguous`
 list. Ambiguous words, such as 漏洞 meaning "loophole", still tag a topic but cannot on their
-own pull a mainstream story in.
+own pull a mainstream story in. "PLC" counts as a controller only when the text shows it is one, because British-style
+company names end in PLC too ("Barclays PLC").
 
 **Importance score (0–15):**
 - priority: P1 3 · P2 2 · P3 1
