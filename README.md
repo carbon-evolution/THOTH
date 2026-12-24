@@ -106,13 +106,14 @@ the URL, so you can bookmark or share a view.
 
 ### 2. Watchlist incidents
 
-![Watchlist incidents in 3D: one lane per company, beads for each report on a time axis](docs/screenshots/watchlist.png)
+![Watchlist incidents in 3D: a staircase with one step per company and one block per report on a time axis](docs/screenshots/watchlist.png)
 
-The **3D view** draws one lane per incident at a watched company (about 2,000 companies in `config/watchlist.toml`,
-from Taiwan, Japan, Korea and the rest of APAC to Europe, the Americas and the Middle East). Every report is a bead on
-a time axis that starts at the first report, coloured by source tier: official or filing, security press, tech
-media, national media. You can see how fast a breach spread and who broke it. Click a company to open its card on the
-right: headline, number of reports, outlets, languages and countries, the outlets grouped by tier, and the topics.
+The **3D view** is a staircase: one step per incident at a watched company, the biggest at the top (about 2,200
+companies in `config/watchlist.toml`, from Taiwan, Japan, Korea and the rest of APAC to Europe, the Americas and the
+Middle East). Every report is a block on a time axis that starts at the first report, coloured by source tier: official
+or filing, security press, tech media, national media. Reports that came close together stack up, and a flag marks a
+company filing. You can see how fast a breach spread and who broke it. Click a company to open its card (beside the
+staircase, or below it in a narrow window): headline, number of reports, outlets, languages and countries, the outlets grouped by tier, and the topics.
 
 ![Watchlist incidents as cards, filtered to the Middle East](docs/screenshots/watchlist-cards.png)
 
@@ -452,7 +453,7 @@ CDN, no fonts, no analytics.
 * **One request per panel.** Each panel calls its own endpoint with the same filters. Identical requests within 60
   seconds are answered from memory, concurrent duplicates share one fetch, and responses to an outdated filter are
   discarded.
-* **3D without WebGL.** The globe, incident lanes, CVE rings, ransomware attack map, topic terrain and signal stream are drawn on a 2D canvas
+* **3D without WebGL.** The globe, incident staircase, CVE rings, ransomware attack map, topic terrain and signal stream are drawn on a 2D canvas
   with a small hand-written projection. That keeps the page light, works in every browser and needs no GPU.
 * **Built for reading.** Each visual answers one question, and every number links to the stories behind it. Click a
   country, topic, keyword, CVE or company to filter the whole page.
