@@ -378,33 +378,23 @@ cache never touch the internet, and only the collector is allowed out.
 
 ### Network diagram
 
-![THOTH network diagram: browser, nginx, API, Postgres, Redis, collector, optional Caddy, Prometheus and Grafana, and the outside sources, with ports](docs/img/network-diagram.png)
+![THOTH architecture: the browser reaches nginx on port 8787, nginx passes API calls to FastAPI, which reads Postgres and Redis; the collector fetches from 909 news sources and writes to Postgres; Caddy, Grafana, Prometheus and the backup and Horus exports are optional](docs/img/architecture.svg)
 
 The dashboard is served by nginx on port 8787, which passes API calls to the read-only FastAPI service. The collector is
 the only service that fetches from the 909 enabled sources. Dashed lines are optional: Caddy (the `public` profile),
 Prometheus and Grafana (the `monitoring` profile), the backup script, and the incident export used by
-[Horus](https://github.com/carbon-evolution/horus).
+[Horus](https://github.com/carbon-evolution/horus). [OSIRIS](https://github.com/carbon-evolution/osiris) can also read
+the news through the same API on port 8787.
 
 ### Data flow
 
-```
-                    ┌──────────────── internet (egress network: collector only) ─────────────────┐
-                    │  909 sources: RSS · Google News (local language) · CERT/government pages ·  │
-                    │  CISA KEV · NVD · filings (MOPS, SEC EDGAR, DART) · ransomware.live         │
-                    └──────────────────────────────────▲──────────────────────────────────────────┘
-                                                       │ polite: per-host pacing, ETag/304, back-off
-  config/*.toml ──► collector (Python) ──fetch──────────┘
-  (sources, 49     │ classify → score → CVE → vendor → country → watchlist + ransomware group match
-   keyword files,  ▼
-   watchlist,    PostgreSQL 17 ◄──── migrate (one-shot SQL migrations)
-   vendors,        │  (internal network, no host port)        Redis 8: HTTP cache, host pacing,
-   actors)         │
-                   ▼                                          heartbeat, API cache
-               api (FastAPI, read-only) ──► nginx (static dashboard + API proxy, micro-cache)
-                                                 │  127.0.0.1:8787 only
-                                                 ▼
-                                             browser (plain JS + canvas)
-```
+![THOTH data flow: fetchers collect stories from 909 sources, the classifier filters, scores and tags each headline using the keyword and watchlist files, Postgres stores the kept stories, and the API answers the dashboard from Redis or, on a miss, from Postgres](docs/img/data-flow.svg)
+
+The fetchers pace requests per host, revalidate with ETag/304 and back off when a source fails. Sources are RSS feeds,
+Google News in the local language, CERT and government pages, CISA KEV, NVD, company filings (MOPS, SEC EDGAR, DART) and
+ransomware.live. The classifier works from the `config/*.toml` files and drops off-topic items from general news
+sources. Only the headline, snippet and link are stored. Redis holds the HTTP cache, host pacing, the collector's
+heartbeat and the API cache.
 
 ### Backend design
 
