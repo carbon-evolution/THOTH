@@ -2,7 +2,7 @@
 # One image runs the API, the collector and one-off CLI tasks (migrate, check, ...).
 
 # ---------- build: resolve wheels into a virtualenv ----------
-FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS build
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS build
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /build
 # requirements*.txt are compiled from requirements*.in by `make lock` (pip-compile --generate-hashes):
@@ -26,7 +26,7 @@ FROM build AS venv
 RUN rm -rf /venv/lib/python*/site-packages/pip /venv/lib/python*/site-packages/pip-*.dist-info /venv/bin/pip*
 
 # ---------- runtime ----------
-FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS runtime
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS runtime
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="cybernews" \
       org.opencontainers.image.description="Cyber News Observatory: collector + API" \
