@@ -525,10 +525,11 @@ TDNET_NOTICE = re.compile(r"お知らせ|お詫び|ご報告|について|最終
 FILING_NOT_INCIDENT = re.compile(r"主管異動|資安長異動|資訊安全.{0,4}主管.{0,4}異動")
 FILER_TICKER = re.compile(r"[(（](\d{4,6})[)）]")
 # Headlines about a company's own security products, research, forecasts or awards: they mention attacks but are
-# not an attack on the company (Hitachi launching a monitoring technology, a "hackathon" 黑客松, an award).
+# not an attack on the company (Hitachi launching a monitoring technology, a "hackathon" 黑客松, an award). Korean broker notes
+# on who gains from hacking fears (수혜 beneficiary, 목표가 price target) are the same.
 NOT_INCIDENT = re.compile(r"提供開始|を開発|技術開発|受賞|アワード|予測|セミナー|ウェビナー|構想を発表|預測|预测|黑客松|駭客松|"
                           r"hackathon|award|forecast|predict|webinar|partnership|"
-                          r"출시|수상|전망|협약|세미나|칼럼|컬럼|인터뷰|기고|콘퍼런스|컨퍼런스|포럼|전략|"
+                          r"출시|수상|전망|협약|수혜|목표가|인증 ?획득|실증|(?<![A-Za-z])MOU(?![A-Za-z])|세미나|칼럼|컬럼|인터뷰|기고|콘퍼런스|컨퍼런스|포럼|전략|"
                           r"インタビュー|寄稿|コラム|講演|專訪|专访|論壇|论坛|interview|column|op-ed|conference|"
                           # a denial is not an incident: "SingNet e-mail disrupted …; no cyberattack: Singtel"
                           r"\bno (?:signs? of |evidence of |indication of )?(?:an? )?cyber ?-?attack|"
