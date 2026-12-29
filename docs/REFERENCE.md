@@ -138,8 +138,9 @@ sure are we?" in one card per incident, instead of 30 separate headlines in 9 la
      SEC asks clients to identify themselves, and the collector's generic User-Agent carries no personal data).
      Earnings releases that only mention an old incident are skipped.
    * Korea: `kr-dart-cyber` (type `dart`, key `DART_API_KEY` in `.env` only) reads OpenDART exchange disclosures and keeps
-     those whose title, or for "management matters" filings the document text, reports hacking or a data leak. No
-     Korean rule requires these, so it is quiet (no hit in 30 days of 259 voluntary filings when added); Korea's
+     those whose title, or for "management matters", production or business halts and rumour replies the document
+     text, reports hacking or a data leak. No Korean rule requires these, so it stays quiet: SK Telecom and Yes24 did
+     not name their 2025 attacks in their filings, LG Energy Solution did (production halt, 2026-12-07). Korea's
      breach facts come mostly from PIPC and KISA (`kr-pipc`, `kr-kisa`).
    * A filing by a company that is not on the watchlist still gets its own incident card.
    * Not added: Japan TDnet (no free API), Hong Kong, Singapore, India, Australia (only unofficial interfaces, and cyber

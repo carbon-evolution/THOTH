@@ -1,9 +1,10 @@
 """Korea OpenDART (FSS): listed-company disclosures that report a cyber incident.
 
 Korean companies report hacking or personal-data leaks mostly as voluntary "other management matters"
-(기타경영사항 / 투자판단관련주요경영사항), whose title often names the subject. A filing is kept when its title
-names a cyber term, or, for management-matter filings, when the document text does (each document is read once;
-the verdict is remembered for RETAIN days). Needs DART_API_KEY in .env; the key never appears in errors.
+(기타경영사항 / 투자판단관련주요경영사항), and an attack that stops their plants or services as a production or business
+halt (생산중단 / 영업정지: LG Energy Solution, 2026-12-07, names the cyber attack only in the text). Rumour replies
+(풍문또는보도에대한해명) answer press reports of a breach. A filing is kept when its title names a cyber term, or, for
+these types, when the document text does (each document is read once; the verdict is remembered for RETAIN days). Needs DART_API_KEY in .env; the key never appears in errors.
 """
 from __future__ import annotations
 
@@ -19,12 +20,13 @@ from .feed import strip_tags
 
 API = "https://opendart.fss.or.kr/api"
 KST = timezone(timedelta(hours=9))
-LOOKBACK_DAYS = 3
-MAX_PAGES = 10
+LOOKBACK_DAYS = 7  # a stack that was off for a few days still catches up; about 1,100 exchange filings a week
+MAX_PAGES = 20
 RETAIN = 14 * 86400
+MAX_FAILED = 3  # documents that may fail in one run; they are tried again on the next
 CYBER = re.compile(r"해킹|사이버\s?(공격|침해|보안\s?사고)|침해\s?사고|개인정보\s?(유출|침해)|정보\s?유출|고객\s?정보\s?유출|"
                    r"랜섬웨어|악성\s?코드|디도스|DDoS|보안\s?사고|무단\s?접근|해커")
-MATTERS = re.compile(r"기타경영사항|주요경영사항")
+MATTERS = re.compile(r"기타경영사항|주요경영사항|생산중단|생산재개|영업정지|영업재개|풍문또는보도에대한해명")
 # A filing document is a few hundred kB of XML. Members are checked against these caps before they are read (#43).
 MAX_MEMBERS = 50
 MAX_MEMBER_BYTES = 10 * 1024 * 1024
@@ -118,7 +120,7 @@ def _fetch(http, source) -> list[dict]:
         if page >= int(d.get("total_page") or 1):
             break
         page += 1
-    out = []
+    out, failed = [], 0
     for r in rows:
         name = r.get("report_nm", "")
         m = CYBER.search(name)
@@ -133,7 +135,13 @@ def _fetch(http, source) -> list[dict]:
             if seen:
                 out.append(item(r, seen.decode()))
             continue
-        text = text_of(http.get(_url("document.xml", rcept_no=r["rcept_no"]), timeout=source.timeout or None).body)
+        try:
+            text = text_of(http.get(_url("document.xml", rcept_no=r["rcept_no"]), timeout=source.timeout or None).body)
+        except Exception:
+            failed += 1
+            if failed > MAX_FAILED:
+                raise
+            continue
         if text is None:
             continue  # not published yet; try again next run
         m = CYBER.search(text)

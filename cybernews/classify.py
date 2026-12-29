@@ -54,6 +54,10 @@ class Match:
         return bool(self.cves) or self.decisive >= 1 or len(self.keywords) >= 2
 
 
+# "Leader hacked to death", "hacked 38 people to death": a killing, not a cyber attack.
+KILLING = re.compile(r"\bhack(?:ed|ing|s)?(?:\s+\w+){0,3}\s+to\s+death\b", re.I)
+
+
 class Classifier:
     def __init__(self, keywords: dict[str, dict[str, list[str]]], weights: dict[str, int]):
         self.weights = weights
@@ -77,7 +81,7 @@ class Classifier:
                         bucket.append((t, None, norm(t)))
 
     def classify(self, title: str, summary: str = "") -> Match:
-        text = f"{title}\n{summary}"
+        text = KILLING.sub(" ", f"{title}\n{summary}")
         low = norm(text)
         cats: dict[str, int] = {}
         kws: list[str] = []
@@ -115,6 +119,9 @@ class Classifier:
 
 
 _TOKEN = re.compile(r"[A-Za-z0-9]+")
+# Japanese and Korean headlines write a count straight after a name: DHC1911万件, GMO5,000円. Only a number with a
+# counter splits, so product names (COBOL2002, WLX202) stay whole.
+_NAME_COUNT = re.compile(r"(?<![A-Za-z0-9])([A-Z]{3,5})(?=[0-9][0-9,.]*(?:万|億|千|件|人|円|名|萬|만|억|천|건|명|원))")
 
 
 class AliasIndex:
@@ -152,7 +159,7 @@ class AliasIndex:
         if not text:
             return
         # Full-width Latin (ＫＤＤＩ, ＭＳ＆ＡＤ: Kyodo copy in Japanese regional papers) must match ASCII aliases too.
-        text = unicodedata.normalize("NFKC", text)
+        text = _NAME_COUNT.sub(r"\1 ", unicodedata.normalize("NFKC", text))
         toks = {t.lower() for t in _TOKEN.findall(text)}
         toks.add("")  # aliases with no letters or digits at all
         for t in toks:

@@ -10,6 +10,15 @@
 
 ### Fixed
 
+* **Korean company filings (DART)** never found anything. Companies report an attack that stops their plants as a
+  production halt, and only the text names the attack, as LG Energy Solution did in December 2026. THOTH now reads
+  production and business halts and replies to press rumours, and looks back 7 days instead of 3
+  ([#11](https://github.com/carbon-evolution/THOTH/issues/11)).
+* "Hacked to death" stories are no longer cyber news. Korean stock tips on who gains from hacking fears are no longer
+  incidents. A company name with a count glued to it (DHC1911万件) is recognised. Run `make reclassify` to correct stored
+  articles ([#11](https://github.com/carbon-evolution/THOTH/issues/11)).
+* The Papua New Guinea search no longer brings US local news and PNG picture files
+  ([#11](https://github.com/carbon-evolution/THOTH/issues/11)).
 * Company names that end in PLC ("Barclays PLC") are no longer filed under **OT / ICS security**. Run `make reclassify`
   to correct stored articles ([#85](https://github.com/carbon-evolution/THOTH/issues/85)).
 * The 3D views of **Watchlist incidents** and **CVEs in the news** stay inside their panels on wide windows
